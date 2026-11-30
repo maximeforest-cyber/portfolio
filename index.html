@@ -1244,7 +1244,7 @@
               <li>Vérifier que <strong>tous</strong> les services qui envoient au nom du domaine (liste du sujet 1) signent en DKIM : c'est obligatoire en <code>reject</code>.</li>
               <li>Avant <code>reject</code>, observer en <code>none</code> avec <code>rua=</code>, puis en <code>quarantine</code>, en comparant les rapports. Pour les domaines dont les utilisateurs écrivent sur des listes, la RFC conseille au moins un mois pour chaque étape : un bon repère pour tous.</li>
               <li>Si les salariés écrivent sur des listes de diffusion (associations, projets open source, listes professionnelles) : rester en <code>quarantine</code>, ou les prévenir avant de passer en <code>reject</code>.</li>
-              <li>Ajouter <code>np=reject</code> : les faux sous-domaines inventés par un escroc sont refusés, même si le domaine principal est encore en <code>none</code> ou en <code>quarantine</code>.</li>
+              <li>Ajouter <code>np=reject</code> : les faux sous-domaines inventés par un escroc sont refusés ou mis en spam, même si le domaine principal est encore en <code>none</code> ou en <code>quarantine</code>.</li>
             </ul>
             <ol class="etapes" aria-label="Les étapes jusqu'à reject">
               <li><b><code>p=none</code></b>avec <code>rua=</code> : un mois, par exemple</li>
@@ -1256,7 +1256,7 @@
               <p class="rec">TXT de <code>_dmarc.example.com</code> (étape 3) :<br><code>v=DMARC1; p=quarantine; np=reject; rua=mailto:dmarc@example.com</code></p>
               <dl>
                 <div><dt><code>p=quarantine</code></dt><dd>un e-mail au nom de example.com qui échoue part en spam</dd></div>
-                <div><dt><code>np=reject</code></dt><dd>un e-mail au nom d'un sous-domaine qui n'existe pas, comme paiement.example.com, est refusé</dd></div>
+                <div><dt><code>np=reject</code></dt><dd>un e-mail au nom d'un sous-domaine qui n'existe pas, comme paiement.example.com, est refusé ou mis en spam</dd></div>
                 <div><dt><code>rua=mailto:…</code></dt><dd>l'adresse où les messageries envoient leurs rapports (RFC 9990)</dd></div>
                 <div><dt>pas de <code>pct=</code></dt><dd>la balise est abandonnée ; pour tester, on ajoute <code>t=y</code></dd></div>
               </dl>

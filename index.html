@@ -1171,7 +1171,7 @@
       <article class="card" id="veille-rfc-9989">
         <p class="meta">Sujet 3 · décembre 2026</p>
         <h3>DMARC devient une norme : la RFC 9989</h3>
-        <p>Depuis mai 2026, DMARC a une nouvelle définition officielle : des balises changent, et <code>reject</code> n'est plus conseillé partout.</p>
+        <p>Depuis mai 2026, DMARC a une nouvelle définition officielle : des balises changent, et une messagerie ne doit plus refuser un e-mail à cause du seul <code>reject</code>.</p>
         <details>
           <summary>Lire la veille</summary>
           <div class="fiche">
@@ -1180,7 +1180,7 @@
               <ul>
                 <li><b>Ce qui change :</b> DMARC devient une norme de l'IETF (RFC 9989, mai 2026), qui remplace la RFC 7489 de 2015.</li>
                 <li><b>Dans le DNS :</b> <code>pct</code>, <code>rf</code> et <code>ri</code> sont abandonnées ; <code>t</code>, <code>np</code> et <code>psd</code> arrivent.</li>
-                <li><b>Pour une entreprise :</b> signer en DKIM, et ne passer en <code>reject</code> qu'après un mois en <code>none</code> puis un mois en <code>quarantine</code>.</li>
+                <li><b>Pour une entreprise :</b> nettoyer son DMARC, et signer en DKIM avant de passer en <code>reject</code>.</li>
               </ul>
             </div>
             <h4>D'où vient ce changement</h4>
@@ -1198,7 +1198,7 @@
                 <tbody>
                   <tr><td><code>pct=</code></td><td><b>Abandonnée.</b> Elle appliquait la politique à un pourcentage des e-mails, mais seules les valeurs 0 et 100 étaient appliquées correctement. <code>pct=0</code> servait en pratique à tester : c'est remplacé par <code>t=y</code>.</td></tr>
                   <tr><td><code>t=y</code></td><td><b>Nouvelle :</b> mode test. La messagerie applique la politique d'un cran en dessous : <code>reject</code> devient <code>quarantine</code>, <code>quarantine</code> devient <code>none</code>. Par défaut, <code>t=n</code>.</td></tr>
-                  <tr><td><code>np=</code></td><td><b>Nouvelle :</b> la politique pour les sous-domaines qui n'existent pas, comme un <code>paiement.example.com</code> inventé par un escroc. Sans <code>np=</code>, c'est <code>sp=</code> qui s'applique, ou <code>p=</code>.</td></tr>
+                  <tr><td><code>np=</code></td><td><b>Nouvelle</b> (reprise de la RFC 9091) : la politique pour les sous-domaines qui n'existent pas, comme un <code>paiement.example.com</code> inventé par un escroc. Sans <code>np=</code>, c'est <code>sp=</code> qui s'applique, ou <code>p=</code>.</td></tr>
                   <tr><td><code>psd=</code></td><td><b>Nouvelle :</b> <code>psd=y</code> pour un suffixe public (comme <code>gouv.fr</code>, sous lequel chaque ministère a son domaine), <code>psd=n</code> pour dire « je suis le domaine de l'organisation ».</td></tr>
                   <tr><td><code>rf=</code>, <code>ri=</code></td><td><b>Abandonnées :</b> le format des rapports d'échec et l'intervalle entre deux rapports. La limite de taille écrite après une adresse de rapport (<code>!10m</code>) disparaît aussi.</td></tr>
                   <tr><td><code>p=</code></td><td>Seulement « recommandée ». Sans <code>p=</code>, l'enregistrement compte comme <code>p=none</code> s'il a une adresse <code>rua=</code> valide ; sinon, DMARC n'est pas appliqué.</td></tr>
@@ -1217,14 +1217,14 @@
             <ul>
               <li>un domaine en <code>p=reject</code> <strong>doit</strong> signer ses e-mails en DKIM, et ne pas compter sur SPF seul ;</li>
               <li>un domaine dont les utilisateurs écrivent sur des listes de diffusion <strong>ne devrait pas</strong> être en <code>reject</code>. S'il veut y passer quand même, il reste d'abord au moins un mois en <code>none</code>, puis aussi longtemps en <code>quarantine</code>, en comparant les rapports, et il prévient ses utilisateurs ;</li>
-              <li>une messagerie qui reçoit l'e-mail <strong>ne doit pas</strong> le refuser à cause du seul <code>p=reject</code> : elle croise avec d'autres indices (habitudes d'envoi du domaine, filtrage du contenu). Sans autre indice, elle le traite comme un <code>quarantine</code> : en spam.</li>
+              <li>une messagerie qui reçoit l'e-mail <strong>ne doit pas</strong> le refuser à cause du seul <code>p=reject</code> : elle croise avec d'autres indices (habitudes d'envoi du domaine, filtrage du contenu). Sans autre indice, elle le traite comme un <code>quarantine</code> : en spam. La RFC 7489 disait l'inverse : la messagerie « devrait refuser » l'e-mail.</li>
             </ul>
-            <p>Le schéma du sujet 1 montre donc le cas le plus simple : avec la RFC 9989, un e-mail qui échoue face à un <code>reject</code> peut aussi finir en spam au lieu d'être refusé.</p>
+            <p>Le schéma du sujet 1 et l'exemple d'impots.gouv.fr du sujet 2 montrent donc le cas le plus simple : avec la RFC 9989, un e-mail qui échoue face à un <code>reject</code> peut aussi finir en spam au lieu d'être refusé. La RFC reconnaît elle-même qu'en pratique, des e-mails sont encore souvent refusés à cause d'un <code>p=reject</code>.</p>
             <h4>Mon relevé du 30/11/2026</h4>
-            <p>J'ai relevé avec <code>dig</code> l'enregistrement <code>_dmarc</code> de 84 domaines connus (banques, administrations, opérateurs, commerce en ligne) : 83 ont un DMARC, et 29 gardent au moins une balise abandonnée (<code>pct=</code>, <code>rf=</code> ou <code>ri=</code>). Partout, c'est <code>pct=100</code> : la valeur par défaut, donc sans effet. Seuls trois domaines utilisent déjà les nouvelles balises :</p>
+            <p>J'ai relevé avec <code>dig</code> l'enregistrement <code>_dmarc</code> de 84 domaines connus (banques, administrations, opérateurs, commerce en ligne) : 83 ont un DMARC, et 29 gardent au moins une balise abandonnée (<code>pct=</code>, <code>rf=</code> ou <code>ri=</code>). Partout, c'est <code>pct=100</code> : la valeur par défaut, donc sans effet. Seuls trois domaines utilisent déjà les nouvelles balises. Quelques exemples :</p>
             <div class="tw">
               <table class="t duo releve">
-                <thead><tr><th scope="col">Domaine</th><th scope="col">Ce que montre son DMARC</th></tr></thead>
+                <thead><tr><th scope="col">Domaine</th><th scope="col">Ce que montre son DMARC le 30/11/2026</th></tr></thead>
                 <tbody>
                   <tr><td><code>gouv.fr</code></td><td><code>psd=y</code> : il se déclare suffixe public, au-dessus des domaines des ministères</td></tr>
                   <tr><td><code>interieur.gouv.fr</code></td><td><code>psd=n</code> : il se déclare domaine de l'organisation</td></tr>
@@ -1235,19 +1235,19 @@
               </table>
             </div>
             <h4>Ce que j'en retiens</h4>
-            <p>Le conseil du sujet 2, « aller par étapes jusqu'à <code>reject</code> », reste juste, mais la norme y met maintenant des conditions : DKIM obligatoire, et des durées minimales. Le domaine de mon premier client (sujet 1) n'est pas concerné : il n'envoie aucun e-mail, personne n'y écrit sur une liste, et son DMARC en <code>reject</code> reste le bon choix.</p>
+            <p>Le conseil du sujet 2, « aller par étapes jusqu'à <code>reject</code> », reste juste, mais la norme y ajoute une obligation : signer en DKIM. Et elle déconseille <code>reject</code> aux domaines dont les utilisateurs écrivent sur des listes de diffusion. Le domaine de mon premier client (sujet 1) n'est pas concerné : il n'envoie aucun e-mail, personne n'y écrit sur une liste, et son DMARC en <code>reject</code> reste le bon choix.</p>
             <p>Mon <a href="projets/homelab-etape-4.html">outil d'audit</a>, lui, lit encore <code>pct=</code> selon la RFC 7489 : un <code>quarantine</code> avec <code>pct=0</code> y sort en orange. C'est la prochaine mise à jour à faire : lire <code>t=y</code> à la place, et signaler <code>pct</code>, <code>rf</code> et <code>ri</code> comme abandonnées.</p>
             <h4>Ce que doit faire une entreprise</h4>
             <p>Rien ne casse du jour au lendemain : un enregistrement écrit pour la RFC 7489 reste lu. Mais il faut le relire avec la nouvelle norme :</p>
             <ul>
               <li>Enlever <code>pct=</code>, <code>rf=</code> et <code>ri=</code>. Si <code>pct=0</code> servait à tester, le remplacer par <code>t=y</code>.</li>
               <li>Vérifier que <strong>tous</strong> les services qui envoient au nom du domaine (liste du sujet 1) signent en DKIM : c'est obligatoire en <code>reject</code>.</li>
-              <li>Suivre les durées de la RFC avant <code>reject</code> : au moins un mois en <code>none</code> avec <code>rua=</code>, puis aussi longtemps en <code>quarantine</code>, en comparant les rapports.</li>
+              <li>Avant <code>reject</code>, observer en <code>none</code> avec <code>rua=</code>, puis en <code>quarantine</code>, en comparant les rapports. Pour les domaines dont les utilisateurs écrivent sur des listes, la RFC conseille au moins un mois pour chaque étape : un bon repère pour tous.</li>
               <li>Si les salariés écrivent sur des listes de diffusion (associations, projets open source, listes professionnelles) : rester en <code>quarantine</code>, ou les prévenir avant de passer en <code>reject</code>.</li>
               <li>Ajouter <code>np=reject</code> : les faux sous-domaines inventés par un escroc sont refusés, même si le domaine principal est encore en <code>none</code> ou en <code>quarantine</code>.</li>
             </ul>
-            <ol class="etapes" aria-label="Les étapes jusqu'à reject selon la RFC 9989">
-              <li><b><code>p=none</code></b>avec <code>rua=</code> : au moins un mois</li>
+            <ol class="etapes" aria-label="Les étapes jusqu'à reject">
+              <li><b><code>p=none</code></b>avec <code>rua=</code> : un mois, par exemple</li>
               <li><b>DKIM partout</b>chaque service qui envoie signe</li>
               <li><b><code>quarantine</code></b>aussi longtemps, en comparant les rapports</li>
               <li><b><code>reject</code></b>si aucun e-mail légitime n'est touché</li>

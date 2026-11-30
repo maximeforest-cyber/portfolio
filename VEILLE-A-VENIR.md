@@ -10,7 +10,7 @@ Avant de publier une fiche :
 
 - remettre à jour les chiffres (nouvelle étude de l'Afnic ? nouveau rapport de Cybermalveillance.gouv.fr ?) et vérifier que chaque source est toujours en ligne ;
 - changer le numéro et le mois dans `<p class="meta">Sujet N · …</p>` ;
-- relire la fiche avec la RFC 9989 (sujet 3) : `reject` n'est plus conseillé à tous les domaines (section 7.4), donc nuancer « jusqu'à `reject` » ;
+- relire la fiche avec la RFC 9989 (sujet 3) : `reject` est déconseillé aux domaines dont les utilisateurs écrivent sur des listes de diffusion, DKIM y est obligatoire, et une messagerie ne doit plus refuser un e-mail sur le seul `p=reject` (section 7.4) : nuancer « jusqu'à `reject` » ;
 - ajouter l'entrée LinkedIn en haut de `A-PUBLIER.md`.
 - garder le même format que les sujets 1 et 2 : un encadré « En bref » de 3 lignes en haut de la fiche, et au moins un schéma (classes `.bref`, `.hl-fig`, `.graph`, `.etapes` dans `style.css`, section Veille).
 

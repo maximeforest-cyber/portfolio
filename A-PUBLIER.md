@@ -29,7 +29,7 @@ Nouvelle fiche de veille sur mon portfolio : DMARC change de norme.
 
 Depuis 2015, DMARC reposait sur la RFC 7489, un document publié « pour information ». En mai 2026, l'IETF l'a remplacée par une vraie norme, la RFC 9989. Les balises pct, rf et ri sont abandonnées ; t (mode test), np (sous-domaines qui n'existent pas) et psd arrivent.
 
-Le changement qui m'a le plus surpris : la norme ne conseille plus p=reject à tous les domaines. Un domaine en reject doit signer ses e-mails en DKIM, et une messagerie ne doit plus refuser un e-mail à cause du seul p=reject.
+Le changement qui m'a le plus surpris concerne p=reject. L'ancienne version demandait à la messagerie de refuser l'e-mail ; la nouvelle lui interdit de le refuser à cause du seul p=reject. Un domaine en reject doit aussi signer ses e-mails en DKIM, et la norme déconseille reject aux domaines dont les utilisateurs écrivent sur des listes de diffusion.
 
 J'ai aussi relevé le DMARC de 84 domaines connus : 29 gardent au moins une balise abandonnée, et seuls trois (dont gouv.fr et doctolib.fr) utilisent déjà les nouvelles.
 

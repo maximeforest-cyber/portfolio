@@ -19,6 +19,20 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
 | jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
 
+## 2026-11-30 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/#veille-rfc-9989
+- Image proposée : aucune
+
+Nouvelle fiche de veille sur mon portfolio : DMARC change de norme.
+
+Depuis 2015, DMARC reposait sur la RFC 7489, un document publié « pour information ». En mai 2026, l'IETF l'a remplacée par une vraie norme, la RFC 9989. Les balises pct, rf et ri sont abandonnées ; t (mode test), np (sous-domaines qui n'existent pas) et psd arrivent.
+
+Le changement qui m'a le plus surpris : la norme ne conseille plus p=reject à tous les domaines. Un domaine en reject doit signer ses e-mails en DKIM, et une messagerie ne doit plus refuser un e-mail à cause du seul p=reject.
+
+J'ai aussi relevé le DMARC de 84 domaines connus : 29 gardent au moins une balise abandonnée, et seuls trois (dont gouv.fr et doctolib.fr) utilisent déjà les nouvelles.
+
 ## 2026-11-28 : GLBP : faire travailler les deux routeurs Internet
 
 - Statut : à relire

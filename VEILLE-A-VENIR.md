@@ -1,25 +1,26 @@
 # Veille : fiches à venir (non publiées)
 
-Fichier de travail, exclu de la publication dans `_config.yml`. Une seule fiche de veille par mois (objectif : 6 fiches sur l'année). Ces fiches ont été retirées du site le 29/10/2026 pour sortir aux mois suivants. Le sujet 2 (DMARC en France) a été publié le 20/11/2026.
+Fichier de travail, exclu de la publication dans `_config.yml`. Une seule fiche de veille par mois (objectif : 6 fiches sur l'année). Ces fiches ont été retirées du site le 29/10/2026 pour sortir aux mois suivants. Le sujet 2 (DMARC en France) a été publié le 20/11/2026, le sujet 3 (la RFC 9989, nouvelle norme DMARC) le 30/11/2026 pour décembre : la fiche sur le phishing devient le sujet 4.
 
 | Mois prévu | Fiche |
 |---|---|
-| Décembre 2026 | Sujet 3 : le phishing à l'ère de l'IA, et les limites de DMARC |
+| Janvier 2027 | Sujet 4 : le phishing à l'ère de l'IA, et les limites de DMARC |
 
 Avant de publier une fiche :
 
 - remettre à jour les chiffres (nouvelle étude de l'Afnic ? nouveau rapport de Cybermalveillance.gouv.fr ?) et vérifier que chaque source est toujours en ligne ;
-- changer le mois dans `<p class="meta">Sujet N · … 2026</p>` ;
+- changer le numéro et le mois dans `<p class="meta">Sujet N · …</p>` ;
+- relire la fiche avec la RFC 9989 (sujet 3) : `reject` n'est plus conseillé à tous les domaines (section 7.4), donc nuancer « jusqu'à `reject` » ;
 - ajouter l'entrée LinkedIn en haut de `A-PUBLIER.md`.
 - garder le même format que les sujets 1 et 2 : un encadré « En bref » de 3 lignes en haut de la fiche, et au moins un schéma (classes `.bref`, `.hl-fig`, `.graph`, `.etapes` dans `style.css`, section Veille).
 
-Le code HTML est prêt à coller dans `index.html`, dans la grille de « La sécurité de la messagerie », après la fiche du sujet 2. Avec trois fiches, passer la grille de `grid g2` à `grid g3`.
+Le code HTML est prêt à coller dans `index.html`, dans la grille de « La sécurité de la messagerie », après la fiche du sujet 3 (la grille est déjà en `grid g3`).
 
-## Sujet 3 (décembre 2026)
+## Sujet 4 (janvier 2027)
 
 ```html
       <article class="card" id="veille-phishing-ia">
-        <p class="meta">Sujet 3 · octobre 2026</p>
+        <p class="meta">Sujet 4 · janvier 2027</p>
         <h3>Le phishing à l'ère de l'IA, et les limites de DMARC</h3>
         <p>L'hameçonnage est devenu la première menace en France, et DMARC ne suffit pas à l'arrêter.</p>
         <details>
@@ -55,7 +56,7 @@ Le code HTML est prêt à coller dans `index.html`, dans la grille de « La séc
       </article>
 ```
 
-### Visuels du sujet 3 (prêts, à coller au moment de la publication)
+### Visuels du sujet 4 (prêts, à coller au moment de la publication)
 
 Encadré « En bref », juste après `<div class="fiche">` :
 

@@ -1015,7 +1015,7 @@
     <p class="sub">Ma méthode : je suis des flux RSS dans Inoreader (sources officielles d'abord : CERT-FR de l'ANSSI, Cybermalveillance.gouv.fr, la CNIL, les annonces de Google et de Microsoft ; puis la presse spécialisée : Le Monde Informatique, Next, BleepingComputer) et cinq alertes Google, une par sujet. Je les lis deux ou trois fois par semaine, je note chaque article utile avec sa date et ce qu'il change, et je publie une fiche par mois.</p>
 
     <div class="year"><h3>La sécurité de la messagerie</h3><span>Depuis octobre 2026</span></div>
-    <div class="grid g2">
+    <div class="grid g3">
 
       <article class="card" id="veille-exigences-messagerie">
         <p class="meta">Sujet 1 · octobre 2026</p>
@@ -1163,6 +1163,111 @@
               <li><a href="https://www.rfc-editor.org/rfc/rfc9989#section-4.7" rel="noopener">RFC 9989, section 4.7 (balises <code>rua</code> et <code>sp</code>)</a></li>
               <li><a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/escroquerie-faux-ordres-virement-fovi" rel="noopener">cybermalveillance.gouv.fr (fraude au faux ordre de virement)</a></li>
               <li>Relevé DNS personnel des enregistrements <code>_dmarc</code>, le 20/11/2026</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="card" id="veille-rfc-9989">
+        <p class="meta">Sujet 3 · décembre 2026</p>
+        <h3>DMARC devient une norme : la RFC 9989</h3>
+        <p>Depuis mai 2026, DMARC a une nouvelle définition officielle : des balises changent, et <code>reject</code> n'est plus conseillé partout.</p>
+        <details>
+          <summary>Lire la veille</summary>
+          <div class="fiche">
+            <div class="bref">
+              <p class="bref-t">En bref</p>
+              <ul>
+                <li><b>Ce qui change :</b> DMARC devient une norme de l'IETF (RFC 9989, mai 2026), qui remplace la RFC 7489 de 2015.</li>
+                <li><b>Dans le DNS :</b> <code>pct</code>, <code>rf</code> et <code>ri</code> sont abandonnées ; <code>t</code>, <code>np</code> et <code>psd</code> arrivent.</li>
+                <li><b>Pour une entreprise :</b> signer en DKIM, et ne passer en <code>reject</code> qu'après un mois en <code>none</code> puis un mois en <code>quarantine</code>.</li>
+              </ul>
+            </div>
+            <h4>D'où vient ce changement</h4>
+            <p>Depuis 2015, DMARC était décrit par la RFC 7489, un document publié « pour information », en dehors des groupes de travail de l'IETF, l'organisme qui écrit les normes d'Internet : tout le monde l'utilisait, mais ce n'était pas une norme. En mai 2026, l'IETF a publié trois RFC qui la remplacent :</p>
+            <ul>
+              <li>la RFC 9989 : le fonctionnement de DMARC et l'enregistrement publié dans le DNS ;</li>
+              <li>la RFC 9990 : les rapports agrégés, ceux qu'on reçoit avec <code>rua=</code> ;</li>
+              <li>la RFC 9991 : les rapports d'échec, ceux qu'on reçoit avec <code>ruf=</code>.</li>
+            </ul>
+            <p>La RFC 9989 est une « Proposed Standard », le premier niveau des normes de l'IETF. Elle remplace aussi la RFC 9091, un essai sur DMARC pour les suffixes publics comme <code>gouv.fr</code>.</p>
+            <h4>Ce qui change dans l'enregistrement DMARC</h4>
+            <div class="tw">
+              <table class="t duo">
+                <thead><tr><th scope="col">Balise</th><th scope="col">Ce qui change</th></tr></thead>
+                <tbody>
+                  <tr><td><code>pct=</code></td><td><b>Abandonnée.</b> Elle appliquait la politique à un pourcentage des e-mails, mais seules les valeurs 0 et 100 étaient appliquées correctement. <code>pct=0</code> servait en pratique à tester : c'est remplacé par <code>t=y</code>.</td></tr>
+                  <tr><td><code>t=y</code></td><td><b>Nouvelle :</b> mode test. La messagerie applique la politique d'un cran en dessous : <code>reject</code> devient <code>quarantine</code>, <code>quarantine</code> devient <code>none</code>. Par défaut, <code>t=n</code>.</td></tr>
+                  <tr><td><code>np=</code></td><td><b>Nouvelle :</b> la politique pour les sous-domaines qui n'existent pas, comme un <code>paiement.example.com</code> inventé par un escroc. Sans <code>np=</code>, c'est <code>sp=</code> qui s'applique, ou <code>p=</code>.</td></tr>
+                  <tr><td><code>psd=</code></td><td><b>Nouvelle :</b> <code>psd=y</code> pour un suffixe public (comme <code>gouv.fr</code>, sous lequel chaque ministère a son domaine), <code>psd=n</code> pour dire « je suis le domaine de l'organisation ».</td></tr>
+                  <tr><td><code>rf=</code>, <code>ri=</code></td><td><b>Abandonnées :</b> le format des rapports d'échec et l'intervalle entre deux rapports. La limite de taille écrite après une adresse de rapport (<code>!10m</code>) disparaît aussi.</td></tr>
+                  <tr><td><code>p=</code></td><td>Seulement « recommandée ». Sans <code>p=</code>, l'enregistrement compte comme <code>p=none</code> s'il a une adresse <code>rua=</code> valide ; sinon, DMARC n'est pas appliqué.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>La liste des suffixes publics remplacée par le DNS</h4>
+            <p>Quand un sous-domaine n'a pas son propre DMARC, la messagerie cherche celui du domaine de l'organisation. Avec la RFC 7489, elle utilisait pour ça une liste de suffixes publics (<code>.fr</code>, <code>.co.uk</code>, <code>gouv.fr</code>…), mais chaque messagerie pouvait en avoir une version différente. Avec la RFC 9989, elle remonte le DNS : elle interroge <code>_dmarc</code> à chaque niveau, en 8 requêtes au plus.</p>
+            <figure class="hl-fig schema" data-anim>
+              <svg class="hl" viewBox="0 0 400 488" width="400" height="488" role="img" aria-labelledby="arbre-titre arbre-desc"><title id="arbre-titre">Comment la messagerie trouve le DMARC d'un sous-domaine</title><desc id="arbre-desc">Un e-mail arrive avec l'expéditeur factures.example.com. La messagerie interroge le DNS en remontant : _dmarc.factures.example.com n'a pas de DMARC ; _dmarc.example.com en a un, example.com est donc le domaine de l'organisation ; _dmarc.com n'en a pas. La politique appliquée vient de l'enregistrement d'example.com : la balise p pour example.com lui-même, la balise sp pour un sous-domaine qui existe, la balise np pour un sous-domaine qui n'existe pas. Une balise psd=y ou psd=n arrête la recherche.</desc><defs><marker id="arbre-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hl-pointe" d="M0 0L10 5L0 10z"/></marker></defs><g class="hl-fixe"><rect class="hl-tuile" x="16" y="10" width="368" height="56"/><text class="hl-t" x="26" y="33">E-mail reçu</text><text class="hl-s" x="26" y="53">De : contact@factures.example.com</text></g><line class="hl-flux" x1="200" y1="66" x2="200" y2="98" marker-end="url(#arbre-fleche)"/><rect class="hl-zone" x="8" y="100" width="384" height="222"/><text class="hl-z" x="20" y="122">La messagerie remonte le DNS :</text><g class="hl-fixe"><rect class="hl-tuile" x="16" y="134" width="368" height="50"/><text class="hl-t" x="26" y="155">_dmarc.factures.example.com</text><text class="hl-s" x="26" y="174">pas de DMARC : on remonte</text></g><line class="hl-flux" x1="200" y1="184" x2="200" y2="200" marker-end="url(#arbre-fleche)"/><rect class="hl-tuile dmarc" x="16" y="202" width="368" height="50"/><text class="hl-t" x="26" y="223">_dmarc.example.com</text><text class="hl-s" x="26" y="242">DMARC trouvé : domaine de l'organisation</text><line class="hl-flux" x1="200" y1="252" x2="200" y2="268" marker-end="url(#arbre-fleche)"/><g class="hl-fixe"><rect class="hl-tuile" x="16" y="270" width="368" height="44"/><text class="hl-t" x="26" y="290">_dmarc.com</text><text class="hl-s" x="26" y="307">pas de DMARC : fin de la recherche</text></g><text class="hl-l" x="16" y="344">La politique vient du DMARC d'example.com :</text><line class="hl-flux" x1="76" y1="350" x2="76" y2="364" marker-end="url(#arbre-fleche)"/><line class="hl-flux" x1="200" y1="350" x2="200" y2="364" marker-end="url(#arbre-fleche)"/><line class="hl-flux" x1="324" y1="350" x2="324" y2="364" marker-end="url(#arbre-fleche)"/><g class="hl-fixe"><rect class="hl-tuile" x="16" y="366" width="120" height="70"/><text class="hl-t" x="26" y="389">p=</text><text class="hl-s" x="26" y="409">pour</text><text class="hl-s" x="26" y="426">example.com</text></g><g class="hl-fixe"><rect class="hl-tuile" x="140" y="366" width="120" height="70"/><text class="hl-t" x="150" y="389">sp=</text><text class="hl-s" x="150" y="409">sous-domaine</text><text class="hl-s" x="150" y="426">qui existe</text></g><g class="hl-fixe"><rect class="hl-tuile" x="264" y="366" width="120" height="70"/><text class="hl-t" x="274" y="389">np=</text><text class="hl-s" x="274" y="409">sous-domaine</text><text class="hl-s" x="274" y="426">inexistant</text></g><text class="hl-s" x="16" y="460">Une balise psd=y ou psd=n arrête la recherche</text><text class="hl-s" x="16" y="478">au niveau où elle est publiée.</text></svg>
+              <figcaption>Comment la messagerie trouve le DMARC d'un sous-domaine qui n'en a pas (RFC 9989, section 4.10 ; example.com est un domaine réservé aux exemples).</figcaption>
+              <button class="pause" type="button" hidden>Mettre en pause le trafic</button>
+            </figure>
+            <h4>Ce qui change pour <code>reject</code></h4>
+            <p>C'est le changement le plus important. Quand un e-mail passe par une liste de diffusion ou une adresse de renvoi (une adresse d'ancien élève qui fait suivre vers une autre boîte, par exemple), SPF échoue presque toujours, car c'est un autre serveur qui le renvoie. La signature DKIM, elle, reste en général valide. La RFC 9989 en tire trois règles (section 7.4) :</p>
+            <ul>
+              <li>un domaine en <code>p=reject</code> <strong>doit</strong> signer ses e-mails en DKIM, et ne pas compter sur SPF seul ;</li>
+              <li>un domaine dont les utilisateurs écrivent sur des listes de diffusion <strong>ne devrait pas</strong> être en <code>reject</code>. S'il veut y passer quand même, il reste d'abord au moins un mois en <code>none</code>, puis aussi longtemps en <code>quarantine</code>, en comparant les rapports, et il prévient ses utilisateurs ;</li>
+              <li>une messagerie qui reçoit l'e-mail <strong>ne doit pas</strong> le refuser à cause du seul <code>p=reject</code> : elle croise avec d'autres indices (habitudes d'envoi du domaine, filtrage du contenu). Sans autre indice, elle le traite comme un <code>quarantine</code> : en spam.</li>
+            </ul>
+            <p>Le schéma du sujet 1 montre donc le cas le plus simple : avec la RFC 9989, un e-mail qui échoue face à un <code>reject</code> peut aussi finir en spam au lieu d'être refusé.</p>
+            <h4>Mon relevé du 30/11/2026</h4>
+            <p>J'ai relevé avec <code>dig</code> l'enregistrement <code>_dmarc</code> de 84 domaines connus (banques, administrations, opérateurs, commerce en ligne) : 83 ont un DMARC, et 29 gardent au moins une balise abandonnée (<code>pct=</code>, <code>rf=</code> ou <code>ri=</code>). Partout, c'est <code>pct=100</code> : la valeur par défaut, donc sans effet. Seuls trois domaines utilisent déjà les nouvelles balises :</p>
+            <div class="tw">
+              <table class="t duo releve">
+                <thead><tr><th scope="col">Domaine</th><th scope="col">Ce que montre son DMARC</th></tr></thead>
+                <tbody>
+                  <tr><td><code>gouv.fr</code></td><td><code>psd=y</code> : il se déclare suffixe public, au-dessus des domaines des ministères</td></tr>
+                  <tr><td><code>interieur.gouv.fr</code></td><td><code>psd=n</code> : il se déclare domaine de l'organisation</td></tr>
+                  <tr><td><code>doctolib.fr</code></td><td><code>np=reject</code>, <code>psd=n</code> et <code>t=n</code> : les trois nouvelles balises</td></tr>
+                  <tr><td><code>impots.gouv.fr</code></td><td><code>pct=100</code> et une limite de taille <code>!5m</code> sur ses adresses de rapport : deux restes de la RFC 7489, sans effet</td></tr>
+                  <tr><td><code>microsoft.com</code>, <code>yahoo.com</code></td><td><code>pct=100</code> : même cas</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Ce que j'en retiens</h4>
+            <p>Le conseil du sujet 2, « aller par étapes jusqu'à <code>reject</code> », reste juste, mais la norme y met maintenant des conditions : DKIM obligatoire, et des durées minimales. Le domaine de mon premier client (sujet 1) n'est pas concerné : il n'envoie aucun e-mail, personne n'y écrit sur une liste, et son DMARC en <code>reject</code> reste le bon choix.</p>
+            <p>Mon <a href="projets/homelab-etape-4.html">outil d'audit</a>, lui, lit encore <code>pct=</code> selon la RFC 7489 : un <code>quarantine</code> avec <code>pct=0</code> y sort en orange. C'est la prochaine mise à jour à faire : lire <code>t=y</code> à la place, et signaler <code>pct</code>, <code>rf</code> et <code>ri</code> comme abandonnées.</p>
+            <h4>Ce que doit faire une entreprise</h4>
+            <p>Rien ne casse du jour au lendemain : un enregistrement écrit pour la RFC 7489 reste lu. Mais il faut le relire avec la nouvelle norme :</p>
+            <ul>
+              <li>Enlever <code>pct=</code>, <code>rf=</code> et <code>ri=</code>. Si <code>pct=0</code> servait à tester, le remplacer par <code>t=y</code>.</li>
+              <li>Vérifier que <strong>tous</strong> les services qui envoient au nom du domaine (liste du sujet 1) signent en DKIM : c'est obligatoire en <code>reject</code>.</li>
+              <li>Suivre les durées de la RFC avant <code>reject</code> : au moins un mois en <code>none</code> avec <code>rua=</code>, puis aussi longtemps en <code>quarantine</code>, en comparant les rapports.</li>
+              <li>Si les salariés écrivent sur des listes de diffusion (associations, projets open source, listes professionnelles) : rester en <code>quarantine</code>, ou les prévenir avant de passer en <code>reject</code>.</li>
+              <li>Ajouter <code>np=reject</code> : les faux sous-domaines inventés par un escroc sont refusés, même si le domaine principal est encore en <code>none</code> ou en <code>quarantine</code>.</li>
+            </ul>
+            <ol class="etapes" aria-label="Les étapes jusqu'à reject selon la RFC 9989">
+              <li><b><code>p=none</code></b>avec <code>rua=</code> : au moins un mois</li>
+              <li><b>DKIM partout</b>chaque service qui envoie signe</li>
+              <li><b><code>quarantine</code></b>aussi longtemps, en comparant les rapports</li>
+              <li><b><code>reject</code></b>si aucun e-mail légitime n'est touché</li>
+            </ol>
+            <figure class="dmarc-rec">
+              <p class="rec">TXT de <code>_dmarc.example.com</code> (étape 3) :<br><code>v=DMARC1; p=quarantine; np=reject; rua=mailto:dmarc@example.com</code></p>
+              <dl>
+                <div><dt><code>p=quarantine</code></dt><dd>un e-mail au nom de example.com qui échoue part en spam</dd></div>
+                <div><dt><code>np=reject</code></dt><dd>un e-mail au nom d'un sous-domaine qui n'existe pas, comme paiement.example.com, est refusé</dd></div>
+                <div><dt><code>rua=mailto:…</code></dt><dd>l'adresse où les messageries envoient leurs rapports (RFC 9990)</dd></div>
+                <div><dt>pas de <code>pct=</code></dt><dd>la balise est abandonnée ; pour tester, on ajoute <code>t=y</code></dd></div>
+              </dl>
+              <figcaption>Un enregistrement DMARC écrit pour la RFC 9989.</figcaption>
+            </figure>
+            <h4>Sources</h4>
+            <ul class="sources">
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9989" rel="noopener">RFC 9989 (sections 4.7 et 4.10 : balises et recherche dans le DNS ; 7.4 : <code>reject</code> ; annexes A.6 et C : <code>pct</code> et les changements)</a></li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9990" rel="noopener">RFC 9990 (rapports agrégés)</a></li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc9991" rel="noopener">RFC 9991 (rapports d'échec)</a></li>
+              <li>Relevé DNS personnel des enregistrements <code>_dmarc</code> de 84 domaines, le 30/11/2026</li>
             </ul>
           </div>
         </details>

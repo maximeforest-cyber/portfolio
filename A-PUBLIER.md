@@ -19,7 +19,7 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
 | jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
 
-## 2026-11-30 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
+## 2026-12-01 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
 
 - Statut : à relire
 - Lien : https://forestmaxime-pf.fr/#veille-rfc-9989

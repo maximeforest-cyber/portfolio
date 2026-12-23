@@ -1,16 +1,16 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/mac-flooding.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAC flooding : saturer un switch, puis le protéger | Maxime Forest</title>
 <meta name="description" content="Compte rendu de TP : attaque par saturation de la table d&#x27;adresses MAC d&#x27;un switch Cisco depuis Kali Linux, observée avec Wireshark (connexions FTP d&#x27;autres postes visibles, contenu protégé par TLS), puis protection des ports avec port-security.">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/mac-flooding.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/mac-flooding.html">
@@ -20,109 +20,91 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="MAC flooding : saturer un switch, puis le protéger, sur le portfolio de Maxime Forest">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Travaux pratiques, septembre 2026, en binôme</p>
+<h1>MAC flooding : saturer un switch, puis le protéger</h1>
+<p>Attaque par saturation de la table d'adresses MAC d'un switch Cisco, lancée depuis Kali Linux et observée avec Wireshark, puis protection des ports avec port-security.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-mac-flooding">← Projets et stages</a></p>
-    <p class="kicker">Travaux pratiques · <b>septembre 2026</b> · en binôme</p>
-    <h1>MAC flooding : saturer un switch, puis le protéger</h1>
-    <p class="lead">Attaque par saturation de la table d'adresses MAC d'un switch Cisco, lancée depuis Kali Linux et observée avec Wireshark, puis protection des ports avec port-security.</p>
-    <dl class="facts"><div><dt>Cadre</dt><dd>TP de 2<sup>e</sup> année de BTS SIO, en binôme, sur un petit réseau de test</dd></div><div><dt>Matériel</dt><dd>Deux switchs Cisco, une machine virtuelle Kali Linux (l'attaquant), un serveur FTP FileZilla Server et un client FTP</dd></div><div><dt>Points clés</dt><dd>Table d'adresses MAC, inondation, capture et lecture de trames avec Wireshark, FTP avec AUTH TLS, port-security</dd></div><div><dt>Résultat</dt><dd>Table MAC saturée (8 000 adresses, plus aucune place libre) et connexions FTP d'autres postes visibles dans Wireshark ; avec port-security, le port n'accepte plus que 2 adresses et signale l'attaque</dd></div></dl>
-    <ul class="tags"><li>Wireshark</li><li>Kali Linux</li><li>Cisco</li><li>Port-security</li><li>Sécurité de niveau 2</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Schéma simplifié. Des milliers de fausses adresses remplissent la table : le switch envoie alors à tout le VLAN les trames dont il ne connaît plus la destination." viewBox="0 0 490 430" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="430"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M245 262 Q250.0 276.0 245 300" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M185 340 Q152.5 350.0 110 370" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M305 340 Q347.5 350.0 380 370" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><g transform="translate(35.0 28.0) scale(1.1)"><path d="M32 60 C18 50 18 14 50 12 C82 14 82 50 68 60 V70 H32 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="38" cy="40" r="7" stroke="#b32121" stroke-width="3" fill="none"/><circle cx="62" cy="40" r="7" stroke="#b32121" stroke-width="3" fill="none"/><path d="M50 48 l-4 7 h8 Z M42 62 v8 M50 62 v8 M58 62 v8" stroke="#1d3fa8" stroke-width="2.2" fill="none"/></g><path d="M183.0 205.0 h120 v40 h-120 Z M183.0 205.0 l14 -14 h120 l-14 14 M317.0 191.0 v40 l-14 14" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M193.0 219.0 h10.953333333333333 v13 h-10.953333333333333 Z M210.66666666666666 219.0 h10.953333333333333 v13 h-10.953333333333333 Z M228.33333333333334 219.0 h10.953333333333333 v13 h-10.953333333333333 Z M246.0 219.0 h10.953333333333333 v13 h-10.953333333333333 Z M263.6666666666667 219.0 h10.953333333333333 v13 h-10.953333333333333 Z M281.3333333333333 219.0 h10.953333333333333 v13 h-10.953333333333333 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M183.0 302.0 h120 v40 h-120 Z M183.0 302.0 l14 -14 h120 l-14 14 M317.0 288.0 v40 l-14 14" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M193.0 316.0 h10.953333333333333 v13 h-10.953333333333333 Z M210.66666666666666 316.0 h10.953333333333333 v13 h-10.953333333333333 Z M228.33333333333334 316.0 h10.953333333333333 v13 h-10.953333333333333 Z M246.0 316.0 h10.953333333333333 v13 h-10.953333333333333 Z M263.6666666666667 316.0 h10.953333333333333 v13 h-10.953333333333333 Z M281.3333333333333 316.0 h10.953333333333333 v13 h-10.953333333333333 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M130 92 L154 120 M152.7 112.1 L154 120 L146.4 117.5" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M160 124 L184 152 M182.7 144.1 L184 152 L176.4 149.5" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M190 156 L214 184 M212.7 176.1 L214 184 L206.4 181.5" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M118 128 L142 156 M140.7 148.1 L142 156 L134.4 153.5" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M148 160 L172 188 M170.7 180.1 L172 188 L164.4 185.5" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M59.2 338.4 h41.6 v67.2 h-41.6 Z M100.80000000000001 338.4 l9.600000000000001 -8.0 h-41.6 l-9.600000000000001 8.0 M110.4 330.4 v67.2 l-9.600000000000001 8.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M66.4 349.59999999999997 h27.200000000000003 M66.4 358.4 h27.200000000000003 M66.4 367.2 h27.200000000000003" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="80" cy="391.2" r="4.0" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M369.3 343.1 h71.39999999999999 v44.199999999999996 h-71.39999999999999 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M398.2 387.3 l-4 11.9 M411.8 387.3 l4 11.9 M381.2 400.05 h47.6" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M330 96 h130 v84 h-130 Z M330 118 h130 M330 138 h130 M330 158 h130 M395 118 v62" stroke="#1d3fa8" stroke-width="2.2" fill="#fff"/></g>
+<g aria-hidden="true"><text x="142" y="60" fill="#1d3fa8" font-size="23" font-weight="600" text-anchor="start">Kali</text><text x="395" y="88" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">table MAC</text><text x="395" y="206" fill="#b32121" font-size="23" font-weight="700" text-anchor="middle">pleine</text><text x="80" y="428" fill="#1d3fa8" font-size="19" font-weight="600" text-anchor="middle">serveur FTP</text><text x="405" y="428" fill="#1d3fa8" font-size="19" font-weight="600" text-anchor="middle">client</text></g>
+</svg>
+<figcaption>Schéma simplifié. Des milliers de fausses adresses remplissent la table : le switch envoie alors à tout le VLAN les trames dont il ne connaît plus la destination.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Principe de l'attaque</a></li><li><a href="#partie-2"><span>02</span>Réseau de test</a></li><li><a href="#partie-3"><span>03</span>Avant l'attaque</a></li><li><a href="#partie-4"><span>04</span>Table MAC saturée</a></li><li><a href="#partie-5"><span>05</span>Ce que voit Wireshark</a></li><li><a href="#partie-6"><span>06</span>Protection : port-security</a></li><li><a href="#partie-7"><span>07</span>Bilan</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Principe de l'attaque</h2>
-<p>Un switch retient, dans sa table d'adresses MAC, sur quel port se trouve chaque machine. Il envoie ainsi chaque trame seulement sur le port de son destinataire : un poste ne voit pas les échanges des autres.</p>
-<p>Cette table a une taille limitée. L'attaque MAC flooding l'inonde de trames aux adresses MAC source inventées, jusqu'à la remplir. Le switch ne peut plus apprendre où sont les vraies machines : il envoie alors leurs trames sur tous ses ports, comme un simple concentrateur. L'attaquant peut capturer des échanges qui ne lui sont pas destinés.</p>
+<div class="faits">
+<div class="deux"><div><h2>Cadre</h2><p>TP de 2<sup>e</sup> année de BTS SIO, en binôme, sur un petit réseau de test.</p></div><div><h2>Matériel</h2><p>Deux switchs Cisco, une machine virtuelle Kali Linux (l'attaquant), un serveur FTP FileZilla Server et un client FTP.</p></div><div><h2>Points clés</h2><p>Table d'adresses MAC, inondation, capture et lecture de trames avec Wireshark, FTP avec AUTH TLS, port-security.</p></div><div><h2>Résultat</h2><p>Table MAC saturée (8 000 adresses, plus aucune place libre) et connexions FTP d'autres postes visibles dans Wireshark ; avec port-security, le port n'accepte plus que 2 adresses et signale l'attaque.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Wireshark, Kali Linux, Cisco, Port-security, Sécurité de niveau 2</p>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Réseau de test</h2>
-<p>Le réseau de test, dans le VLAN 1 :</p>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Machine</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td>Kali Linux</td><td>L'attaquant, une machine virtuelle VirtualBox ; Wireshark capture le trafic de son côté</td></tr><tr><td>192.168.57.2</td><td>Serveur FTP (FileZilla Server)</td></tr><tr><td>192.168.57.4</td><td>Client FTP</td></tr><tr><td>Deux switchs Cisco</td><td>Reliés entre eux ; les machines y sont réparties</td></tr></tbody></table></div>
-<p>Avant l'attaque, la table de l'un des switchs ne contient que 3 adresses, pour 7 380 places encore libres :</p>
-<figure class="shot"><a href="img/mac-flooding-01.webp"><img src="img/mac-flooding-01.webp" alt="Sortie du switch : Dynamic Address Count 3, Total Mac Addresses 3, Total Mac Address Space Available 7380." width="507" height="232" loading="lazy"></a><figcaption><b>Fig. 1</b> La table MAC d'un switch avant l'attaque : 3 adresses.</figcaption></figure>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M32 60 C18 50 18 14 50 12 C82 14 82 50 68 60 V70 H32 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="38" cy="40" r="7" stroke="#b32121" stroke-width="3" fill="none"/><circle cx="62" cy="40" r="7" stroke="#b32121" stroke-width="3" fill="none"/><path d="M50 48 l-4 7 h8 Z M42 62 v8 M50 62 v8 M58 62 v8" stroke="#1d3fa8" stroke-width="2.2" fill="none"/></g></svg>
+<h2><span>1.</span> Principe de l'attaque</h2>
+<div class="texte">
+<p>Un switch retient, dans sa table d'adresses MAC, sur quel port se trouve chaque machine. Il envoie ainsi chaque trame seulement sur le port de son destinataire : un poste ne voit pas les échanges des autres.</p>
+<p>Cette table a une taille limitée. L'attaque MAC flooding l'inonde de trames aux adresses MAC source inventées, jusqu'à la remplir. Le switch ne peut plus apprendre où sont les vraies machines : il envoie alors leurs trames sur tous ses ports, comme un simple concentrateur. L'attaquant peut capturer des échanges qui ne lui sont pas destinés.</p>
 </div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Avant l'attaque</h2>
-<p>Côté attaquant, Wireshark ne voit que son propre trafic (requêtes DNS, ping) et les trames que les switchs envoient à tous : annonces Spanning Tree (STP) et CDP. Les échanges entre le client et le serveur FTP n'y apparaissent pas : le switch ne les envoie pas sur ce port.</p>
-<figure class="shot"><a href="img/mac-flooding-02.webp"><img src="img/mac-flooding-02.webp" alt="Capture Wireshark avant l'attaque : requêtes DNS et ping du poste attaquant, réponses ICMP, une trame STP et une trame CDP du switch." width="1599" height="362" loading="lazy"></a><figcaption><b>Fig. 2</b> Wireshark avant l'attaque : le poste attaquant ne voit que son trafic et les trames des switchs.</figcaption></figure>
-</div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>Table MAC saturée</h2>
-<p>Depuis Kali, l'outil d'attaque envoie des milliers de trames avec des adresses MAC source au hasard. Les tables des deux switchs se remplissent ; sur celui de la figure 3 : 8 000 adresses, plus aucune place libre.</p>
-<figure class="shot"><a href="img/mac-flooding-03.webp"><img src="img/mac-flooding-03.webp" alt="Sortie du switch pendant l'attaque : Dynamic Address Count 8000, Total Mac Addresses 8000, Total Mac Address Space Available 0." width="466" height="193" loading="lazy"></a><figcaption><b>Fig. 3</b> La table MAC d'un switch pendant l'attaque : 8 000 adresses, 0 place libre.</figcaption></figure>
-</div>
-<div class="part" id="partie-5">
-<h2><span class="n">05</span>Ce que voit Wireshark</h2>
-<p>La capture dépasse maintenant 9 millions de trames. En n'affichant que le FTP, on voit les connexions du client 192.168.57.4 au serveur 192.168.57.2, qui ne sont pas destinées au poste attaquant : le switch les envoie désormais sur tous ses ports.</p>
-<figure class="shot"><a href="img/mac-flooding-04.webp"><img src="img/mac-flooding-04.webp" alt="Capture Wireshark pendant l'attaque, limitée au FTP : entre 192.168.57.2 et 192.168.57.4, la bannière 220-FileZilla Server 1.12.6, la commande AUTH TLS et la réponse 234 Using authentication type TLS, répétées pour plusieurs connexions." width="1345" height="546" loading="lazy"></a><figcaption><b>Fig. 4</b> Pendant l'attaque, Wireshark voit les connexions FTP entre deux autres postes.</figcaption></figure>
-<p>On voit qui se connecte à qui et à quel moment, ainsi que le nom et la version du serveur (FileZilla Server 1.12.6). Mais chaque connexion commence par <span class="k">AUTH TLS</span>, et le serveur l'accepte (<span class="k">234 Using authentication type TLS</span>). La suite est chiffrée : l'identifiant, le mot de passe et les fichiers échangés ne sont pas lisibles dans la capture.</p>
-<p>Avec un FTP sans TLS, l'identifiant et le mot de passe passeraient en clair (commandes <span class="k">USER</span> et <span class="k">PASS</span>) et seraient lisibles dans cette même capture. Ici, seuls les trois premiers messages FTP de chaque connexion sont en clair : le chiffrement protège le contenu, même quand le switch ne joue plus son rôle.</p>
-</div>
-<div class="part" id="partie-6">
-<h2><span class="n">06</span>Protection : port-security</h2>
-<p>Port-security limite le nombre d'adresses MAC qu'un port du switch accepte. Nous l'avons configuré sur le port de Kali, FastEthernet0/1 :</p>
-<pre class="cmd"><code>interface FastEthernet0/1
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M33.6 28 L36.9 32.4 L44.6 21.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 42 L36.9 46.4 L44.6 35.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 56 L36.9 60.4 L44.6 49.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M48 28 h18 M48 42 h18 M48 56 h14" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>2.</span> Réseau de test</h2>
+<div class="texte"><p>Le réseau de test, dans le VLAN 1 :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Réseau de test</span> <small>(1 capture, 1 tableau)</small><span class="vues"><img src="img/mac-flooding-01.webp" width="507" height="232" alt="" loading="lazy"></span></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Machine</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td>Kali Linux</td><td>L'attaquant, une machine virtuelle VirtualBox ; Wireshark capture le trafic de son côté</td></tr><tr><td>192.168.57.2</td><td>Serveur FTP (FileZilla Server)</td></tr><tr><td>192.168.57.4</td><td>Client FTP</td></tr><tr><td>Deux switchs Cisco</td><td>Reliés entre eux ; les machines y sont réparties</td></tr></tbody></table></div><p>Avant l'attaque, la table de l'un des switchs ne contient que 3 adresses, pour 7 380 places encore libres :</p><figure class="shot"><a href="img/mac-flooding-01.webp"><img src="img/mac-flooding-01.webp" alt="Sortie du switch : Dynamic Address Count 3, Total Mac Addresses 3, Total Mac Address Space Available 7380." width="507" height="232" loading="lazy"></a><figcaption><b>Fig. 1</b> La table MAC d'un switch avant l'attaque : 3 adresses.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M5.19 28.4 h81.60 v27.20 h-81.60 Z M5.19 28.4 l9.52 -9.52 h81.60 l-9.52 9.52 M96.32 18.87 v27.20 l-9.52 9.52" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M11.99 37.92 h7.44 v8.84 h-7.44 Z M24.01 37.92 h7.44 v8.84 h-7.44 Z M36.02 37.92 h7.44 v8.84 h-7.44 Z M48.04 37.92 h7.44 v8.84 h-7.44 Z M60.05 37.92 h7.44 v8.84 h-7.44 Z M72.06 37.92 h7.44 v8.84 h-7.44 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>3.</span> Avant l'attaque</h2>
+<div class="texte"><p>Côté attaquant, Wireshark ne voit que son propre trafic (requêtes DNS, ping) et les trames que les switchs envoient à tous : annonces Spanning Tree (STP) et CDP. Les échanges entre le client et le serveur FTP n'y apparaissent pas : le switch ne les envoie pas sur ce port.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Avant l'attaque</span> <small>(1 capture)</small><span class="vues"><img src="img/mac-flooding-02.webp" width="1599" height="362" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/mac-flooding-02.webp"><img src="img/mac-flooding-02.webp" alt="Capture Wireshark avant l'attaque : requêtes DNS et ping du poste attaquant, réponses ICMP, une trame STP et une trame CDP du switch." width="1599" height="362" loading="lazy"></a><figcaption><b>Fig. 2</b> Wireshark avant l'attaque : le poste attaquant ne voit que son trafic et les trames des switchs.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18 62 L26 44 L70 8 L82 22 L38 58 Z M26 44 L38 58 M62 15 L74 29" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 62 l7 -3 l-3 -5 Z" stroke="#b32121" stroke-width="2.4" fill="none"/><path d="M40 72 C52 66 64 78 86 68" stroke="#b32121" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>4.</span> Table MAC saturée</h2>
+<div class="texte"><p>Depuis Kali, l'outil d'attaque envoie des milliers de trames avec des adresses MAC source au hasard. Les tables des deux switchs se remplissent ; sur celui de la figure 3 : 8 000 adresses, plus aucune place libre.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Table MAC saturée</span> <small>(1 capture)</small><span class="vues"><img src="img/mac-flooding-03.webp" width="466" height="193" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/mac-flooding-03.webp"><img src="img/mac-flooding-03.webp" alt="Sortie du switch pendant l'attaque : Dynamic Address Count 8000, Total Mac Addresses 8000, Total Mac Address Space Available 0." width="466" height="193" loading="lazy"></a><figcaption><b>Fig. 3</b> La table MAC d'un switch pendant l'attaque : 8 000 adresses, 0 place libre.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M14 8 h36 l12 12 v52 h-48 Z M50 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M23 28 h28 M23 38 h28 M23 48 h28 M23 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="62" cy="46" r="14" stroke="#b32121" stroke-width="3" fill="#fff"/><path d="M72 56 l14 14" stroke="#b32121" stroke-width="4.4" fill="none"/></g></svg>
+<h2><span>5.</span> Ce que voit Wireshark</h2>
+<div class="texte"><p>La capture dépasse maintenant 9 millions de trames. En n'affichant que le FTP, on voit les connexions du client 192.168.57.4 au serveur 192.168.57.2, qui ne sont pas destinées au poste attaquant : le switch les envoie désormais sur tous ses ports.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Ce que voit Wireshark</span> <small>(1 capture)</small><span class="vues"><img src="img/mac-flooding-04.webp" width="1345" height="546" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/mac-flooding-04.webp"><img src="img/mac-flooding-04.webp" alt="Capture Wireshark pendant l'attaque, limitée au FTP : entre 192.168.57.2 et 192.168.57.4, la bannière 220-FileZilla Server 1.12.6, la commande AUTH TLS et la réponse 234 Using authentication type TLS, répétées pour plusieurs connexions." width="1345" height="546" loading="lazy"></a><figcaption><b>Fig. 4</b> Pendant l'attaque, Wireshark voit les connexions FTP entre deux autres postes.</figcaption></figure><p>On voit qui se connecte à qui et à quel moment, ainsi que le nom et la version du serveur (FileZilla Server 1.12.6). Mais chaque connexion commence par <span class="k">AUTH TLS</span>, et le serveur l'accepte (<span class="k">234 Using authentication type TLS</span>). La suite est chiffrée : l'identifiant, le mot de passe et les fichiers échangés ne sont pas lisibles dans la capture.</p><p>Avec un FTP sans TLS, l'identifiant et le mot de passe passeraient en clair (commandes <span class="k">USER</span> et <span class="k">PASS</span>) et seraient lisibles dans cette même capture. Ici, seuls les trois premiers messages FTP de chaque connexion sont en clair : le chiffrement protège le contenu, même quand le switch ne joue plus son rôle.</p></div></details></div>
+</section>
+<section class="part" id="partie-6">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M36.95 37.1 v-13.04 a13.04 13.04 0 0 1 26.09 0 v13.04" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M28.25 37.1 h43.5 v33.35 h-43.5 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="50.15" r="4.35" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M50 54.5 v7.25" stroke="#1d3fa8" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>6.</span> Protection : port-security</h2>
+<div class="texte"><p>Port-security limite le nombre d'adresses MAC qu'un port du switch accepte. Nous l'avons configuré sur le port de Kali, FastEthernet0/1 :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Protection : port-security</span> <small>(1 capture, 1 extrait de commandes)</small><span class="vues"><img src="img/mac-flooding-05.webp" width="1824" height="270" alt="" loading="lazy"></span></summary><div class="depli"><pre class="cmd"><code>interface FastEthernet0/1
  switchport mode access
  switchport port-security
  switchport port-security maximum 2
  switchport port-security violation restrict
- switchport port-security mac-address sticky</code></pre>
-<ul class="b"><li>Port-security refuse un port en mode dynamique : <span class="k">switchport mode access</span> le fixe en mode accès.</li><li><span class="k">maximum 2</span> : le port accepte au plus 2 adresses MAC.</li><li><span class="k">sticky</span> : le switch retient ces adresses et les ajoute à sa configuration.</li><li><span class="k">violation restrict</span> : les trames des autres adresses sont refusées et chaque violation est signalée dans les journaux, sans couper le port.</li></ul>
-<p>Les alertes de la figure 5 sont signalées sur FastEthernet0/6, le port qui relie les deux switchs : port-security y était donc actif aussi, et c'est par ce lien qu'arrivaient les trames de Kali. Sur un lien entre deux switchs, une limite de 2 adresses bloquerait aussi les autres machines qui passent par ce lien : la protection se place d'abord sur les ports des postes.</p>
-<figure class="shot"><a href="img/mac-flooding-05.webp"><img src="img/mac-flooding-05.webp" alt="Sortie du switch après la protection : 0 adresse dynamique, 2 adresses statiques, 7309 places libres, puis trois messages PORT_SECURITY-2-PSECURE_VIOLATION causés par l'adresse MAC 0800.275a.87bc sur FastEthernet0/6." width="1824" height="270" loading="lazy"></a><figcaption><b>Fig. 5</b> Avec port-security : 2 adresses retenues, et les alertes de violation.</figcaption></figure>
-<aside class="verif" aria-label="Vérification">
+ switchport port-security mac-address sticky</code></pre><ul class="b"><li>Port-security refuse un port en mode dynamique : <span class="k">switchport mode access</span> le fixe en mode accès.</li><li><span class="k">maximum 2</span> : le port accepte au plus 2 adresses MAC.</li><li><span class="k">sticky</span> : le switch retient ces adresses et les ajoute à sa configuration.</li><li><span class="k">violation restrict</span> : les trames des autres adresses sont refusées et chaque violation est signalée dans les journaux, sans couper le port.</li></ul><p>Les alertes de la figure 5 sont signalées sur FastEthernet0/6, le port qui relie les deux switchs : port-security y était donc actif aussi, et c'est par ce lien qu'arrivaient les trames de Kali. Sur un lien entre deux switchs, une limite de 2 adresses bloquerait aussi les autres machines qui passent par ce lien : la protection se place d'abord sur les ports des postes.</p><figure class="shot"><a href="img/mac-flooding-05.webp"><img src="img/mac-flooding-05.webp" alt="Sortie du switch après la protection : 0 adresse dynamique, 2 adresses statiques, 7309 places libres, puis trois messages PORT_SECURITY-2-PSECURE_VIOLATION causés par l'adresse MAC 0800.275a.87bc sur FastEthernet0/6." width="1824" height="270" loading="lazy"></a><figcaption><b>Fig. 5</b> Avec port-security : 2 adresses retenues, et les alertes de violation.</figcaption></figure><aside class="verif" aria-label="Vérification">
 <p class="verif-t">Vérification</p>
-<p>Après la mise en place de la protection, la table du switch de la figure 5 ne contient plus que 2 adresses, retenues par <span class="k">sticky</span>, et il reste 7 309 places libres. Le switch affiche des messages <span class="k">%PORT_SECURITY-2-PSECURE_VIOLATION</span> sur FastEthernet0/6, pour l'adresse 0800.275a.87bc. Elle commence par 08:00:27, le préfixe des cartes réseau VirtualBox : c'est la machine Kali. Voir la figure 5.</p>
-</aside>
-</div>
-<div class="part" id="partie-7">
-<h2><span class="n">07</span>Bilan</h2>
-<ul class="b"><li>Un switch ne protège pas, à lui seul, la confidentialité du trafic : une fois sa table saturée, un poste du même réseau capture les échanges des autres.</li><li>Le chiffrement limite les dégâts : grâce à TLS, la capture montre les connexions FTP, mais pas les identifiants ni les fichiers.</li><li>Port-security limite les adresses retenues sur les ports où il est placé : sur le switch de la figure 5, il n'en reste que 2 malgré l'attaque. Le mode <span class="k">restrict</span> garde le port actif et signale l'attaque ; le mode <span class="k">shutdown</span>, utilisé par défaut, couperait complètement le port.</li></ul>
-<p>Ce TP m'a fait lire une vraie capture avec Wireshark : séparer le trafic de l'attaque du reste, filtrer un protocole, et repérer ce qui passe en clair et ce qui est chiffré.</p>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="spanning-tree.html"><span>Précédent</span>Spanning Tree : des liens de secours sur le LAN</a><a class="next" href="nas-gpo.html"><span>Suivant</span>Serveur NAS TrueNAS et GPO</a></nav>
-    </article>
-  </div>
-</div>
-
+<p>Après la mise en place de la protection, la table du switch de la figure 5 ne contient plus que 2 adresses, retenues par <span class="k">sticky</span>, et il reste 7 309 places libres. Le switch affiche des messages <span class="k">%PORT_SECURITY-2-PSECURE_VIOLATION</span> sur FastEthernet0/6, pour l'adresse 0800.275a.87bc. Elle commence par 08:00:27, le préfixe des cartes réseau VirtualBox : c'est la machine Kali. Voir la figure 5.</p>
+</aside></div></details></div>
+</section>
+<section class="part" id="partie-7">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18 8 h38 l12 12 v52 h-50 Z M56 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M27 26 h30 M27 36 h30 M27 46 h30 M27 56 h18 " stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="70" cy="56" r="15" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M61.6 56 L66.4 62.4 L77.6 47.2" stroke="#106a3e" stroke-width="3.4" fill="none"/></g></svg>
+<h2><span>7.</span> Bilan</h2>
+<div class="texte"><details class="suite-partie"><summary>Lire cette partie<span class="vh"> : Bilan</span></summary><div class="depli"><ul class="b"><li>Un switch ne protège pas, à lui seul, la confidentialité du trafic : une fois sa table saturée, un poste du même réseau capture les échanges des autres.</li><li>Le chiffrement limite les dégâts : grâce à TLS, la capture montre les connexions FTP, mais pas les identifiants ni les fichiers.</li><li>Port-security limite les adresses retenues sur les ports où il est placé : sur le switch de la figure 5, il n'en reste que 2 malgré l'attaque. Le mode <span class="k">restrict</span> garde le port actif et signale l'attaque ; le mode <span class="k">shutdown</span>, utilisé par défaut, couperait complètement le port.</li></ul><p>Ce TP m'a fait lire une vraie capture avec Wireshark : séparer le trafic de l'attaque du reste, filtrer un protocole, et repérer ce qui passe en clair et ce qui est chiffré.</p></div></details></div>
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="spanning-tree.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26.0 8.0 h48.0 v16.0 h-48.0 Z M26.0 8.0 l5.60 -5.60 h48.0 l-5.60 5.60 M79.6 2.39 v16.0 l-5.60 5.60" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30.0 13.60 h4.38 v5.2 h-4.38 Z M37.06 13.60 h4.38 v5.2 h-4.38 Z M44.13 13.60 h4.38 v5.2 h-4.38 Z M51.2 13.60 h4.38 v5.2 h-4.38 Z M58.26 13.60 h4.38 v5.2 h-4.38 Z M65.33 13.60 h4.38 v5.2 h-4.38 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M-0.40 57.2 h40.80 v13.60 h-40.80 Z M-0.40 57.2 l4.76 -4.76 h40.80 l-4.76 4.76 M45.16 52.44 v13.60 l-4.76 4.76" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M2.99 61.96 h3.72 v4.42 h-3.72 Z M9.00 61.96 h3.72 v4.42 h-3.72 Z M15.01 61.96 h3.72 v4.42 h-3.72 Z M21.02 61.96 h3.72 v4.42 h-3.72 Z M27.02 61.96 h3.72 v4.42 h-3.72 Z M33.03 61.96 h3.72 v4.42 h-3.72 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M57.59 57.2 h40.80 v13.60 h-40.80 Z M57.59 57.2 l4.76 -4.76 h40.80 l-4.76 4.76 M103.16 52.44 v13.60 l-4.76 4.76" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M60.99 61.96 h3.72 v4.42 h-3.72 Z M67.00 61.96 h3.72 v4.42 h-3.72 Z M73.01 61.96 h3.72 v4.42 h-3.72 Z M79.02 61.96 h3.72 v4.42 h-3.72 Z M85.02 61.96 h3.72 v4.42 h-3.72 Z M91.03 61.96 h3.72 v4.42 h-3.72 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M42 26 L24 54 M58 26 L76 54" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path class="tirets" d="M42 66 H56" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M44.2 47.2 L53.8 56.8 M53.8 46.6 L43.6 56.8" stroke="#b32121" stroke-width="3.4" fill="none"/></g></svg><span>Précédent</span> Spanning Tree : des liens de secours sur le LAN</a><a href="nas-gpo.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10.64 14.94 h78.72 v54.12 h-78.72 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M17.2 22.32 h12.29 v39.36 h-12.29 Z M34.42 22.32 h12.29 v39.36 h-12.29 Z M51.64 22.32 h12.29 v39.36 h-12.29 Z M68.86 22.32 h12.29 v39.36 h-12.29 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg><span>Suivant</span> Serveur NAS TrueNAS et GPO</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

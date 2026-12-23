@@ -1,91 +1,73 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/glpi.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serveur GLPI dans Microsoft Azure | Maxime Forest</title>
 <meta name="description" content="Compte rendu : installation d&#x27;un serveur GLPI 12 sur une machine virtuelle Ubuntu dans Microsoft Azure, puis remontée de l&#x27;inventaire d&#x27;un poste Windows 11 avec GLPI Agent.">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/glpi.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/glpi.html">
 <meta property="og:title" content="Serveur GLPI dans Microsoft Azure | Maxime Forest">
 <meta property="og:description" content="Compte rendu : installation d&#x27;un serveur GLPI 12 sur une machine virtuelle Ubuntu dans Microsoft Azure, puis remontée de l&#x27;inventaire d&#x27;un poste Windows 11 avec GLPI Agent.">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Travaux pratiques, octobre 2026, en binôme</p>
+<h1>Serveur GLPI dans Microsoft Azure</h1>
+<p>Installation d'un serveur GLPI sur une machine virtuelle Ubuntu dans Microsoft Azure, puis remontée automatique de l'inventaire d'un poste Windows 11 grâce à GLPI Agent.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-glpi">← Projets et stages</a></p>
-    <p class="kicker">Travaux pratiques · <b>octobre 2026</b> · en binôme</p>
-    <h1>Serveur GLPI dans Microsoft Azure</h1>
-    <p class="lead">Installation d'un serveur GLPI sur une machine virtuelle Ubuntu dans Microsoft Azure, puis remontée automatique de l'inventaire d'un poste Windows 11 grâce à GLPI Agent.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>La Région Normandie veut un outil pour gérer les demandes d'intervention de ses lycées</dd></div><div><dt>Cadre</dt><dd>Travaux pratiques de 2<sup>e</sup> année de BTS SIO, en binôme</dd></div><div><dt>Environnement</dt><dd>Microsoft Azure (Azure for Students), Ubuntu Server 24.04, GLPI 12, Windows 11 Pro, GLPI Agent 1.21</dd></div><div><dt>Compétence</dt><dd>B1.1 – Gérer le patrimoine informatique</dd></div><div><dt>Résultat</dt><dd>L'inventaire d'un poste Windows 11 remonté dans GLPI par GLPI Agent : composants et 119 logiciels</dd></div></dl>
-    <ul class="tags"><li>GLPI</li><li>Microsoft Azure</li><li>Linux</li><li>Apache</li><li>MariaDB</li><li>Inventaire</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Le poste envoie seul son inventaire au serveur : composants et 119 logiciels." viewBox="0 0 490 420" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="420"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M119.0 175.5 C31.5 172.0 49.0 98.5 115.5 102.0 C115.5 35.5 224.0 21.5 248.5 67.0 C294.0 21.5 388.5 46.0 374.5 102.0 C451.5 105.5 451.5 175.5 374.5 175.5 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M216.4 83.8 h57.2 v92.4 h-57.2 Z M273.6 83.8 l13.200000000000001 -11.0 h-57.2 l-13.200000000000001 11.0 M286.8 72.8 v92.4 l-13.200000000000001 11.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M226.3 99.2 h37.400000000000006 M226.3 111.3 h37.400000000000006 M226.3 123.4 h37.400000000000006" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="245" cy="156.39999999999998" r="5.5" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M83.8 302.6 h92.4 v57.2 h-92.4 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M121.2 359.8 l-4 15.400000000000002 M138.8 359.8 l4 15.400000000000002 M99.19999999999999 376.3 h61.60000000000001" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M180 306 C220 280 236 240 243 196" stroke="#b32121" stroke-width="3" fill="none"/><path d="M234 210 l10 -15 l7 16" stroke="#b32121" stroke-width="3" fill="none"/><g transform="translate(335.0 270.0) scale(1)"><path d="M10 8 h34 l12 12 v50 h-46 Z M44 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 28 h5 v5 h-5 Z M18 41 h5 v5 h-5 Z M18 54 h5 v5 h-5 Z" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M29 31 h18 M29 44 h18 M29 57 h12" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M61.2 32.4 h33.6 v20.8 h-33.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.8 53.2 l-4 5.6000000000000005 M81.2 53.2 l4 5.6000000000000005 M66.8 59.2 h22.400000000000002" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M66 40 L54 36 M57.9 40.6 L54 36 L59.8 34.6" stroke="#b32121" stroke-width="2.4" fill="none"/></g></g>
+<g aria-hidden="true"><text x="300" y="118" fill="#1d3fa8" font-size="26" font-weight="700" text-anchor="start">GLPI</text><text x="300" y="144" fill="#1d3fa8" font-size="18" font-weight="400" text-anchor="start">sous Ubuntu</text><text x="84" y="66" fill="#1d3fa8" font-size="24" font-weight="600" text-anchor="middle">Azure</text><text x="385" y="378" fill="#b32121" font-size="21" font-weight="600" text-anchor="middle">inventaire</text><text x="130" y="402" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">Windows 11 et GLPI Agent</text></g>
+</svg>
+<figcaption>Le poste envoie seul son inventaire au serveur : composants et 119 logiciels.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte et rôle</a></li><li><a href="#partie-2"><span>02</span>Machine virtuelle sur Azure</a></li><li><a href="#partie-3"><span>03</span>Installation de GLPI</a></li><li><a href="#partie-4"><span>04</span>Sécurisation et inventaire</a></li><li><a href="#partie-5"><span>05</span>Poste client et GLPI Agent</a></li><li><a href="#partie-6"><span>06</span>Vérification</a></li><li><a href="#partie-7"><span>07</span>Difficultés et bilan</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Contexte et rôle</h2>
-<p>La Région Normandie souhaite un serveur GLPI pour suivre les demandes d'intervention de ses lycées. La mission consistait à l'installer sur Microsoft Azure, puis à vérifier que l'inventaire d'un poste client Windows remonte automatiquement dans GLPI.</p>
-<p>Le sujet prévoyait le plugin FusionInventory, mais il n'est plus compatible depuis GLPI 10 : l'inventaire est désormais intégré à GLPI, et l'agent FusionInventory a été remplacé par GLPI Agent.</p>
-<p>J'ai pris en charge le serveur : création de la machine virtuelle, installation et sécurisation de GLPI, activation de l'inventaire. Mon binôme s'est occupé de la machine virtuelle Windows et de la vérification de l'inventaire. Nous avons rédigé ensemble la procédure d'installation et de configuration.</p>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>La Région Normandie veut un outil pour gérer les demandes d'intervention de ses lycées.</p></div><div><h2>Cadre</h2><p>Travaux pratiques de 2<sup>e</sup> année de BTS SIO, en binôme.</p></div><div><h2>Environnement</h2><p>Microsoft Azure (Azure for Students), Ubuntu Server 24.04, GLPI 12, Windows 11 Pro, GLPI Agent 1.21.</p></div><div><h2>Compétence</h2><p>B1.1 – Gérer le patrimoine informatique.</p></div><div><h2>Résultat</h2><p>L'inventaire d'un poste Windows 11 remonté dans GLPI par GLPI Agent : composants et 119 logiciels.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> GLPI, Microsoft Azure, Linux, Apache, MariaDB, Inventaire</p>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Machine virtuelle sur Azure</h2>
-<p>Dans le portail Azure, un groupe de ressources <span class="k">rg-glpi</span> regroupe tout ce qui concerne le serveur. La machine virtuelle <span class="k">vm-glpi</span> y est créée :</p>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Paramètre</th><th scope="col">Valeur</th></tr></thead><tbody><tr><td>Image</td><td>Ubuntu Server 24.04 LTS (x64)</td></tr><tr><td>Taille</td><td>Standard_B2s_v2 : 2 vCPU, 8 Go de RAM, disque de 30 Go</td></tr><tr><td>Région</td><td>Poland Central</td></tr><tr><td>Authentification</td><td>Clé SSH, utilisateur azureuser</td></tr><tr><td>Ports entrants</td><td>22 (SSH), 80 (HTTP), 443 (HTTPS)</td></tr><tr><td>Adresses</td><td>IP privée 172.16.0.4, IP publique statique</td></tr></tbody></table></div>
-<figure class="shot"><a href="img/glpi-01.webp"><img src="img/glpi-01.webp" alt="Formulaire de création de la machine virtuelle vm-glpi : abonnement Azure for Students, groupe rg-glpi, région Poland Central, image Ubuntu Server 24.04 LTS." width="556" height="412" loading="lazy"></a><figcaption><b>Fig. 1</b> Création de la machine virtuelle vm-glpi.</figcaption></figure>
-<p>L'adresse IP publique est passée en statique : elle ne change plus au redémarrage, ce qui compte car les agents d'inventaire l'utilisent pour joindre le serveur.</p>
-<figure class="shot"><a href="img/glpi-02.webp"><img src="img/glpi-02.webp" alt="Vue d'ensemble de vm-glpi : en cours d'exécution, Poland Central, Ubuntu 24.04, taille Standard B2s v2. L'adresse IP publique est masquée." width="1110" height="440" loading="lazy"></a><figcaption><b>Fig. 2</b> Vue d'ensemble de la machine virtuelle (IP publique masquée).</figcaption></figure>
-<p>La connexion se fait en SSH avec la clé privée téléchargée lors du déploiement, puis le système est mis à jour :</p>
-<pre class="cmd"><code>ssh -i vm-glpi_key.pem azureuser@&lt;IP publique&gt;
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>1.</span> Contexte et rôle</h2>
+<div class="texte"><p>La Région Normandie souhaite un serveur GLPI pour suivre les demandes d'intervention de ses lycées. La mission consistait à l'installer sur Microsoft Azure, puis à vérifier que l'inventaire d'un poste client Windows remonte automatiquement dans GLPI.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Contexte et rôle</span></summary><div class="depli"><p>Le sujet prévoyait le plugin FusionInventory, mais il n'est plus compatible depuis GLPI 10 : l'inventaire est désormais intégré à GLPI, et l'agent FusionInventory a été remplacé par GLPI Agent.</p><p>J'ai pris en charge le serveur : création de la machine virtuelle, installation et sécurisation de GLPI, activation de l'inventaire. Mon binôme s'est occupé de la machine virtuelle Windows et de la vérification de l'inventaire. Nous avons rédigé ensemble la procédure d'installation et de configuration.</p></div></details></div>
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M19.8 40.9 C-1.2 40.1 3.0 22.4 18.9 23.3 C18.9 7.3 45.0 4.0 50.8 14.9 C61.8 4.0 84.4 9.8 81.1 23.3 C99.6 24.1 99.6 40.9 81.1 40.9 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M50 42 V56" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M43.76 18.92 h12.48 v20.16 h-12.48 Z M56.23 18.92 l2.88 -2.4 h-12.48 l-2.88 2.4 M59.12 16.52 v20.16 l-2.88 2.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M45.92 22.28 h8.16 M45.92 24.92 h8.16 M45.92 27.56 h8.16" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="50" cy="34.76" r="1.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M34 58 h32 v14 h-32 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M40 65 h14" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>2.</span> Machine virtuelle sur Azure</h2>
+<div class="texte"><p>Dans le portail Azure, un groupe de ressources <span class="k">rg-glpi</span> regroupe tout ce qui concerne le serveur. La machine virtuelle <span class="k">vm-glpi</span> y est créée :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Machine virtuelle sur Azure</span> <small>(2 captures, 1 tableau, 1 extrait de commandes)</small><span class="vues"><img src="img/glpi-01.webp" width="556" height="412" alt="" loading="lazy"><img src="img/glpi-02.webp" width="1110" height="440" alt="" loading="lazy"></span></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Paramètre</th><th scope="col">Valeur</th></tr></thead><tbody><tr><td>Image</td><td>Ubuntu Server 24.04 LTS (x64)</td></tr><tr><td>Taille</td><td>Standard_<wbr>B2s_<wbr>v2 : 2 vCPU, 8 Go de RAM, disque de 30 Go</td></tr><tr><td>Région</td><td>Poland Central</td></tr><tr><td>Authentification</td><td>Clé SSH, utilisateur azureuser</td></tr><tr><td>Ports entrants</td><td>22 (SSH), 80 (HTTP), 443 (HTTPS)</td></tr><tr><td>Adresses</td><td>IP privée 172.16.0.4, IP publique statique</td></tr></tbody></table></div><figure class="shot"><a href="img/glpi-01.webp"><img src="img/glpi-01.webp" alt="Formulaire de création de la machine virtuelle vm-glpi : abonnement Azure for Students, groupe rg-glpi, région Poland Central, image Ubuntu Server 24.04 LTS." width="556" height="412" loading="lazy"></a><figcaption><b>Fig. 1</b> Création de la machine virtuelle vm-glpi.</figcaption></figure><p>L'adresse IP publique est passée en statique : elle ne change plus au redémarrage, ce qui compte car les agents d'inventaire l'utilisent pour joindre le serveur.</p><figure class="shot"><a href="img/glpi-02.webp"><img src="img/glpi-02.webp" alt="Vue d'ensemble de vm-glpi : en cours d'exécution, Poland Central, Ubuntu 24.04, taille Standard B2s v2. L'adresse IP publique est masquée." width="1110" height="440" loading="lazy"></a><figcaption><b>Fig. 2</b> Vue d'ensemble de la machine virtuelle (IP publique masquée).</figcaption></figure><p>La connexion se fait en SSH avec la clé privée téléchargée lors du déploiement, puis le système est mis à jour :</p><pre class="cmd"><code>ssh -i vm-glpi_key.pem azureuser@&lt;IP publique&gt;
 sudo apt update &amp;&amp; sudo apt upgrade -y
-sudo reboot</code></pre>
-</div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Installation de GLPI</h2>
-<p>GLPI a besoin d'un serveur web, d'une base de données et de PHP. Nous installons Apache, MariaDB et les modules PHP demandés par GLPI :</p>
-<pre class="cmd"><code>sudo apt install -y apache2 mariadb-server php php-mysql php-curl php-gd \
+sudo reboot</code></pre></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M27.72 11.24 h40.56 v65.52 h-40.56 Z M68.28 11.24 l9.36 -7.80 h-40.56 l-9.36 7.80 M77.64 3.44 v65.52 l-9.36 7.80" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34.74 22.16 h26.52 M34.74 30.74 h26.52 M34.74 39.32 h26.52" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="48" cy="62.71" r="3.90" stroke="#1d3fa8" stroke-width="2.2" fill="none"/></g></svg>
+<h2><span>3.</span> Installation de GLPI</h2>
+<div class="texte"><p>GLPI a besoin d'un serveur web, d'une base de données et de PHP. Nous installons Apache, MariaDB et les modules PHP demandés par GLPI :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Installation de GLPI</span> <small>(1 capture, 5 extraits de commandes)</small><span class="vues"><img src="img/glpi-03.webp" width="1240" height="247" alt="" loading="lazy"></span></summary><div class="depli"><pre class="cmd"><code>sudo apt install -y apache2 mariadb-server php php-mysql php-curl php-gd \
   php-intl php-mbstring php-xml php-zip php-bz2 php-ldap php-apcu \
-  php-cli php-bcmath php-opcache libapache2-mod-php</code></pre>
-<figure class="shot"><a href="img/glpi-03.webp"><img src="img/glpi-03.webp" alt="Terminal : Apache 2.4.58, MariaDB 10.11.14 et PHP 8.3.6 installés." width="1240" height="247" loading="lazy"></a><figcaption><b>Fig. 3</b> Versions installées d'Apache, MariaDB et PHP.</figcaption></figure>
-<p>Après <span class="k">mysql_secure_installation</span> (mot de passe root, suppression des comptes anonymes et de la base de test, pas de connexion root à distance), nous créons une base et un utilisateur réservés à GLPI (mot de passe masqué) :</p>
-<pre class="cmd"><code>CREATE DATABASE glpi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  php-cli php-bcmath php-opcache libapache2-mod-php</code></pre><figure class="shot"><a href="img/glpi-03.webp"><img src="img/glpi-03.webp" alt="Terminal : Apache 2.4.58, MariaDB 10.11.14 et PHP 8.3.6 installés." width="1240" height="247" loading="lazy"></a><figcaption><b>Fig. 3</b> Versions installées d'Apache, MariaDB et PHP.</figcaption></figure><p>Après <span class="k">mysql_secure_installation</span> (mot de passe root, suppression des comptes anonymes et de la base de test, pas de connexion root à distance), nous créons une base et un utilisateur réservés à GLPI (mot de passe masqué) :</p><pre class="cmd"><code>CREATE DATABASE glpi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'glpi_user'@'localhost' IDENTIFIED BY '********';
 GRANT ALL PRIVILEGES ON glpi.* TO 'glpi_user'@'localhost';
-FLUSH PRIVILEGES;</code></pre>
-<p>L'archive de GLPI 12.0.0 est extraite dans <span class="k">/var/www/glpi</span>, puis confiée à l'utilisateur d'Apache, <span class="k">www-data</span>. Le site Apache pointe vers le dossier <span class="k">public</span> de GLPI, comme le recommande sa documentation, pour que les fichiers internes ne soient pas accessibles depuis le web :</p>
-<pre class="cmd"><code>&lt;VirtualHost *:80&gt;
+FLUSH PRIVILEGES;</code></pre><p>L'archive de GLPI 12.0.0 est extraite dans <span class="k">/var/www/glpi</span>, puis confiée à l'utilisateur d'Apache, <span class="k">www-data</span>. Le site Apache pointe vers le dossier <span class="k">public</span> de GLPI, comme le recommande sa documentation, pour que les fichiers internes ne soient pas accessibles depuis le web :</p><pre class="cmd"><code>&lt;VirtualHost *:80&gt;
     DocumentRoot /var/www/glpi/public
     &lt;Directory /var/www/glpi/public&gt;
         Require all granted
@@ -93,64 +75,46 @@ FLUSH PRIVILEGES;</code></pre>
         RewriteCond %{REQUEST_FILENAME} !-f
         RewriteRule ^(.*)$ index.php [QSA,L]
     &lt;/Directory&gt;
-&lt;/VirtualHost&gt;</code></pre>
-<pre class="cmd"><code>sudo a2enmod rewrite
+&lt;/VirtualHost&gt;</code></pre><pre class="cmd"><code>sudo a2enmod rewrite
 sudo a2dissite 000-default
 sudo a2ensite glpi
-sudo systemctl restart apache2</code></pre>
-<p>L'assistant d'installation, dans le navigateur, vérifie les prérequis (tous validés), se connecte à la base <span class="k">glpi</span> avec <span class="k">glpi_user</span> et crée les tables.</p>
-<aside class="verif" aria-label="Vérification">
+sudo systemctl restart apache2</code></pre><p>L'assistant d'installation, dans le navigateur, vérifie les prérequis (tous validés), se connecte à la base <span class="k">glpi</span> avec <span class="k">glpi_user</span> et crée les tables.</p><aside class="verif" aria-label="Vérification">
 <p class="verif-t">Vérification</p>
 <pre class="cmd"><code>azureuser@vm-glpi:~$ apache2 -v &amp;&amp; mariadb --version &amp;&amp; php -v</code></pre>
-<p>Les trois briques de GLPI sont installées : Apache 2.4.58, MariaDB 10.11.14 et PHP 8.3.6. Voir la figure 3.</p>
-</aside>
-</div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>Sécurisation et inventaire</h2>
-<ul class="b"><li>Mot de passe du compte administrateur <span class="k">glpi</span> changé.</li><li>Comptes par défaut <span class="k">post-only</span>, <span class="k">tech</span> et <span class="k">normal</span> supprimés.</li><li>Fichier <span class="k">install/install.php</span> supprimé, pour qu'on ne puisse pas relancer l'installation.</li><li>Un compte administrateur nominatif créé pour mon binôme.</li></ul>
-<p>Dans Administration &gt; Inventaire, l'inventaire est activé avec une authentification basique : un agent qui n'a pas l'identifiant <span class="k">glpi_inventaire</span> et son mot de passe ne peut pas envoyer d'inventaire.</p>
-<figure class="shot"><a href="img/glpi-04.webp"><img src="img/glpi-04.webp" alt="Configuration de l'inventaire dans GLPI : inventaire activé, authentification basique des agents avec l'identifiant glpi_inventaire." width="1400" height="480" loading="lazy"></a><figcaption><b>Fig. 4</b> Inventaire activé, avec authentification des agents.</figcaption></figure>
-</div>
-<div class="part" id="partie-5">
-<h2><span class="n">05</span>Poste client et GLPI Agent</h2>
-<p>Le poste client est une machine virtuelle Windows 11 Pro (taille Standard_B2als_v2, port RDP ouvert), à laquelle on se connecte en bureau à distance. GLPI Agent 1.21 y est installé, avec l'adresse du serveur dans <b>Remote Targets</b>. L'agent tourne ensuite comme un service Windows.</p>
-<figure class="shot"><a href="img/glpi-05.webp"><img src="img/glpi-05.webp" alt="Installation de GLPI Agent 1.21 : écran Choose Targets, adresse du serveur GLPI dans Remote Targets (masquée)." width="465" height="364" loading="lazy"></a><figcaption><b>Fig. 5</b> Adresse du serveur dans l'installation de l'agent (masquée).</figcaption></figure>
-<p>L'installation rapide ne demande pas les identifiants de l'agent. Nous les ajoutons dans le registre en PowerShell (administrateur), puis nous redémarrons le service :</p>
-<pre class="cmd"><code>Set-ItemProperty -Path "HKLM:\SOFTWARE\GLPI-Agent" -Name user -Value "glpi_inventaire"
+<p>Les trois briques de GLPI sont installées : Apache 2.4.58, MariaDB 10.11.14 et PHP 8.3.6. Voir la figure 3.</p>
+</aside></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M36.95 37.1 v-13.04 a13.04 13.04 0 0 1 26.09 0 v13.04" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M28.25 37.1 h43.5 v33.35 h-43.5 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="50.15" r="4.35" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M50 54.5 v7.25" stroke="#1d3fa8" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>4.</span> Sécurisation et inventaire</h2>
+<div class="texte"><ul class="b"><li>Mot de passe du compte administrateur <span class="k">glpi</span> changé.</li><li>Comptes par défaut <span class="k">post-only</span>, <span class="k">tech</span> et <span class="k">normal</span> supprimés.</li><li>Fichier <span class="k">install/install.php</span> supprimé, pour qu'on ne puisse pas relancer l'installation.</li><li>Un compte administrateur nominatif créé pour mon binôme.</li></ul><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Sécurisation et inventaire</span> <small>(1 capture)</small><span class="vues"><img src="img/glpi-04.webp" width="1400" height="480" alt="" loading="lazy"></span></summary><div class="depli"><p>Dans Administration &gt; Inventaire, l'inventaire est activé avec une authentification basique : un agent qui n'a pas l'identifiant <span class="k">glpi_inventaire</span> et son mot de passe ne peut pas envoyer d'inventaire.</p><figure class="shot"><a href="img/glpi-04.webp"><img src="img/glpi-04.webp" alt="Configuration de l'inventaire dans GLPI : inventaire activé, authentification basique des agents avec l'identifiant glpi_inventaire." width="1400" height="480" loading="lazy"></a><figcaption><b>Fig. 4</b> Inventaire activé, avec authentification des agents.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M20 46 C18 6 82 6 80 46" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><path d="M14 42 h12 v22 h-12 Z M74 42 h12 v22 h-12 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M80 64 C78 74 66 74 56 72" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><circle cx="53" cy="72" r="3" stroke="#b32121" stroke-width="3" fill="none"/></g></svg>
+<h2><span>5.</span> Poste client et GLPI Agent</h2>
+<div class="texte"><p>Le poste client est une machine virtuelle Windows 11 Pro (taille Standard_B2als_v2, port RDP ouvert), à laquelle on se connecte en bureau à distance. GLPI Agent 1.21 y est installé, avec l'adresse du serveur dans <b>Remote Targets</b>. L'agent tourne ensuite comme un service Windows.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Poste client et GLPI Agent</span> <small>(1 capture, 1 extrait de commandes)</small><span class="vues"><img src="img/glpi-05.webp" width="465" height="364" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/glpi-05.webp"><img src="img/glpi-05.webp" alt="Installation de GLPI Agent 1.21 : écran Choose Targets, adresse du serveur GLPI dans Remote Targets (masquée)." width="465" height="364" loading="lazy"></a><figcaption><b>Fig. 5</b> Adresse du serveur dans l'installation de l'agent (masquée).</figcaption></figure><p>L'installation rapide ne demande pas les identifiants de l'agent. Nous les ajoutons dans le registre en PowerShell (administrateur), puis nous redémarrons le service :</p><pre class="cmd"><code>Set-ItemProperty -Path "HKLM:\SOFTWARE\GLPI-Agent" -Name user -Value "glpi_inventaire"
 Set-ItemProperty -Path "HKLM:\SOFTWARE\GLPI-Agent" -Name password -Value "********"
-Restart-Service -DisplayName "GLPI Agent"</code></pre>
-<p>La page locale de l'agent (<span class="k">http://127.0.0.1:62354</span>) permet ensuite de forcer un inventaire immédiat avec <b>Force an inventory</b>.</p>
-</div>
-<div class="part" id="partie-6">
-<h2><span class="n">06</span>Vérification</h2>
-<p>L'agent apparaît dans Administration &gt; Inventaire &gt; Agents, et le poste a été créé automatiquement dans Parc &gt; Ordinateurs.</p>
-<figure class="shot"><a href="img/glpi-06.webp"><img src="img/glpi-06.webp" alt="Liste des agents dans GLPI : agent VM-CLIENT-BLOC3, GLPI-Agent version 1.21, dernier contact le 16 octobre 2026." width="1400" height="245" loading="lazy"></a><figcaption><b>Fig. 6</b> L'agent du poste client, connu de GLPI.</figcaption></figure>
-<figure class="shot"><a href="img/glpi-07.webp"><img src="img/glpi-07.webp" alt="Parc, Ordinateurs : VM-CLIENT-BLOC3, machine virtuelle Hyper-V sous Windows 11 Pro, processeur AMD EPYC 7763." width="1400" height="380" loading="lazy"></a><figcaption><b>Fig. 7</b> Le poste créé automatiquement dans le parc.</figcaption></figure>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Point de contrôle</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Agent visible dans GLPI</td><td>Oui, VM-CLIENT-BLOC3, GLPI Agent 1.21</td></tr><tr><td>Poste présent dans le parc</td><td>Oui, sous Windows 11 Pro</td></tr><tr><td>Composants renseignés</td><td>Oui : processeur AMD EPYC 7763, environ 4 Go de RAM, disque de 136 Go, carte réseau</td></tr><tr><td>Logiciels remontés</td><td>Oui, 119 logiciels</td></tr><tr><td>Date du dernier inventaire</td><td>16/10/2026, 14 h 02 (heure française)</td></tr></tbody></table></div>
-<figure class="shot"><a href="img/glpi-08.webp"><img src="img/glpi-08.webp" alt="Fiche du poste dans GLPI, onglet Composants : carte réseau, carte graphique, BIOS, processeur, mémoire et disque, tous remontés par l'inventaire automatique." width="1263" height="660" loading="lazy"></a><figcaption><b>Fig. 8</b> Les composants du poste, remontés par l'agent.</figcaption></figure>
-</div>
-<div class="part" id="partie-7">
-<h2><span class="n">07</span>Difficultés et bilan</h2>
-<p>Les principales difficultés venaient des limites de l'abonnement Azure for Students :</p>
-<ul class="b"><li>plusieurs tailles de VM indisponibles en France Central, et la région Austria East refusée par une stratégie de l'abonnement : nous sommes passés en Poland Central ;</li><li>une taille sans aucun quota : la commande <span class="k">az vm list-usage --location polandcentral -o table</span> a montré que la série B en avait ;</li><li>une connexion SSH refusée, faute du bon nom d'utilisateur (<span class="k">azureuser</span>) ;</li><li>un poste qui n'apparaissait pas dans GLPI : les logs d'Apache montraient une erreur 401, car l'agent n'avait pas les identifiants de l'authentification basique. Les ajouter dans le registre a réglé le problème.</li></ul>
-<p>Avant une mise en production, il faudrait :</p>
-<ul class="b"><li>passer GLPI en HTTPS avec un certificat, car les mots de passe et les inventaires circulent aujourd'hui en clair ;</li><li>réserver SSH et RDP aux adresses des administrateurs, et l'accès à GLPI aux adresses des lycées ;</li><li>utiliser des comptes nominatifs, ou une connexion à l'Active Directory ;</li><li>sauvegarder la base et les fichiers de GLPI, et appliquer les mises à jour régulièrement.</li></ul>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="maquette-rioca.html"><span>Précédent</span>Maquette du réseau RIOCA</a><a class="next" href="infra-site.html"><span>Suivant</span>Infra-Site : DMZ, pare-feu et routage</a></nav>
-    </article>
-  </div>
-</div>
-
+Restart-Service -DisplayName "GLPI Agent"</code></pre><p>La page locale de l'agent (<span class="k">http://127.0.0.1:62354</span>) permet ensuite de forcer un inventaire immédiat avec <b>Force an inventory</b>.</p></div></details></div>
+</section>
+<section class="part" id="partie-6">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M33.6 28 L36.9 32.4 L44.6 21.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 42 L36.9 46.4 L44.6 35.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 56 L36.9 60.4 L44.6 49.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M48 28 h18 M48 42 h18 M48 56 h14" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>6.</span> Vérification</h2>
+<div class="texte"><p>L'agent apparaît dans Administration &gt; Inventaire &gt; Agents, et le poste a été créé automatiquement dans Parc &gt; Ordinateurs.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Vérification</span> <small>(3 captures, 1 tableau)</small><span class="vues"><img src="img/glpi-06.webp" width="1400" height="245" alt="" loading="lazy"><img src="img/glpi-07.webp" width="1400" height="380" alt="" loading="lazy"><img src="img/glpi-08.webp" width="1263" height="660" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/glpi-06.webp"><img src="img/glpi-06.webp" alt="Liste des agents dans GLPI : agent VM-CLIENT-BLOC3, GLPI-Agent version 1.21, dernier contact le 16 octobre 2026." width="1400" height="245" loading="lazy"></a><figcaption><b>Fig. 6</b> L'agent du poste client, connu de GLPI.</figcaption></figure><figure class="shot"><a href="img/glpi-07.webp"><img src="img/glpi-07.webp" alt="Parc, Ordinateurs : VM-CLIENT-BLOC3, machine virtuelle Hyper-V sous Windows 11 Pro, processeur AMD EPYC 7763." width="1400" height="380" loading="lazy"></a><figcaption><b>Fig. 7</b> Le poste créé automatiquement dans le parc.</figcaption></figure><div class="tw"><table class="t"><thead><tr><th scope="col">Point de contrôle</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Agent visible dans GLPI</td><td>Oui, VM-CLIENT-BLOC3, GLPI Agent 1.21</td></tr><tr><td>Poste présent dans le parc</td><td>Oui, sous Windows 11 Pro</td></tr><tr><td>Composants renseignés</td><td>Oui : processeur AMD EPYC 7763, environ 4 Go de RAM, disque de 136 Go, carte réseau</td></tr><tr><td>Logiciels remontés</td><td>Oui, 119 logiciels</td></tr><tr><td>Date du dernier inventaire</td><td>16/10/2026, 14 h 02 (heure française)</td></tr></tbody></table></div><figure class="shot"><a href="img/glpi-08.webp"><img src="img/glpi-08.webp" alt="Fiche du poste dans GLPI, onglet Composants : carte réseau, carte graphique, BIOS, processeur, mémoire et disque, tous remontés par l'inventaire automatique." width="1263" height="660" loading="lazy"></a><figcaption><b>Fig. 8</b> Les composants du poste, remontés par l'agent.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-7">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M6 58 C30 60 60 52 62 34 C63 18 40 16 40 32 C40 50 66 56 94 26" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><text x="74" y="24" fill="#b32121" font-family="Ecriture, cursive" font-size="32" font-weight="700" text-anchor="middle">?</text></g></svg>
+<h2><span>7.</span> Difficultés et bilan</h2>
+<div class="texte"><p>Les principales difficultés venaient des limites de l'abonnement Azure for Students :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Difficultés et bilan</span></summary><div class="depli"><ul class="b"><li>plusieurs tailles de VM indisponibles en France Central, et la région Austria East refusée par une stratégie de l'abonnement : nous sommes passés en Poland Central ;</li><li>une taille sans aucun quota : la commande <span class="k">az vm list-usage --location polandcentral -o table</span> a montré que la série B en avait ;</li><li>une connexion SSH refusée, faute du bon nom d'utilisateur (<span class="k">azureuser</span>) ;</li><li>un poste qui n'apparaissait pas dans GLPI : les logs d'Apache montraient une erreur 401, car l'agent n'avait pas les identifiants de l'authentification basique. Les ajouter dans le registre a réglé le problème.</li></ul><p>Avant une mise en production, il faudrait :</p><ul class="b"><li>passer GLPI en HTTPS avec un certificat, car les mots de passe et les inventaires circulent aujourd'hui en clair ;</li><li>réserver SSH et RDP aux adresses des administrateurs, et l'accès à GLPI aux adresses des lycées ;</li><li>utiliser des comptes nominatifs, ou une connexion à l'Active Directory ;</li><li>sauvegarder la base et les fichiers de GLPI, et appliquer les mises à jour régulièrement.</li></ul></div></details></div>
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="maquette-rioca.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 6 h48 v68 h-48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30 14 h40 v9 h-40 Z M30 27 h40 v9 h-40 Z M30 40 h40 v9 h-40 Z" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M36 18 v1 M42 18 v1 M36 31 v1 M42 31 v1" stroke="#b32121" stroke-width="3" fill="none"/><path d="M64 18 C82 24 84 40 64 45" stroke="#106a3e" stroke-width="2.4" fill="none"/></g></svg><span>Précédent</span> Maquette du réseau RIOCA</a><a href="infra-site.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M8.0 14.28 h84.0 v55.44 h-84.0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M8.0 28.14 h84.0 M8.0 42.0 h84.0 M8.0 55.86 h84.0 M32.0 14.28 v13.86 M56.0 14.28 v13.86 M80.0 14.28 v13.86 M20.0 28.14 v13.86 M44.0 28.14 v13.86 M68.0 28.14 v13.86 M32.0 42.0 v13.86 M56.0 42.0 v13.86 M80.0 42.0 v13.86 M20.0 55.86 v13.86 M44.0 55.86 v13.86 M68.0 55.86 v13.86 " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg><span>Suivant</span> Infra-Site : DMZ, pare-feu et routage</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

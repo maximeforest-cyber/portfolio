@@ -1,116 +1,95 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/scripts-gpo.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatisation par scripts et GPO | Maxime Forest</title>
 <meta name="description" content="Compte rendu : création d&#x27;un service dans Active Directory et automatisation de tâches d&#x27;administration Windows Server par scripts batch, GPO et tâches planifiées.">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/scripts-gpo.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/scripts-gpo.html">
 <meta property="og:title" content="Automatisation par scripts et GPO | Maxime Forest">
 <meta property="og:description" content="Compte rendu : création d&#x27;un service dans Active Directory et automatisation de tâches d&#x27;administration Windows Server par scripts batch, GPO et tâches planifiées.">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Travaux pratiques, 1<sup>re</sup> année, individuel</p>
+<h1>Automatisation par scripts et GPO</h1>
+<p>Création d'un nouveau service dans Active Directory et automatisation de tâches d'administration sous Windows Server : lecteurs réseau, sauvegarde planifiée, maintenance et extinction des postes.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-scripts-gpo">← Projets et stages</a></p>
-    <p class="kicker">Travaux pratiques · <b>1<sup>re</sup> année</b> · individuel</p>
-    <h1>Automatisation par scripts et GPO</h1>
-    <p class="lead">Création d'un nouveau service dans Active Directory et automatisation de tâches d'administration sous Windows Server : lecteurs réseau, sauvegarde planifiée, maintenance et extinction des postes.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>CentreCall (entreprise fictive) ouvre un service Développement de quatre personnes</dd></div><div><dt>Cadre</dt><dd>Travaux pratiques de 1<sup>re</sup> année de BTS SIO : 3 heures de pratique, 1 heure de compte rendu</dd></div><div><dt>Technique</dt><dd>Windows Server, Active Directory, poste client Windows 10</dd></div><div><dt>Points clés</dt><dd>Droits NTFS, GPO, scripts batch, planificateur de tâches</dd></div></dl>
-    <ul class="tags"><li>Scripts batch</li><li>GPO</li><li>Active Directory</li><li>Windows Server</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Les lecteurs se branchent seuls, la sauvegarde et l’extinction se lancent à heure fixe." viewBox="0 0 490 420" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="420"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M150 110 Q245.0 105.0 330 110" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M75.1 56.7 h59.8 v96.6 h-59.8 Z M134.89999999999998 56.7 l13.799999999999999 -11.5 h-59.8 l-13.799999999999999 11.5 M148.7 45.2 v96.6 l-13.799999999999999 11.5" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M85.44999999999999 72.8 h39.099999999999994 M85.44999999999999 85.45 h39.099999999999994 M85.44999999999999 98.1 h39.099999999999994" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="105" cy="132.60000000000002" r="5.75" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M338.8 72.6 h92.4 v57.2 h-92.4 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M376.2 129.8 l-4 15.400000000000002 M393.8 129.8 l4 15.400000000000002 M354.2 146.3 h61.60000000000001" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><g transform="translate(217.5 78.0) scale(0.55)"><path d="M16 18 h24 l5 6 h37 v42 h-66 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M16 32 h66" stroke="#1d3fa8" stroke-width="2" fill="none"/></g><g transform="translate(37.5 258.0) scale(1.05)"><circle cx="50" cy="45" r="25" stroke="#1d3fa8" stroke-width="2.8" fill="#fff"/><path d="M50 24 v3 M50 63 v3 M29 45 h3 M68 45 h3" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M50 45 V27 M50 45 L60 39" stroke="#b32121" stroke-width="3" fill="none"/></g><g transform="translate(138.0 276.0) scale(0.6)"><path d="M22 12 h46 l10 10 v46 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34 12 v18 h28 v-18 M32 68 v-24 h36 v24 M39 52 h22 M39 60 h22" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M54 16 v9" stroke="#b32121" stroke-width="3" fill="none"/></g><g transform="translate(277.5 258.0) scale(1.05)"><circle cx="50" cy="45" r="25" stroke="#1d3fa8" stroke-width="2.8" fill="#fff"/><path d="M50 24 v3 M50 63 v3 M29 45 h3 M68 45 h3" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M50 45 V27" stroke="#b32121" stroke-width="3" fill="none"/><path d="M50 45 V33" stroke="#b32121" stroke-width="5" fill="none"/></g><g transform="translate(382.0 276.0) scale(0.6)"><path d="M36 20 A28 28 0 1 0 64 20" stroke="#1d3fa8" stroke-width="3.6" fill="none"/><path d="M50 10 V42" stroke="#b32121" stroke-width="4" fill="none"/></g></g>
+<g aria-hidden="true"><text x="105" y="182" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">serveur</text><text x="385" y="182" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">poste</text><text x="245" y="70" fill="#b32121" font-size="23" font-weight="700" text-anchor="middle">P:</text><text x="110" y="372" fill="#b32121" font-size="21" font-weight="600" text-anchor="middle">2 h du matin</text><text x="110" y="396" fill="#1d3fa8" font-size="20" font-weight="400" text-anchor="middle">sauvegarde</text><text x="362" y="372" fill="#b32121" font-size="21" font-weight="600" text-anchor="middle">minuit</text><text x="362" y="396" fill="#1d3fa8" font-size="20" font-weight="400" text-anchor="middle">extinction</text></g>
+</svg>
+<figcaption>Les lecteurs se branchent seuls, la sauvegarde et l’extinction se lancent à heure fixe.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte et objectifs</a></li><li><a href="#partie-2"><span>02</span>Le service Développement dans Active Directory</a></li><li><a href="#partie-3"><span>03</span>Mappage automatique des lecteurs réseau</a></li><li><a href="#partie-4"><span>04</span>Sauvegarde planifiée du serveur de fichiers</a></li><li><a href="#partie-5"><span>05</span>Script de maintenance</a></li><li><a href="#partie-6"><span>06</span>Extinction programmée des postes</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Contexte et objectifs</h2>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>CentreCall (entreprise fictive) ouvre un service Développement de quatre personnes.</p></div><div><h2>Cadre</h2><p>Travaux pratiques de 1<sup>re</sup> année de BTS SIO : 3 heures de pratique, 1 heure de compte rendu.</p></div><div><h2>Technique</h2><p>Windows Server, Active Directory, poste client Windows 10.</p></div><div><h2>Points clés</h2><p>Droits NTFS, GPO, scripts batch, planificateur de tâches.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Scripts batch, GPO, Active Directory, Windows Server</p>
+</div>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>1.</span> Contexte et objectifs</h2>
+<div class="texte">
 <p>CentreCall ouvre un service Développement de quatre personnes, à intégrer à l'Active Directory existant. Chaque développeur doit accéder à son répertoire personnel et au dossier collaboratif du service, avec les droits appropriés. La mission comprend aussi l'automatisation de plusieurs tâches d'administration.</p>
 <ul class="b"><li>Créer le service Développement dans Active Directory.</li><li>Connecter automatiquement les lecteurs réseau du service.</li><li>Sauvegarder le serveur de fichiers chaque nuit à 2 heures.</li><li>Écrire un script de maintenance générale.</li><li>Éteindre les postes à minuit, avec un message personnalisé.</li></ul>
 <p>Les tests sont réalisés sur une machine virtuelle cliente Windows 10, membre du domaine.</p>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Le service Développement dans Active Directory</h2>
-<p>Je crée l'unité d'organisation « dév », puis un groupe « développeur » et les quatre utilisateurs, membres de ce groupe.</p>
-<figure class="shot"><a href="img/scripts-gpo-01.webp"><img src="img/scripts-gpo-01.webp" alt="Console Utilisateurs et ordinateurs Active Directory : groupe développeur et ses quatre membres." width="1400" height="807" loading="lazy"></a><figcaption><b>Fig. 1</b> Unité d'organisation, groupe et utilisateurs du service.</figcaption></figure>
-<p>Chaque utilisateur a un dossier personnel sur le serveur, connecté sur le lecteur P:.</p>
-<figure class="shot"><a href="img/scripts-gpo-02.webp"><img src="img/scripts-gpo-02.webp" alt="Onglet Profil de l&#x27;utilisateur développeur1 : dossier de base connecté sur P:." width="609" height="645" loading="lazy"></a><figcaption><b>Fig. 2</b> Dossier de base de l'utilisateur, connecté en P:.</figcaption></figure>
-<p>Sur son dossier, l'utilisateur a le droit de modification mais pas le contrôle total.</p>
-<figure class="shot"><a href="img/scripts-gpo-03.webp"><img src="img/scripts-gpo-03.webp" alt="Onglet Sécurité du dossier développeur1 : modification autorisée, contrôle total non accordé." width="580" height="597" loading="lazy"></a><figcaption><b>Fig. 3</b> Droits NTFS sur le dossier personnel.</figcaption></figure>
-</div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Mappage automatique des lecteurs réseau</h2>
-<p>Une GPO liée à l'unité d'organisation du service connecte le dossier commun des développeurs à l'ouverture de session.</p>
-<figure class="shot"><a href="img/scripts-gpo-04.webp"><img src="img/scripts-gpo-04.webp" alt="Console de stratégie de groupe : GPO Dev et mappage du lecteur vers le dossier commun des développeurs." width="1400" height="990" loading="lazy"></a><figcaption><b>Fig. 4</b> Mappage de lecteur dans la GPO du service.</figcaption></figure>
-<p>Sur le poste client, le dossier personnel et le dossier commun apparaissent bien dans l'explorateur.</p>
-<figure class="shot"><a href="img/scripts-gpo-05.webp"><img src="img/scripts-gpo-05.webp" alt="Explorateur de fichiers du poste client : lecteurs réseau développeur1 et Dossiers commun développeur." width="1127" height="595" loading="lazy"></a><figcaption><b>Fig. 5</b> Les deux lecteurs réseau sur le poste client.</figcaption></figure>
-</div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>Sauvegarde planifiée du serveur de fichiers</h2>
-<p>Une tâche planifiée lance chaque jour, à 2 heures du matin, un script qui copie les dossiers partagés vers une partition de sauvegarde.</p>
-<div class="shots"><figure class="shot"><a href="img/scripts-gpo-06.webp"><img src="img/scripts-gpo-06.webp" alt="Propriétés de la tâche planifiée : déclencheur quotidien à 02:00." width="782" height="591" loading="lazy"></a><figcaption><b>Fig. 6</b> Déclenchement : tous les jours à 02:00.</figcaption></figure><figure class="shot"><a href="img/scripts-gpo-07.webp"><img src="img/scripts-gpo-07.webp" alt="Propriétés de la tâche planifiée : action Démarrer un programme." width="781" height="588" loading="lazy"></a><figcaption><b>Fig. 7</b> Action : exécution du script de sauvegarde.</figcaption></figure></div>
-<figure class="shot"><a href="img/scripts-gpo-08.webp"><img src="img/scripts-gpo-08.webp" alt="Script batch : création du dossier de sauvegarde s&#x27;il n&#x27;existe pas, puis copie avec xcopy." width="937" height="643" loading="lazy"></a><figcaption><b>Fig. 8</b> Le script de sauvegarde.</figcaption></figure>
-</div>
-<div class="part" id="partie-5">
-<h2><span class="n">05</span>Script de maintenance</h2>
-<p>Ce script supprime les fichiers temporaires et les fichiers de plus de deux semaines du dossier Téléchargements, puis vérifie et répare le disque. Il n'est pas planifié : les administrateurs le lancent sur un poste lorsque c'est nécessaire.</p>
-<figure class="shot"><a href="img/scripts-gpo-09.webp"><img src="img/scripts-gpo-09.webp" alt="Script batch : suppression des fichiers temporaires, forfiles sur le dossier Téléchargements, chkdsk." width="931" height="635" loading="lazy"></a><figcaption><b>Fig. 9</b> Le script de maintenance.</figcaption></figure>
-</div>
-<div class="part" id="partie-6">
-<h2><span class="n">06</span>Extinction programmée des postes</h2>
-<p>Le script d'extinction est placé dans le dossier SYSVOL, accessible à tous les ordinateurs du domaine.</p>
-<figure class="shot"><a href="img/scripts-gpo-10.webp"><img src="img/scripts-gpo-10.webp" alt="Explorateur de fichiers : script d&#x27;arrêt des ordinateurs dans le dossier SYSVOL." width="1400" height="1090" loading="lazy"></a><figcaption><b>Fig. 10</b> Le script dans le dossier SYSVOL.</figcaption></figure>
-<p>Il prévient l'utilisateur, puis éteint le poste au bout d'une minute.</p>
-<figure class="shot"><a href="img/scripts-gpo-11.webp"><img src="img/scripts-gpo-11.webp" alt="Script batch : message d&#x27;avertissement puis commande shutdown avec un délai de 60 secondes." width="930" height="639" loading="lazy"></a><figcaption><b>Fig. 11</b> Le script d'extinction.</figcaption></figure>
-<p>Une tâche planifiée, déployée par GPO, l'exécute tous les jours à minuit.</p>
-<div class="shots"><figure class="shot"><a href="img/scripts-gpo-12.webp"><img src="img/scripts-gpo-12.webp" alt="Propriétés de la tâche Extinction_Globale : exécution du script depuis SYSVOL." width="490" height="563" loading="lazy"></a><figcaption><b>Fig. 12</b> La tâche planifiée exécute le script.</figcaption></figure><figure class="shot"><a href="img/scripts-gpo-13.webp"><img src="img/scripts-gpo-13.webp" alt="Onglet Planifier de la tâche : tous les jours à 00:00." width="491" height="562" loading="lazy"></a><figcaption><b>Fig. 13</b> Planification : tous les jours à 00:00.</figcaption></figure></div>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="utilisateurs-active-directory.html"><span>Précédent</span>Gestion des utilisateurs avec un contrôleur de domaine</a><a class="next" href="serveur.html"><span>Suivant</span>Démontage et remontage d'un serveur</a></nav>
-    </article>
-  </div>
-</div>
-
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M50 26 V40 M50 40 H20 V48 M50 40 H80 V48 M50 40 V48" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M41.68 2.56 h16.64 v26.88 h-16.64 Z M58.32 2.56 l3.84 -3.2 h-16.64 l-3.84 3.2 M62.16 -0.63 v26.88 l-3.84 3.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M44.56 7.04 h10.88 M44.56 10.56 h10.88 M44.56 14.08 h10.88" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="50" cy="23.68" r="1.6" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><circle cx="20" cy="53.4" r="4.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M11.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="53.4" r="4.4" stroke="#b32121" stroke-width="2.6" fill="#fff"/><path d="M41.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#b32121" stroke-width="2.6" fill="#fff"/><circle cx="80" cy="53.4" r="4.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M71.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/></g></svg>
+<h2><span>2.</span> Le service Développement dans Active Directory</h2>
+<div class="texte"><p>Je crée l'unité d'organisation « dév », puis un groupe « développeur » et les quatre utilisateurs, membres de ce groupe.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Le service Développement dans Active Directory</span> <small>(3 captures)</small><span class="vues"><img src="img/scripts-gpo-01.webp" width="1400" height="807" alt="" loading="lazy"><img src="img/scripts-gpo-02.webp" width="609" height="645" alt="" loading="lazy"><img src="img/scripts-gpo-03.webp" width="580" height="597" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/scripts-gpo-01.webp"><img src="img/scripts-gpo-01.webp" alt="Console Utilisateurs et ordinateurs Active Directory : groupe développeur et ses quatre membres." width="1400" height="807" loading="lazy"></a><figcaption><b>Fig. 1</b> Unité d'organisation, groupe et utilisateurs du service.</figcaption></figure><p>Chaque utilisateur a un dossier personnel sur le serveur, connecté sur le lecteur P:.</p><figure class="shot"><a href="img/scripts-gpo-02.webp"><img src="img/scripts-gpo-02.webp" alt="Onglet Profil de l&#x27;utilisateur développeur1 : dossier de base connecté sur P:." width="609" height="645" loading="lazy"></a><figcaption><b>Fig. 2</b> Dossier de base de l'utilisateur, connecté en P:.</figcaption></figure><p>Sur son dossier, l'utilisateur a le droit de modification mais pas le contrôle total.</p><figure class="shot"><a href="img/scripts-gpo-03.webp"><img src="img/scripts-gpo-03.webp" alt="Onglet Sécurité du dossier développeur1 : modification autorisée, contrôle total non accordé." width="580" height="597" loading="lazy"></a><figcaption><b>Fig. 3</b> Droits NTFS sur le dossier personnel.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M6 12 h12 l5 6 h17 v19 h-34 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M6 46 h12 l5 6 h17 v19 h-34 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M55.0 23.0 h42.0 v26.0 h-42.0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M72.0 49.0 l-4 7.0 M80.0 49.0 l4 7.0 M62.0 56.5 h28.0" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M42 26 L56 34 M42 58 L56 48" stroke="#b32121" stroke-width="2.4" fill="none"/><text x="76" y="42" fill="#b32121" font-family="Ecriture, cursive" font-size="15" font-weight="700" text-anchor="middle">P:</text></g></svg>
+<h2><span>3.</span> Mappage automatique des lecteurs réseau</h2>
+<div class="texte"><p>Une GPO liée à l'unité d'organisation du service connecte le dossier commun des développeurs à l'ouverture de session.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Mappage automatique des lecteurs réseau</span> <small>(2 captures)</small><span class="vues"><img src="img/scripts-gpo-04.webp" width="1400" height="990" alt="" loading="lazy"><img src="img/scripts-gpo-05.webp" width="1127" height="595" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/scripts-gpo-04.webp"><img src="img/scripts-gpo-04.webp" alt="Console de stratégie de groupe : GPO Dev et mappage du lecteur vers le dossier commun des développeurs." width="1400" height="990" loading="lazy"></a><figcaption><b>Fig. 4</b> Mappage de lecteur dans la GPO du service.</figcaption></figure><p>Sur le poste client, le dossier personnel et le dossier commun apparaissent bien dans l'explorateur.</p><figure class="shot"><a href="img/scripts-gpo-05.webp"><img src="img/scripts-gpo-05.webp" alt="Explorateur de fichiers du poste client : lecteurs réseau développeur1 et Dossiers commun développeur." width="1127" height="595" loading="lazy"></a><figcaption><b>Fig. 5</b> Les deux lecteurs réseau sur le poste client.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M22 12 h46 l10 10 v46 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34 12 v18 h28 v-18 M32 68 v-24 h36 v24 M39 52 h22 M39 60 h22" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M54 16 v9" stroke="#b32121" stroke-width="3" fill="none"/></g></svg>
+<h2><span>4.</span> Sauvegarde planifiée du serveur de fichiers</h2>
+<div class="texte"><p>Une tâche planifiée lance chaque jour, à 2 heures du matin, un script qui copie les dossiers partagés vers une partition de sauvegarde.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Sauvegarde planifiée du serveur de fichiers</span> <small>(3 captures)</small><span class="vues"><img src="img/scripts-gpo-06.webp" width="782" height="591" alt="" loading="lazy"><img src="img/scripts-gpo-07.webp" width="781" height="588" alt="" loading="lazy"><img src="img/scripts-gpo-08.webp" width="937" height="643" alt="" loading="lazy"></span></summary><div class="depli"><div class="shots"><figure class="shot"><a href="img/scripts-gpo-06.webp"><img src="img/scripts-gpo-06.webp" alt="Propriétés de la tâche planifiée : déclencheur quotidien à 02:00." width="782" height="591" loading="lazy"></a><figcaption><b>Fig. 6</b> Déclenchement : tous les jours à 02:00.</figcaption></figure><figure class="shot"><a href="img/scripts-gpo-07.webp"><img src="img/scripts-gpo-07.webp" alt="Propriétés de la tâche planifiée : action Démarrer un programme." width="781" height="588" loading="lazy"></a><figcaption><b>Fig. 7</b> Action : exécution du script de sauvegarde.</figcaption></figure></div><figure class="shot"><a href="img/scripts-gpo-08.webp"><img src="img/scripts-gpo-08.webp" alt="Script batch : création du dossier de sauvegarde s&#x27;il n&#x27;existe pas, puis copie avec xcopy." width="937" height="643" loading="lazy"></a><figcaption><b>Fig. 8</b> Le script de sauvegarde.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M12 8 h76 v52 h-76 Z M43.0 60 l-3 9 M57.0 60 l3 9 M28.0 70 h44" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><text x="27" y="36" fill="#b32121" font-family="Ecriture, cursive" font-size="24" font-weight="700" text-anchor="middle">&gt;_</text><path d="M44 32 h30 M22 46 h40" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>5.</span> Script de maintenance</h2>
+<div class="texte"><p>Ce script supprime les fichiers temporaires et les fichiers de plus de deux semaines du dossier Téléchargements, puis vérifie et répare le disque. Il n'est pas planifié : les administrateurs le lancent sur un poste lorsque c'est nécessaire.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Script de maintenance</span> <small>(1 capture)</small><span class="vues"><img src="img/scripts-gpo-09.webp" width="931" height="635" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/scripts-gpo-09.webp"><img src="img/scripts-gpo-09.webp" alt="Script batch : suppression des fichiers temporaires, forfiles sur le dossier Téléchargements, chkdsk." width="931" height="635" loading="lazy"></a><figcaption><b>Fig. 9</b> Le script de maintenance.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-6">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M36 20 A28 28 0 1 0 64 20" stroke="#1d3fa8" stroke-width="3.6" fill="none"/><path d="M50 10 V42" stroke="#b32121" stroke-width="4" fill="none"/></g></svg>
+<h2><span>6.</span> Extinction programmée des postes</h2>
+<div class="texte"><p>Le script d'extinction est placé dans le dossier SYSVOL, accessible à tous les ordinateurs du domaine.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Extinction programmée des postes</span> <small>(4 captures)</small><span class="vues"><img src="img/scripts-gpo-10.webp" width="1400" height="1090" alt="" loading="lazy"><img src="img/scripts-gpo-11.webp" width="930" height="639" alt="" loading="lazy"><img src="img/scripts-gpo-12.webp" width="490" height="563" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/scripts-gpo-10.webp"><img src="img/scripts-gpo-10.webp" alt="Explorateur de fichiers : script d&#x27;arrêt des ordinateurs dans le dossier SYSVOL." width="1400" height="1090" loading="lazy"></a><figcaption><b>Fig. 10</b> Le script dans le dossier SYSVOL.</figcaption></figure><p>Il prévient l'utilisateur, puis éteint le poste au bout d'une minute.</p><figure class="shot"><a href="img/scripts-gpo-11.webp"><img src="img/scripts-gpo-11.webp" alt="Script batch : message d&#x27;avertissement puis commande shutdown avec un délai de 60 secondes." width="930" height="639" loading="lazy"></a><figcaption><b>Fig. 11</b> Le script d'extinction.</figcaption></figure><p>Une tâche planifiée, déployée par GPO, l'exécute tous les jours à minuit.</p><div class="shots"><figure class="shot"><a href="img/scripts-gpo-12.webp"><img src="img/scripts-gpo-12.webp" alt="Propriétés de la tâche Extinction_Globale : exécution du script depuis SYSVOL." width="490" height="563" loading="lazy"></a><figcaption><b>Fig. 12</b> La tâche planifiée exécute le script.</figcaption></figure><figure class="shot"><a href="img/scripts-gpo-13.webp"><img src="img/scripts-gpo-13.webp" alt="Onglet Planifier de la tâche : tous les jours à 00:00." width="491" height="562" loading="lazy"></a><figcaption><b>Fig. 13</b> Planification : tous les jours à 00:00.</figcaption></figure></div></div></details></div>
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="utilisateurs-active-directory.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><circle cx="34" cy="29.6" r="9.6" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M14.8 65.6 c0 -33.6 38.4 -33.6 38.4 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="56" cy="56" r="7.2" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M63.2 56 h24.0 v6.4 M80.0 56 v5.60" stroke="#b32121" stroke-width="3" fill="none"/></g></svg><span>Précédent</span> Gestion des utilisateurs avec un contrôleur de domaine</a><a href="serveur.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M28 18 h44 v44 h-44 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M38 28 h24 v24 h-24 Z" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M38 18 v-9 M38 62 v9 M28 28 h-9 M72 28 h9 M50 18 v-9 M50 62 v9 M28 40 h-9 M72 40 h9 M62 18 v-9 M62 62 v9 M28 52 h-9 M72 52 h9 " stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M44 40 h12" stroke="#b32121" stroke-width="2.6" fill="none"/></g></svg><span>Suivant</span> Démontage et remontage d'un serveur</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

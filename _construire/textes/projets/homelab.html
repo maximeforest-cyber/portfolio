@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab : un ancien PC devenu serveur | Maxime Forest</title>
+<meta name="description" content="Projet personnel en service : un ancien PC de jeu transformé en serveur Ubuntu, pour construire un outil d&#x27;audit et de surveillance des sites de mes clients. Publié étape par étape.">
+<meta name="author" content="Maxime Forest">
+<meta name="theme-color" content="#efe9df">
+<link rel="canonical" href="https://forestmaxime-pf.fr/projets/homelab.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://forestmaxime-pf.fr/projets/homelab.html">
+<meta property="og:title" content="Homelab : un ancien PC devenu serveur | Maxime Forest">
+<meta property="og:description" content="Projet personnel en service : un ancien PC de jeu transformé en serveur Ubuntu, pour construire un outil d&#x27;audit et de surveillance des sites de mes clients. Publié étape par étape.">
+<meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-homelab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Homelab : un ancien PC de jeu devenu serveur, sur le portfolio de Maxime Forest">
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../#projet-homelab">← Projets et stages</a></p>
+    <p class="kicker">Projet personnel · <b>depuis octobre 2026</b> · en service</p>
+    <h1>Homelab : un ancien PC devenu serveur</h1>
+    <p class="lead">Un ancien PC de jeu transformé en serveur Ubuntu, administré à distance, pour construire un outil d'audit et de surveillance des sites de mes clients. Toutes les étapes prévues sont validées, et le labo est en service.</p>
+    <dl class="facts"><div><dt>Cadre</dt><dd>Projet personnel, mené en parallèle de ma 2<sup>e</sup> année de BTS SIO option SISR ; il n'est pas demandé par mon établissement</dd></div><div><dt>Utilité</dt><dd>Ma micro-entreprise <a href="https://sitedepoche.fr/" rel="noopener">Site de Poche</a>, qui crée des sites vitrines pour des commerçants et des artisans</dd></div><div><dt>Budget</dt><dd>0 € : logiciels libres et offres gratuites, sauf un kit CPL à 58,27 € pour relier le serveur à la box par câble</dd></div><div><dt>Avancement</dt><dd>10 étapes validées sur 10 (dont l'étape 10, en option)</dd></div></dl>
+    <ul class="tags"><li>Ubuntu Server</li><li>SSH</li><li>Pare-feu</li><li>Docker</li><li>VPN WireGuard</li><li>Wake-on-LAN</li><li>Python</li><li>Cloudflare</li><li>IA locale</li></ul>
+  </div>
+</div>
+
+<div class="report">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sommaire">
+      <p>Sommaire</p>
+      <ol><li><a href="#partie-1"><span>01</span>Le projet</a></li><li><a href="#partie-2"><span>02</span>Les principes</a></li><li><a href="#partie-3"><span>03</span>L'architecture</a></li><li><a href="#partie-4"><span>04</span>Les 10 étapes</a></li></ol>
+    </nav>
+    <article>
+<div class="part" id="partie-1">
+<h2><span class="n">01</span>Le projet</h2>
+<p>Mon homelab part d'un ancien PC de jeu qui ne servait plus. Il est devenu un serveur sous Ubuntu Server 24.04, sans écran, que j'administre à distance en SSH. Je le construis en dehors des cours, pour pratiquer l'administration d'un vrai serveur et pour outiller ma micro-entreprise.</p>
+<p>Le but final :</p>
+<ul class="b"><li>un <strong>outil d'audit</strong> des sites de mes clients : nom de domaine et DNS, courrier (SPF, DKIM, DMARC), HTTPS et en-têtes de sécurité, disponibilité ;</li><li>un <strong>historique</strong> d'un mois sur l'autre dans une base SQLite, avec une sauvegarde automatique et un test de restauration ;</li><li>une <strong>surveillance</strong> à heure fixe par un Worker Cloudflare, avec une alerte sur mon téléphone ;</li><li>des <strong>rapports</strong> en HTML et en PDF ;</li><li>une <strong>IA locale</strong> (Ollama, sur la carte graphique du serveur), essayée pour reformuler le rapport en français simple pour un commerçant, puis écartée : les rapports gardent des phrases fixes vérifiées.</li></ul>
+</div>
+<div class="part" id="partie-2">
+<h2><span class="n">02</span>Les principes</h2>
+<ul class="b"><li><strong>Rien d'ouvert sur internet</strong> : depuis l'extérieur, le serveur n'est accessible que par le VPN WireGuard de la Freebox.</li><li><strong>Pas allumé en permanence</strong> : réveil à distance (Wake-on-LAN) et extinction à distance.</li><li><strong>La sécurité dès le départ</strong> : SSH par clé seulement, pare-feu, mises à jour de sécurité automatiques, aucun secret dans Git.</li><li><strong>Une étape à la fois</strong> : chaque étape est validée par des tests avant de passer à la suivante, et donne une fiche publiée ici (objectif, schéma, configuration, tests, problèmes rencontrés).</li><li><strong>Un assistant IA comme guide</strong> : Claude Code m'accompagne pas à pas ; je fais les manipulations moi-même et je vérifie chaque résultat.</li></ul>
+</div>
+<div class="part" id="partie-3">
+<h2><span class="n">03</span>L'architecture en un coup d'œil</h2>
+<p id="hl-titre">Le labo en un schéma : chaque case numérotée mène à la fiche de l'étape qui la met en place.</p>
+<figure class="hl-fig" data-anim><svg class="hl" viewBox="0 0 400 726" width="400" height="726" role="group" aria-labelledby="hl-titre"><defs><marker id="hl-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hl-pointe" d="M0 0L10 5L0 10z"/></marker></defs><g class="hl-fixe"><rect class="hl-tuile" x="20" y="10" width="170" height="52"/><text class="hl-t" x="30" y="33">iPhone en 4G</text><text class="hl-s" x="30" y="53">hors de chez moi</text></g><g class="hl-fixe"><rect class="hl-tuile" x="210" y="10" width="170" height="52"/><text class="hl-t" x="220" y="33">Portable</text><text class="hl-s" x="220" y="53">chez moi ou dehors</text></g><line class="hl-flux" x1="105" y1="62" x2="105" y2="108" marker-end="url(#hl-fleche)"/><text class="hl-l" x="113" y="90" text-anchor="start">tunnel VPN</text><line class="hl-flux" x1="295" y1="62" x2="295" y2="108" marker-end="url(#hl-fleche)"/><text class="hl-l" x="303" y="83" text-anchor="start">réseau local</text><text class="hl-l" x="303" y="99" text-anchor="start">ou tunnel VPN</text><a href="homelab-etape-3.html" aria-label="Étape 3 : Freebox Pop, serveur VPN WireGuard et réveil à distance"><rect class="hl-tuile" x="20" y="110" width="360" height="56"/><text class="hl-t" x="30" y="133">Freebox Pop</text><text class="hl-s" x="30" y="153">serveur VPN WireGuard, réveil à distance</text><rect class="hl-num" x="353" y="118" width="20" height="18"/><text class="hl-n" x="363.0" y="131">3</text></a><line class="hl-flux" x1="200" y1="166" x2="200" y2="204" marker-end="url(#hl-fleche)"/><text class="hl-l" x="208" y="190" text-anchor="start">CPL (Wi-Fi en secours)</text><rect class="hl-zone" x="10" y="206" width="380" height="298"/><text class="hl-z" x="22" y="230">Tour « labo » · Ubuntu Server 24.04</text><a href="homelab-etape-1.html" aria-label="Étape 1 : installer Ubuntu Server, SSH par clé seulement"><rect class="hl-tuile" x="18" y="244" width="178" height="54"/><text class="hl-t" x="28" y="267">Ubuntu et SSH</text><text class="hl-s" x="28" y="287">connexion par clé</text><rect class="hl-num" x="169" y="252" width="20" height="18"/><text class="hl-n" x="179.0" y="265">1</text></a><a href="homelab-etape-2.html" aria-label="Étape 2 : pare-feu, mises à jour automatiques, Docker, Git"><rect class="hl-tuile" x="204" y="244" width="178" height="54"/><text class="hl-t" x="214" y="267">Le socle</text><text class="hl-s" x="214" y="287">pare-feu, Docker, Git</text><rect class="hl-num" x="355" y="252" width="20" height="18"/><text class="hl-n" x="365.0" y="265">2</text></a><a href="homelab-etape-4.html" aria-label="Étape 4 : audit DNS et courrier en Python"><rect class="hl-tuile" x="18" y="308" width="178" height="54"/><text class="hl-t" x="28" y="331">Audit DNS</text><text class="hl-s" x="28" y="351">et courrier (Python)</text><rect class="hl-num" x="169" y="316" width="20" height="18"/><text class="hl-n" x="179.0" y="329">4</text></a><a href="homelab-etape-5.html" aria-label="Étape 5 : audit HTTPS, en-têtes de sécurité, domaine et disponibilité"><rect class="hl-tuile" x="204" y="308" width="178" height="54"/><text class="hl-t" x="214" y="331">Audit web</text><text class="hl-s" x="214" y="351">HTTPS et en-têtes</text><rect class="hl-num" x="355" y="316" width="20" height="18"/><text class="hl-n" x="365.0" y="329">5</text></a><a href="homelab-etape-6.html" aria-label="Étape 6 : base SQLite, sauvegarde et restauration"><rect class="hl-tuile" x="18" y="372" width="178" height="54"/><text class="hl-t" x="28" y="395">Historique</text><text class="hl-s" x="28" y="415">SQLite et sauvegarde</text><rect class="hl-num" x="169" y="380" width="20" height="18"/><text class="hl-n" x="179.0" y="393">6</text></a><a href="homelab-etape-8.html" aria-label="Étape 8 : rapports en HTML et en PDF"><rect class="hl-tuile" x="204" y="372" width="178" height="54"/><text class="hl-t" x="214" y="395">Rapports</text><text class="hl-s" x="214" y="415">en HTML et en PDF</text><rect class="hl-num" x="355" y="380" width="20" height="18"/><text class="hl-n" x="365.0" y="393">8</text></a><a href="homelab-etape-9.html" aria-label="Étape 9 : IA locale, Ollama sur la carte graphique"><rect class="hl-tuile" x="18" y="436" width="178" height="54"/><text class="hl-t" x="28" y="459">IA locale</text><text class="hl-s" x="28" y="479">Ollama sur le GPU</text><rect class="hl-num" x="169" y="444" width="20" height="18"/><text class="hl-n" x="179.0" y="457">9</text></a><a href="homelab-etape-10.html" aria-label="Étape 10 : Traefik et Uptime Kuma dans Docker"><rect class="hl-tuile" x="204" y="436" width="178" height="54"/><text class="hl-t" x="214" y="459">Conteneurs</text><text class="hl-s" x="214" y="479">Traefik, Uptime Kuma</text><rect class="hl-num" x="349" y="444" width="26" height="18"/><text class="hl-n" x="362.0" y="457">10</text></a><rect class="hl-zone" x="10" y="530" width="380" height="100"/><text class="hl-z" x="22" y="552">Cloudflare (offre gratuite)</text><a href="homelab-etape-7.html" aria-label="Étape 7 : surveillance des sites par un Worker Cloudflare"><rect class="hl-tuile" x="18" y="564" width="178" height="54"/><text class="hl-t" x="28" y="587">Surveillance</text><text class="hl-s" x="28" y="607">par un Worker</text><rect class="hl-num" x="169" y="572" width="20" height="18"/><text class="hl-n" x="179.0" y="585">7</text></a><a href="homelab-etape-10.html" aria-label="Étape 10 : DNS de Cloudflare, où Traefik pose la preuve lue par Let's Encrypt pour le certificat"><rect class="hl-tuile" x="204" y="564" width="178" height="54"/><text class="hl-t" x="214" y="587">DNS</text><text class="hl-s" x="214" y="607">lu par Let's Encrypt</text><rect class="hl-num" x="349" y="572" width="26" height="18"/><text class="hl-n" x="362.0" y="585">10</text></a><line class="hl-flux" x1="293" y1="490" x2="293" y2="562" marker-end="url(#hl-fleche)"/><text class="hl-l" x="286" y="522" text-anchor="end">TXT de preuve</text><line class="hl-flux" x1="107" y1="618" x2="107" y2="658" marker-end="url(#hl-fleche)"/><text class="hl-l" x="115" y="643" text-anchor="start">alertes</text><polyline class="hl-flux" points="382,463 395,463 395,688 382,688" marker-end="url(#hl-fleche)"/><g class="hl-fixe"><rect class="hl-tuile" x="20" y="660" width="360" height="56"/><text class="hl-t" x="30" y="683">Discord, puis mon iPhone</text><text class="hl-s" x="30" y="703">alertes du Worker et d'Uptime Kuma</text></g></svg><button class="pause" type="button" hidden>Mettre en pause le trafic</button></figure>
+</div>
+<div class="part" id="partie-4">
+<h2><span class="n">04</span>Les 10 étapes</h2>
+<p>Chaque étape validée a sa fiche.</p>
+<div class="tw" id="etapes"><table class="t"><thead><tr><th scope="col">N°</th><th scope="col">Étape</th><th scope="col">État</th><th scope="col">Fiche</th></tr></thead><tbody>
+<tr><td>1</td><td>Installer Ubuntu Server sur l'ancien PC, connexion SSH par clé seulement</td><td><span class="etat ok">Validée</span> le 24/10/2026</td><td><a href="homelab-etape-1.html">Lire la fiche</a></td></tr>
+<tr><td>2</td><td>Le socle logiciel : pare-feu, mises à jour automatiques, Docker, dépôt Git privé</td><td><span class="etat ok">Validée</span> le 24/10/2026</td><td><a href="homelab-etape-2.html">Lire la fiche</a></td></tr>
+<tr><td>3</td><td>L'accès à distance : VPN WireGuard de la Freebox, Wake-on-LAN, extinction à distance</td><td><span class="etat ok">Validée</span> le 27/10/2026</td><td><a href="homelab-etape-3.html">Lire la fiche</a></td></tr>
+<tr><td>4</td><td>L'audit DNS et courrier : script Python, résultat en JSON</td><td><span class="etat ok">Validée</span> le 27/10/2026</td><td><a href="homelab-etape-4.html">Lire la fiche</a></td></tr>
+<tr><td>5</td><td>L'audit HTTPS, en-têtes de sécurité, nom de domaine et disponibilité</td><td><span class="etat ok">Validée</span> le 27/10/2026</td><td><a href="homelab-etape-5.html">Lire la fiche</a></td></tr>
+<tr><td>6</td><td>La base SQLite et l'historique, avec sauvegarde automatique et test de restauration</td><td><span class="etat ok">Validée</span> le 28/10/2026</td><td><a href="homelab-etape-6.html">Lire la fiche</a></td></tr>
+<tr><td>7</td><td>La surveillance par un Worker Cloudflare, avec alerte sur mon téléphone</td><td><span class="etat ok">Validée</span> le 29/10/2026</td><td><a href="homelab-etape-7.html">Lire la fiche</a></td></tr>
+<tr><td>8</td><td>Les rapports en HTML, puis en PDF</td><td><span class="etat ok">Validée</span> le 29/10/2026</td><td><a href="homelab-etape-8.html">Lire la fiche</a></td></tr>
+<tr><td>9</td><td>L'IA locale : pilote NVIDIA et Ollama sur la carte graphique</td><td><span class="etat ok">Validée</span> le 29/10/2026</td><td><a href="homelab-etape-9.html">Lire la fiche</a></td></tr>
+<tr><td>10</td><td>En option : services dans Docker (supervision du serveur, reverse proxy avec certificats)</td><td><span class="etat ok">Validée</span> le 30/10/2026</td><td><a href="homelab-etape-10.html">Lire la fiche</a></td></tr>
+</tbody></table></div>
+</div>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="serveur.html"><span>Précédent</span>Démontage et remontage d'un serveur</a><a class="next" href="homelab-etape-1.html"><span>Suivant</span>Étape 1 : installer un serveur Ubuntu sur un ancien PC</a></nav>
+    </article>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="annee">2026</span> Maxime Forest</span>
+    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
+    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
+  </div>
+</footer>
+
+<script src="../script.js?v=12"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Fichier de travail, non publié (exclu dans `_config.yml`).
 
+**(23/12/2026) Le site a changé de présentation (« feuille de TP ») : le simulateur de paquets, le pas à pas et l'ancien plan n'existent plus.** Ce fichier reste comme historique ; le stage de janvier 2027 se change dans `_construire/textes/index.html`.
+
 ## La question de départ
 
 Faut-il construire tout le site comme un schéma réseau, façon Packet Tracer ? Une recherche d'idées a été faite avec deux points de vue (une recruteuse RH pressée sur téléphone, un RSSI qui recrute un alternant), puis une critique.

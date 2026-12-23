@@ -1,83 +1,75 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/maquette-rioca.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maquette du réseau RIOCA : LAN et infrastructure Windows | Maxime Forest</title>
 <meta name="description" content="Compte rendu : construction de la maquette du réseau de l&#x27;entreprise RIOCA (baie, switchs Cisco, VLAN, routage inter-VLAN, DHCP sur le switch cœur, administration centralisée, sauvegardes) et de son infrastructure Windows (Hyper-V, Active Directory).">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/maquette-rioca.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/maquette-rioca.html">
 <meta property="og:title" content="Maquette du réseau RIOCA : LAN et infrastructure Windows | Maxime Forest">
 <meta property="og:description" content="Compte rendu : construction de la maquette du réseau de l&#x27;entreprise RIOCA (baie, switchs Cisco, VLAN, routage inter-VLAN, DHCP sur le switch cœur, administration centralisée, sauvegardes) et de son infrastructure Windows (Hyper-V, Active Directory).">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Atelier de démarrage, septembre 2026, en binôme</p>
+<h1>Maquette du réseau RIOCA : LAN et infrastructure Windows</h1>
+<p>Construction du réseau de base de l'entreprise RIOCA, de la baie aux postes clients : switchs Cisco, VLAN par service, routage inter-VLAN et DHCP sur le switch cœur, administration centralisée, sauvegardes, puis hyperviseur Hyper-V et domaine Active Directory.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-maquette">← Projets et stages</a></p>
-    <p class="kicker">Atelier de démarrage · <b>septembre 2026</b> · en binôme</p>
-    <h1>Maquette du réseau RIOCA : LAN et infrastructure Windows</h1>
-    <p class="lead">Construction du réseau de base de l'entreprise RIOCA, de la baie aux postes clients : switchs Cisco, VLAN par service, routage inter-VLAN et DHCP sur le switch cœur, administration centralisée, sauvegardes, puis hyperviseur Hyper-V et domaine Active Directory.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>RIOCA (entreprise fictive) : un réseau local à construire pour ses services, répartis sur trois étages</dd></div><div><dt>Cadre</dt><dd>Premier atelier de 2<sup>e</sup> année de BTS SIO, non noté, en binôme : il sert de socle aux projets Infra-Site puis ArchiSite</dd></div><div><dt>Matériel</dt><dd>Switch cœur Cisco Catalyst 3650 (niveau 3), trois switchs Cisco Catalyst 2960, serveur physique sous Windows Server</dd></div><div><dt>Points clés</dt><dd>VTP, 9 VLAN, trunks, routage inter-VLAN, DHCP, mRemoteNG, TFTP, Hyper-V, Active Directory</dd></div><div><dt>Résultat</dt><dd>Réseau local fonctionnel : chaque service dans son VLAN, routage entre VLAN par le switch cœur, switchs administrables à distance et sauvegardés, domaine Active Directory en place</dd></div></dl>
-    <ul class="tags"><li>Cisco IOS</li><li>VLAN</li><li>Routage inter-VLAN</li><li>DHCP</li><li>Hyper-V</li><li>Active Directory</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Un switch cœur, un switch par étage, un VLAN par service et un domaine Windows." viewBox="0 0 490 690" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="690"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M215 78 Q190.0 101.5 155 135" stroke="#a3b3e2" stroke-width="2.6" fill="none"/><path d="M165 188 Q197.5 200.0 220 222" stroke="#a3b3e2" stroke-width="2.6" fill="none"/><path d="M245 255 Q250.0 267.5 245 290" stroke="#a3b3e2" stroke-width="2.6" fill="none"/><path d="M245 342 Q250.0 362.0 245 392" stroke="#a3b3e2" stroke-width="2.6" fill="none"/><path d="M205 432 Q152.5 467.0 90 512" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M245 432 Q250.0 467.0 245 512" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M285 432 Q347.5 467.0 400 512" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M80 545 Q85.0 556.5 80 578" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M245 545 Q250.0 556.5 245 578" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M395 545 Q390.0 557.5 375 580" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M183.8 77.1 C141.3 75.4 149.8 39.7 182.1 41.4 C182.1 9.1 234.8 2.3 246.7 24.4 C268.8 2.3 314.7 14.2 307.9 41.4 C345.3 43.1 345.3 77.1 307.9 77.1 Z" stroke="#a3b3e2" stroke-width="2.6" fill="#fff"/><path d="M106.0 148.75 L106.0 171.25 A39.0 15.0 0 0 0 184.0 171.25 L184.0 148.75" stroke="#a3b3e2" stroke-width="2.6" fill="#fff"/><ellipse cx="145" cy="148.75" rx="39.0" ry="15.0" stroke="#a3b3e2" stroke-width="2.6" fill="#fff"/><path d="M139.0 146.5 L119.5 142.75 M123.9 146.8 L119.5 142.75 L125.1 140.6" stroke="#a3b3e2" stroke-width="2.2" fill="none"/><path d="M170.5 142.75 L151.75 146.5 M157.4 148.6 L151.75 146.5 L156.2 142.4" stroke="#a3b3e2" stroke-width="2.2" fill="none"/><path d="M119.5 154.75 L138.25 151.0 M132.6 148.9 L138.25 151.0 L133.8 155.1" stroke="#a3b3e2" stroke-width="2.2" fill="none"/><path d="M151.0 151.0 L170.5 154.75 M166.1 150.7 L170.5 154.75 L164.9 156.9" stroke="#a3b3e2" stroke-width="2.2" fill="none"/><path d="M209.4 226.8 h67.2 v22.400000000000002 h-67.2 Z M209.4 226.8 l7.840000000000001 -7.840000000000001 h67.2 l-7.840000000000001 7.840000000000001 M284.44 218.96 v22.400000000000002 l-7.840000000000001 7.840000000000001" stroke="#a3b3e2" stroke-width="2.6" fill="#fff"/><path d="M215.0 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z M224.89333333333335 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z M234.78666666666666 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z M244.68 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z M254.57333333333332 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z M264.4666666666667 234.64000000000001 h6.133866666666666 v7.280000000000001 h-6.133866666666666 Z " stroke="#a3b3e2" stroke-width="2" fill="none"/><path d="M204.0 289.94 h82.0 v54.12 h-82.0 Z" stroke="#a3b3e2" stroke-width="2.6" fill="#fff"/><path d="M204.0 303.46999999999997 h82.0 M204.0 317.0 h82.0 M204.0 330.53 h82.0 M227.42857142857142 289.94 v13.53 M250.85714285714286 289.94 v13.53 M274.2857142857143 289.94 v13.53 M215.71428571428572 303.46999999999997 v13.53 M239.14285714285714 303.46999999999997 v13.53 M262.57142857142856 303.46999999999997 v13.53 M227.42857142857142 317.0 v13.53 M250.85714285714286 317.0 v13.53 M274.2857142857143 317.0 v13.53 M215.71428571428572 330.53 v13.53 M239.14285714285714 330.53 v13.53 M262.57142857142856 330.53 v13.53 " stroke="#a3b3e2" stroke-width="2" fill="none"/><path d="M186.0 395.0 h114.0 v38.0 h-114.0 Z M186.0 395.0 l13.299999999999999 -13.299999999999999 h114.0 l-13.299999999999999 13.299999999999999 M313.3 381.7 v38.0 l-13.299999999999999 13.299999999999999" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M195.5 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z M212.28333333333333 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z M229.06666666666666 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z M245.85 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z M262.6333333333333 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z M279.4166666666667 408.3 h10.405666666666667 v12.35 h-10.405666666666667 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M34.800000000000004 515.6 h86.39999999999999 v28.799999999999997 h-86.39999999999999 Z M34.800000000000004 515.6 l10.08 -10.08 h86.39999999999999 l-10.08 10.08 M131.28 505.52000000000004 v28.799999999999997 l-10.08 10.08" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M42.0 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M54.72 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M67.44 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M80.16 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M92.88 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M105.6 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M199.8 515.6 h86.39999999999999 v28.799999999999997 h-86.39999999999999 Z M199.8 515.6 l10.08 -10.08 h86.39999999999999 l-10.08 10.08 M296.28 505.52000000000004 v28.799999999999997 l-10.08 10.08" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M207.0 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M219.72 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M232.44 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M245.16 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M257.88 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M270.6 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M364.8 515.6 h86.39999999999999 v28.799999999999997 h-86.39999999999999 Z M364.8 515.6 l10.08 -10.08 h86.39999999999999 l-10.08 10.08 M461.28 505.52000000000004 v28.799999999999997 l-10.08 10.08" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M372.0 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M384.72 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M397.44 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M410.15999999999997 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M422.88 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z M435.6 525.6800000000001 h7.886399999999999 v9.36 h-7.886399999999999 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M49.760000000000005 580.52 h60.48 v37.44 h-60.48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.24 617.96 l-4 10.08 M85.76 617.96 l4 10.08 M59.84 628.76 h40.32" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M214.76 580.52 h60.48 v37.44 h-60.48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M239.24 617.96 l-4 10.08 M250.76 617.96 l4 10.08 M224.84 628.76 h40.32" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M352.84 584.28 h34.32 v55.440000000000005 h-34.32 Z M387.15999999999997 584.28 l7.92 -6.6000000000000005 h-34.32 l-7.92 6.6000000000000005 M395.08 577.68 v55.440000000000005 l-7.92 6.6000000000000005" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M358.78 593.52 h22.439999999999998 M358.78 600.78 h22.439999999999998 M358.78 608.04 h22.439999999999998" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="370" cy="627.84" r="3.3000000000000003" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M183 380 C136 404 153 452 243 452 C346 452 346 372 243 372 C200 372 174 384 166 394" stroke="#b32121" stroke-width="2.8" fill="none"/></g>
+<g aria-hidden="true"><text x="245" y="62" fill="#a3b3e2" font-size="21" font-weight="600" text-anchor="middle">Internet</text><text x="80" y="660" fill="#1d3fa8" font-size="18" font-weight="400" text-anchor="middle">Rez-de-ch.</text><text x="245" y="660" fill="#1d3fa8" font-size="18" font-weight="400" text-anchor="middle">1er étage</text><text x="410" y="672" fill="#1d3fa8" font-size="18" font-weight="400" text-anchor="middle">2e étage</text><text x="330" y="384" fill="#b32121" font-size="21" font-weight="600" text-anchor="start">le cœur</text><text x="20" y="470" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">un VLAN</text><text x="20" y="492" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">par service</text><text x="372" y="566" fill="#b32121" font-size="20" font-weight="600" text-anchor="middle">AD</text></g>
+</svg>
+<figcaption>Un switch cœur, un switch par étage, un VLAN par service et un domaine Windows.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte</a></li><li><a href="#partie-2"><span>02</span>Schéma réseau</a></li><li><a href="#partie-3"><span>03</span>Baie et câblage</a></li><li><a href="#partie-4"><span>04</span>VTP, VLAN et trunks</a></li><li><a href="#partie-5"><span>05</span>Routage inter-VLAN et DHCP</a></li><li><a href="#partie-6"><span>06</span>Administration centralisée</a></li><li><a href="#partie-7"><span>07</span>Sauvegarde des configurations</a></li><li><a href="#partie-8"><span>08</span>Infrastructure Windows</a></li><li><a href="#partie-9"><span>09</span>Bilan</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Contexte</h2>
-<p>Ce premier atelier de 2<sup>e</sup> année n'était pas noté, mais il a posé toutes les fondations des projets suivants : construire, à partir de matériel réel, la maquette du réseau local de l'entreprise fictive RIOCA. Les ateliers Infra-Site (DMZ et pare-feu) puis ArchiSite (serveur web sécurisé) se sont ensuite greffés sur ce réseau.</p>
-<p>Le travail s'est fait en binôme et a été suivi sur un tableau Trello, une carte par étape de la lettre de mission :</p>
-<ul class="b"><li>schéma réseau ;</li><li>récupération et réinitialisation des quatre switchs ;</li><li>montage de la baie, câblage et repérage des ports ;</li><li>configuration de la zone LAN ;</li><li>administration à distance centralisée ;</li><li>sauvegarde des configurations.</li></ul>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>RIOCA (entreprise fictive) : un réseau local à construire pour ses services, répartis sur trois étages.</p></div><div><h2>Cadre</h2><p>Premier atelier de 2<sup>e</sup> année de BTS SIO, non noté, en binôme : il sert de socle aux projets Infra-Site puis ArchiSite.</p></div><div><h2>Matériel</h2><p>Switch cœur Cisco Catalyst 3650 (niveau 3), trois switchs Cisco Catalyst 2960, serveur physique sous Windows Server.</p></div><div><h2>Points clés</h2><p>VTP, 9 VLAN, trunks, routage inter-VLAN, DHCP, mRemoteNG, TFTP, Hyper-V, Active Directory.</p></div><div><h2>Résultat</h2><p>Réseau local fonctionnel : chaque service dans son VLAN, routage entre VLAN par le switch cœur, switchs administrables à distance et sauvegardés, domaine Active Directory en place.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Cisco IOS, VLAN, Routage inter-VLAN, DHCP, Hyper-V, Active Directory</p>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Schéma réseau</h2>
-<p>Le schéma logique, réalisé sous Packet Tracer, place un switch cœur au centre, relié en fibre à un switch par étage. Chaque service dispose de son VLAN, avec un réseau en 172.19.x.0/24 :</p>
-<div class="tw"><table class="t"><thead><tr><th scope="col">VLAN</th><th scope="col">Service</th><th scope="col">Réseau</th><th scope="col">Switch</th></tr></thead><tbody><tr><td>10</td><td>Comptabilité</td><td>172.19.10.0/24</td><td>1<sup>er</sup> étage</td></tr><tr><td>20</td><td>Fabrication</td><td>172.19.20.0/24</td><td>Rez-de-chaussée</td></tr><tr><td>30</td><td>Garage</td><td>172.19.30.0/24</td><td>Rez-de-chaussée</td></tr><tr><td>40</td><td>Livraison</td><td>172.19.40.0/24</td><td>Rez-de-chaussée</td></tr><tr><td>50</td><td>Recherche et développement</td><td>172.19.50.0/24</td><td>1<sup>er</sup> étage</td></tr><tr><td>60</td><td>IT</td><td>172.19.60.0/24</td><td>1<sup>er</sup> étage</td></tr><tr><td>70</td><td>Administration des équipements</td><td>172.19.70.0/24</td><td>Tous</td></tr><tr><td>80</td><td>Direction et RH</td><td>172.19.80.0/24</td><td>1<sup>er</sup> étage</td></tr><tr><td>100</td><td>Serveurs</td><td>172.19.100.0/24</td><td>2<sup>e</sup> étage</td></tr></tbody></table></div>
-<figure class="shot"><a href="img/maquette-01.webp"><img src="img/maquette-01.webp" alt="Schéma Packet Tracer de la zone LAN : switch cœur relié en fibre aux switchs du 2e étage (serveurs), du 1er étage et du rez-de-chaussée, avec les VLAN et l'affectation des ports." width="1270" height="717" loading="lazy"></a><figcaption><b>Fig. 1</b> Schéma logique de la zone LAN.</figcaption></figure>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>1.</span> Contexte</h2>
+<div class="texte">
+<p>Ce premier atelier de 2<sup>e</sup> année n'était pas noté, mais il a posé toutes les fondations des projets suivants : construire, à partir de matériel réel, la maquette du réseau local de l'entreprise fictive RIOCA. Les ateliers Infra-Site (DMZ et pare-feu) puis ArchiSite (serveur web sécurisé) se sont ensuite greffés sur ce réseau.</p>
+<p>Le travail s'est fait en binôme et a été suivi sur un tableau Trello, une carte par étape de la lettre de mission :</p>
+<ul class="b"><li>schéma réseau ;</li><li>récupération et réinitialisation des quatre switchs ;</li><li>montage de la baie, câblage et repérage des ports ;</li><li>configuration de la zone LAN ;</li><li>administration à distance centralisée ;</li><li>sauvegarde des configurations.</li></ul>
 </div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Baie et câblage</h2>
-<p>Les quatre switchs ont d'abord été récupérés et remis à zéro en suivant la documentation fournie, pour repartir de configurations vierges. Ils ont ensuite été fixés dans la baie avec une tablette coulissante.</p>
-<p>Le montage a pris plus de temps que prévu : l'étagère a dû être déplacée plusieurs fois pour trouver un emplacement stable au switch cœur, avec peu d'outils et des vis abîmées.</p>
-<p>Chaque équipement a été étiqueté selon le plan de nommage (switch cœur, 2<sup>e</sup> étage serveurs, 1<sup>er</sup> étage, rez-de-chaussée), et les ports ont été repérés dans un document pour savoir quel câble relie quoi.</p>
-<figure class="shot"><a href="img/infra-site-01.webp"><img src="img/infra-site-01.webp" alt="Baie de la maquette avec les switchs Cisco montés et câblés." width="520" height="693" loading="lazy"></a><figcaption><b>Fig. 2</b> La maquette montée en baie (photo prise plus tard, avec les équipements d'Infra-Site ajoutés).</figcaption></figure>
-</div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>VTP, VLAN et trunks</h2>
-<p>Chaque switch reçoit un nom et un mot de passe sur le port console, pour qu'on ne puisse pas le configurer simplement en s'y branchant.</p>
-<p>Pour ne pas créer les VLAN quatre fois, nous avons utilisé VTP : le switch cœur est serveur du domaine RIOCA, les trois autres sont clients et reçoivent automatiquement les VLAN qu'il crée.</p>
-<pre class="cmd"><code>! Switch cœur
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26.2 25.6 C9.7 24.9 13.0 11.1 25.6 11.7 C25.6 -0.8 46.0 -3.5 50.7 5.1 C59.2 -3.5 77.1 1.2 74.4 11.7 C88.9 12.4 88.9 25.6 74.4 25.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M50 26 V40 M44 58 L26 66 M56 58 L74 66" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M28.16 42.7 L28.16 55.3 A21.84 8.4 0 0 0 71.84 55.3 L71.84 42.7" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><ellipse cx="50" cy="42.7" rx="21.84" ry="8.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M46.64 41.44 L35.72 39.34 M38.2 41.6 L35.72 39.34 L38.9 38.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M64.28 39.34 L53.78 41.44 M56.9 42.6 L53.78 41.44 L56.2 39.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M35.72 46.06 L46.22 43.96 M43.1 42.8 L46.22 43.96 L43.8 46.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M53.36 43.96 L64.28 46.06 M61.8 43.8 L64.28 46.06 L61.1 47.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M4.0 64.0 h36.0 v12.0 h-36.0 Z M4.0 64.0 l4.2 -4.2 h36.0 l-4.2 4.2 M44.2 59.8 v12.0 l-4.2 4.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M7.0 68.2 h3.28 v3.9 h-3.28 Z M12.3 68.2 h3.28 v3.9 h-3.28 Z M17.6 68.2 h3.28 v3.9 h-3.28 Z M22.9 68.2 h3.28 v3.9 h-3.28 Z M28.2 68.2 h3.28 v3.9 h-3.28 Z M33.5 68.2 h3.28 v3.9 h-3.28 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M58.0 64.0 h36.0 v12.0 h-36.0 Z M58.0 64.0 l4.2 -4.2 h36.0 l-4.2 4.2 M98.2 59.8 v12.0 l-4.2 4.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M61.0 68.2 h3.28 v3.9 h-3.28 Z M66.3 68.2 h3.28 v3.9 h-3.28 Z M71.6 68.2 h3.28 v3.9 h-3.28 Z M76.9 68.2 h3.28 v3.9 h-3.28 Z M82.2 68.2 h3.28 v3.9 h-3.28 Z M87.5 68.2 h3.28 v3.9 h-3.28 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>2.</span> Schéma réseau</h2>
+<div class="texte"><p>Le schéma logique, réalisé sous Packet Tracer, place un switch cœur au centre, relié en fibre à un switch par étage. Chaque service dispose de son VLAN, avec un réseau en 172.19.x.0/24 :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Schéma réseau</span> <small>(1 capture, 1 tableau)</small><span class="vues"><img src="img/maquette-01.webp" width="1270" height="717" alt="" loading="lazy"></span></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">VLAN</th><th scope="col">Service</th><th scope="col">Réseau</th><th scope="col">Switch</th></tr></thead><tbody><tr><td>10</td><td>Comptabilité</td><td>172.19.10.0/<wbr>24</td><td>1<sup>er</sup> étage</td></tr><tr><td>20</td><td>Fabrication</td><td>172.19.20.0/<wbr>24</td><td>Rez-de-chaussée</td></tr><tr><td>30</td><td>Garage</td><td>172.19.30.0/<wbr>24</td><td>Rez-de-chaussée</td></tr><tr><td>40</td><td>Livraison</td><td>172.19.40.0/<wbr>24</td><td>Rez-de-chaussée</td></tr><tr><td>50</td><td>Recherche et développement</td><td>172.19.50.0/<wbr>24</td><td>1<sup>er</sup> étage</td></tr><tr><td>60</td><td>IT</td><td>172.19.60.0/<wbr>24</td><td>1<sup>er</sup> étage</td></tr><tr><td>70</td><td>Administration des équipements</td><td>172.19.70.0/<wbr>24</td><td>Tous</td></tr><tr><td>80</td><td>Direction et RH</td><td>172.19.80.0/<wbr>24</td><td>1<sup>er</sup> étage</td></tr><tr><td>100</td><td>Serveurs</td><td>172.19.100.0/<wbr>24</td><td>2<sup>e</sup> étage</td></tr></tbody></table></div><figure class="shot"><a href="img/maquette-01.webp"><img src="img/maquette-01.webp" alt="Schéma Packet Tracer de la zone LAN : switch cœur relié en fibre aux switchs du 2e étage (serveurs), du 1er étage et du rez-de-chaussée, avec les VLAN et l'affectation des ports." width="1270" height="717" loading="lazy"></a><figcaption><b>Fig. 1</b> Schéma logique de la zone LAN.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M4 62 C26 72 34 40 50 40" stroke="#1d3fa8" stroke-width="5" fill="none"/><path d="M50 26 h28 v28 h-28 Z M78 32 h14 v16 h-14" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M56 26 v9 M62 26 v9 M68 26 v9 M74 26 v9" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>3.</span> Baie et câblage</h2>
+<div class="texte"><p>Les quatre switchs ont d'abord été récupérés et remis à zéro en suivant la documentation fournie, pour repartir de configurations vierges. Ils ont ensuite été fixés dans la baie avec une tablette coulissante.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Baie et câblage</span> <small>(1 capture)</small><span class="vues"><img src="img/infra-site-01.webp" width="520" height="693" alt="" loading="lazy"></span></summary><div class="depli"><p>Le montage a pris plus de temps que prévu : l'étagère a dû être déplacée plusieurs fois pour trouver un emplacement stable au switch cœur, avec peu d'outils et des vis abîmées.</p><p>Chaque équipement a été étiqueté selon le plan de nommage (switch cœur, 2<sup>e</sup> étage serveurs, 1<sup>er</sup> étage, rez-de-chaussée), et les ports ont été repérés dans un document pour savoir quel câble relie quoi.</p><figure class="shot"><a href="img/infra-site-01.webp"><img src="img/infra-site-01.webp" alt="Baie de la maquette avec les switchs Cisco montés et câblés." width="520" height="693" loading="lazy"></a><figcaption><b>Fig. 2</b> La maquette montée en baie (photo prise plus tard, avec les équipements d'Infra-Site ajoutés).</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M14.39 6.79 h67.2 v22.40 h-67.2 Z M14.39 6.79 l7.84 -7.84 h67.2 l-7.84 7.84 M89.44 -1.04 v22.40 l-7.84 7.84" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M20.0 14.64 h6.13 v7.28 h-6.13 Z M29.89 14.64 h6.13 v7.28 h-6.13 Z M39.78 14.64 h6.13 v7.28 h-6.13 Z M49.67 14.64 h6.13 v7.28 h-6.13 Z M59.57 14.64 h6.13 v7.28 h-6.13 Z M69.46 14.64 h6.13 v7.28 h-6.13 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M24 32 C22 50 18 52 16 66" stroke="#1d3fa8" stroke-width="3.2" fill="none"/><path d="M46 32 C46 46 48 52 46 66" stroke="#b32121" stroke-width="3.2" fill="none"/><path d="M66 32 C68 48 76 52 78 66" stroke="#106a3e" stroke-width="3.2" fill="none"/><text x="17" y="78" fill="#1d3fa8" font-family="Ecriture, cursive" font-size="13" font-weight="700" text-anchor="middle">10</text><text x="47" y="78" fill="#b32121" font-family="Ecriture, cursive" font-size="13" font-weight="700" text-anchor="middle">20</text><text x="79" y="78" fill="#106a3e" font-family="Ecriture, cursive" font-size="13" font-weight="700" text-anchor="middle">30</text></g></svg>
+<h2><span>4.</span> VTP, VLAN et trunks</h2>
+<div class="texte"><p>Chaque switch reçoit un nom et un mot de passe sur le port console, pour qu'on ne puisse pas le configurer simplement en s'y branchant.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : VTP, VLAN et trunks</span> <small>(2 captures, 3 extraits de commandes)</small><span class="vues"><img src="img/maquette-02.webp" width="753" height="141" alt="" loading="lazy"><img src="img/maquette-03.webp" width="488" height="316" alt="" loading="lazy"></span></summary><div class="depli"><p>Pour ne pas créer les VLAN quatre fois, nous avons utilisé VTP : le switch cœur est serveur du domaine RIOCA, les trois autres sont clients et reçoivent automatiquement les VLAN qu'il crée.</p><pre class="cmd"><code>! Switch cœur
 vtp domain RIOCA
 vtp mode server
 vlan 10
@@ -86,83 +78,62 @@ vlan 10
 
 ! Switchs d'étage
 vtp domain RIOCA
-vtp mode client</code></pre>
-<p>Les liaisons entre le switch cœur et les switchs d'étage passent en trunk 802.1Q, pour transporter tous les VLAN sur un seul câble :</p>
-<figure class="shot"><a href="img/maquette-02.webp"><img src="img/maquette-02.webp" alt="show int trunk sur SW_COEUR_GRP3 : trois ports d'interconnexion en mode trunk 802.1q." width="753" height="141" loading="lazy"></a><figcaption><b>Fig. 3</b> Les trois liaisons du switch cœur en trunk.</figcaption></figure>
-<figure class="shot"><a href="img/maquette-03.webp"><img src="img/maquette-03.webp" alt="show vlan brief : VLAN 10 compta, 20 Fabric, 30 GARAGE, 40 LIVR, 50 RD, 60 IT, 70 ADM, 80 DIRRH et 100 SRV actifs." width="488" height="316" loading="lazy"></a><figcaption><b>Fig. 4</b> Les neuf VLAN créés sur le switch cœur.</figcaption></figure>
-<p>Les ports des postes sont ensuite affectés au VLAN de leur service, en mode accès. Exemple pour la comptabilité au 1<sup>er</sup> étage ; la même logique a été appliquée aux autres services :</p>
-<pre class="cmd"><code>interface range GigabitEthernet1/0/1-4
+vtp mode client</code></pre><p>Les liaisons entre le switch cœur et les switchs d'étage passent en trunk 802.1Q, pour transporter tous les VLAN sur un seul câble :</p><figure class="shot"><a href="img/maquette-02.webp"><img src="img/maquette-02.webp" alt="show int trunk sur SW_COEUR_GRP3 : trois ports d'interconnexion en mode trunk 802.1q." width="753" height="141" loading="lazy"></a><figcaption><b>Fig. 3</b> Les trois liaisons du switch cœur en trunk.</figcaption></figure><figure class="shot"><a href="img/maquette-03.webp"><img src="img/maquette-03.webp" alt="show vlan brief : VLAN 10 compta, 20 Fabric, 30 GARAGE, 40 LIVR, 50 RD, 60 IT, 70 ADM, 80 DIRRH et 100 SRV actifs." width="488" height="316" loading="lazy"></a><figcaption><b>Fig. 4</b> Les neuf VLAN créés sur le switch cœur.</figcaption></figure><p>Les ports des postes sont ensuite affectés au VLAN de leur service, en mode accès. Exemple pour la comptabilité au 1<sup>er</sup> étage ; la même logique a été appliquée aux autres services :</p><pre class="cmd"><code>interface range GigabitEthernet1/0/1-4
  switchport mode access
- switchport access vlan 10</code></pre>
-<p>Enfin, chaque switch a une adresse d'administration dans le VLAN 70 (172.19.70.1 pour le switch cœur, puis les suivantes pour les switchs d'étage), pour pouvoir le gérer à distance.</p>
-<aside class="verif" aria-label="Vérification">
+ switchport access vlan 10</code></pre><p>Enfin, chaque switch a une adresse d'administration dans le VLAN 70 (172.19.70.1 pour le switch cœur, puis les suivantes pour les switchs d'étage), pour pouvoir le gérer à distance.</p><aside class="verif" aria-label="Vérification">
 <p class="verif-t">Vérification</p>
 <pre class="cmd"><code>SW_COEUR_GRP3#show int trunk
 SW_COEUR_GRP3#sh vlan brief</code></pre>
 <p>Les trois ports d'interconnexion du switch cœur (Gi1/1/1, Gi1/1/2 et Te1/1/3) sont en trunk 802.1Q, et les neuf VLAN, de 10 à 100, sont actifs. Voir les figures 3 et 4.</p>
-</aside>
-</div>
-<div class="part" id="partie-5">
-<h2><span class="n">05</span>Routage inter-VLAN et DHCP</h2>
-<p>Le switch cœur est un switch de niveau 3 : il route lui-même entre les VLAN. Chaque VLAN a une interface virtuelle (SVI) en 172.19.x.254, qui sert de passerelle aux postes du service.</p>
-<pre class="cmd"><code>ip routing
+</aside></div></details></div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M8.39 30.0 L8.39 54.0 A41.6 16.0 0 0 0 91.6 54.0 L91.6 30.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><ellipse cx="50" cy="30.0" rx="41.6" ry="16.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M43.6 27.6 L22.79 23.6 M27.5 27.9 L22.79 23.6 L28.8 21.3" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M77.2 23.6 L57.2 27.6 M63.2 29.8 L57.2 27.6 L61.9 23.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M22.79 36.4 L42.8 32.4 M36.8 30.2 L42.8 32.4 L38.1 36.8" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M56.4 32.4 L77.2 36.4 M72.5 32.1 L77.2 36.4 L71.2 38.7" stroke="#1d3fa8" stroke-width="2.2" fill="none"/></g></svg>
+<h2><span>5.</span> Routage inter-VLAN et DHCP</h2>
+<div class="texte"><p>Le switch cœur est un switch de niveau 3 : il route lui-même entre les VLAN. Chaque VLAN a une interface virtuelle (SVI) en 172.19.x.254, qui sert de passerelle aux postes du service.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Routage inter-VLAN et DHCP</span> <small>(3 captures, 3 extraits de commandes)</small><span class="vues"><img src="img/maquette-04.webp" width="800" height="233" alt="" loading="lazy"><img src="img/maquette-05.webp" width="800" height="392" alt="" loading="lazy"><img src="img/maquette-06.webp" width="800" height="629" alt="" loading="lazy"></span></summary><div class="depli"><pre class="cmd"><code>ip routing
 interface vlan 10
  ip address 172.19.10.254 255.255.255.0
-! ... même logique pour les autres VLAN</code></pre>
-<figure class="shot"><a href="img/maquette-04.webp"><img src="img/maquette-04.webp" alt="show ip int brief sur le switch cœur : une interface par VLAN, en 172.19.x.254, et 172.19.70.1 pour le VLAN 70." width="800" height="233" loading="lazy"></a><figcaption><b>Fig. 5</b> Les passerelles des VLAN sur le switch cœur.</figcaption></figure>
-<p>Le switch cœur distribue aussi les adresses des postes : un pool DHCP par VLAN client (les serveurs du VLAN 100 restent en adresses fixes).</p>
-<pre class="cmd"><code>ip dhcp pool COMPTA
+! ... même logique pour les autres VLAN</code></pre><figure class="shot"><a href="img/maquette-04.webp"><img src="img/maquette-04.webp" alt="show ip int brief sur le switch cœur : une interface par VLAN, en 172.19.x.254, et 172.19.70.1 pour le VLAN 70." width="800" height="233" loading="lazy"></a><figcaption><b>Fig. 5</b> Les passerelles des VLAN sur le switch cœur.</figcaption></figure><p>Le switch cœur distribue aussi les adresses des postes : un pool DHCP par VLAN client (les serveurs du VLAN 100 restent en adresses fixes).</p><pre class="cmd"><code>ip dhcp pool COMPTA
  network 172.19.10.0 255.255.255.0
  default-router 172.19.10.254
-! ... même logique pour les autres VLAN clients</code></pre>
-<figure class="shot"><a href="img/maquette-05.webp"><img src="img/maquette-05.webp" alt="show ip dhcp pool : pools COMPTA et FABRIC, une adresse déjà attribuée dans chacun." width="800" height="392" loading="lazy"></a><figcaption><b>Fig. 6</b> Les pools DHCP du switch cœur, avec des adresses déjà attribuées.</figcaption></figure>
-<p>Test : un poste du VLAN IT reçoit son adresse (172.19.60.2, passerelle 172.19.60.254) et joint un poste du VLAN Recherche et développement.</p>
-<figure class="shot"><a href="img/maquette-06.webp"><img src="img/maquette-06.webp" alt="ipconfig sur un poste du VLAN IT : adresse 172.19.60.2, passerelle 172.19.60.254, puis ping réussi vers 172.19.50.1." width="800" height="629" loading="lazy"></a><figcaption><b>Fig. 7</b> Adresse du poste et ping entre deux VLAN.</figcaption></figure>
-<aside class="verif" aria-label="Vérification">
+! ... même logique pour les autres VLAN clients</code></pre><figure class="shot"><a href="img/maquette-05.webp"><img src="img/maquette-05.webp" alt="show ip dhcp pool : pools COMPTA et FABRIC, une adresse déjà attribuée dans chacun." width="800" height="392" loading="lazy"></a><figcaption><b>Fig. 6</b> Les pools DHCP du switch cœur, avec des adresses déjà attribuées.</figcaption></figure><p>Test : un poste du VLAN IT reçoit son adresse (172.19.60.2, passerelle 172.19.60.254) et joint un poste du VLAN Recherche et développement.</p><figure class="shot"><a href="img/maquette-06.webp"><img src="img/maquette-06.webp" alt="ipconfig sur un poste du VLAN IT : adresse 172.19.60.2, passerelle 172.19.60.254, puis ping réussi vers 172.19.50.1." width="800" height="629" loading="lazy"></a><figcaption><b>Fig. 7</b> Adresse du poste et ping entre deux VLAN.</figcaption></figure><aside class="verif" aria-label="Vérification">
 <p class="verif-t">Vérification</p>
 <pre class="cmd"><code>C:\Users\maxim&gt;ping 172.19.50.1</code></pre>
-<p>Le poste du VLAN 60 (IT), en 172.19.60.2 avec la passerelle 172.19.60.254 (haut de la figure 7), joint une machine du VLAN 50 : 4 réponses sur 4. Pour changer de sous-réseau, il passe par sa passerelle, le switch cœur, qui route entre les VLAN. Le <span class="k">TTL=127</span> est cohérent avec un seul saut de routage si la machine visée part de 128, comme Windows.</p>
-</aside>
+<p>Le poste du VLAN 60 (IT), en 172.19.60.2 avec la passerelle 172.19.60.254 (haut de la figure 7), joint une machine du VLAN 50 : 4 réponses sur 4. Pour changer de sous-réseau, il passe par sa passerelle, le switch cœur, qui route entre les VLAN. Le <span class="k">TTL=127</span> est cohérent avec un seul saut de routage si la machine visée part de 128, comme Windows.</p>
+</aside></div></details></div>
+</section>
+<section class="part" id="partie-6">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M42 10 h12 l2 9 l8 4 l9 -4 l7 10 l-6 7 v9 l6 7 l-7 10 l-9 -4 l-8 4 l-2 9 h-12 l-2 -9 l-8 -4 l-9 4 l-7 -10 l6 -7 v-9 l-6 -7 l7 -10 l9 4 l8 -4 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="48" cy="40.5" r="11" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/></g></svg>
+<h2><span>6.</span> Administration centralisée</h2>
+<div class="texte"><p>Pour gérer les quatre switchs depuis le poste IT sans se brancher sur chacun, nous avons comparé plusieurs outils et retenu mRemoteNG, gratuit et capable de regrouper toutes les connexions au même endroit.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Administration centralisée</span> <small>(1 capture)</small><span class="vues"><img src="img/maquette-07.webp" width="301" height="310" alt="" loading="lazy"></span></summary><div class="depli"><ul class="b"><li>Sur chaque switch, les lignes VTY demandent un mot de passe (<span class="k">login</span>) et acceptent les connexions à distance.</li><li>Dans mRemoteNG, un dossier RIOCA regroupe une connexion par switch, vers son adresse du VLAN 70.</li></ul><figure class="shot"><a href="img/maquette-07.webp"><img src="img/maquette-07.webp" alt="mRemoteNG : dossier RIOCA contenant les connexions SWCoeur, SWRC, SW1ER et SW2ER." width="301" height="310" loading="lazy"></a><figcaption><b>Fig. 8</b> Les quatre switchs regroupés dans mRemoteNG.</figcaption></figure><p>À ce stade les connexions se faisaient en Telnet, qui circule en clair. Le projet Infra-Site les a ensuite passées en SSH, avec un accès réservé au service IT.</p></div></details></div>
+</section>
+<section class="part" id="partie-7">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M22 12 h46 l10 10 v46 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34 12 v18 h28 v-18 M32 68 v-24 h36 v24 M39 52 h22 M39 60 h22" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M54 16 v9" stroke="#b32121" stroke-width="3" fill="none"/></g></svg>
+<h2><span>7.</span> Sauvegarde des configurations</h2>
+<div class="texte"><p>Un serveur TFTP (PumpKIN) tourne sur le poste d'administration. Depuis chaque switch, la commande <span class="k">copy running-config tftp</span> lui envoie la configuration en cours.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Sauvegarde des configurations</span> <small>(2 captures)</small><span class="vues"><img src="img/maquette-08.webp" width="800" height="395" alt="" loading="lazy"><img src="img/maquette-09.webp" width="700" height="360" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/maquette-08.webp"><img src="img/maquette-08.webp" alt="Terminal du switch du rez-de-chaussée lançant copy running-config tftp, et fenêtre PumpKIN demandant de confirmer la réception du fichier sw_rc_grp3-confg." width="800" height="395" loading="lazy"></a><figcaption><b>Fig. 9</b> Envoi de la configuration d'un switch vers le serveur TFTP.</figcaption></figure><figure class="shot"><a href="img/maquette-09.webp"><img src="img/maquette-09.webp" alt="Dossier de PumpKIN contenant les fichiers de configuration des quatre switchs." width="700" height="360" loading="lazy"></a><figcaption><b>Fig. 10</b> Les configurations des quatre switchs sauvegardées.</figcaption></figure><p>Les sauvegardes étaient alors lancées à la main ; Infra-Site les a automatisées à horaires fixes.</p></div></details></div>
+</section>
+<section class="part" id="partie-8">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M50 26 V40 M50 40 H20 V48 M50 40 H80 V48 M50 40 V48" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M41.68 2.56 h16.64 v26.88 h-16.64 Z M58.32 2.56 l3.84 -3.2 h-16.64 l-3.84 3.2 M62.16 -0.63 v26.88 l-3.84 3.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M44.56 7.04 h10.88 M44.56 10.56 h10.88 M44.56 14.08 h10.88" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="50" cy="23.68" r="1.6" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><circle cx="20" cy="53.4" r="4.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M11.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="53.4" r="4.4" stroke="#b32121" stroke-width="2.6" fill="#fff"/><path d="M41.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#b32121" stroke-width="2.6" fill="#fff"/><circle cx="80" cy="53.4" r="4.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M71.2 69.9 c0 -15.40 17.6 -15.40 17.6 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/></g></svg>
+<h2><span>8.</span> Infrastructure Windows</h2>
+<div class="texte"><p>Sur ce réseau, trois missions ont mis en place les serveurs du VLAN 100 et les postes des utilisateurs :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Infrastructure Windows</span> <small>(1 tableau)</small></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Élément</th><th scope="col">Réalisation</th></tr></thead><tbody><tr><td>Hyperviseur</td><td>Windows Server et le rôle Hyper-V sur un serveur physique (AMD Ryzen 5, 32 Go de RAM) : système sur un SSD, machines virtuelles sur un second SSD dédié, commutateur virtuel externe relié à la maquette. Adresse 172.19.100.1.</td></tr><tr><td>Contrôleur de domaine</td><td>Machine virtuelle Windows Server promue contrôleur de domaine Active Directory et serveur DNS du domaine RIOCA.LOCAL. Adresse 172.19.100.2.</td></tr><tr><td>Postes clients</td><td>Poste Windows d'un VLAN utilisateurs : adresse reçue du switch cœur par DHCP, puis jonction au domaine RIOCA.LOCAL.</td></tr></tbody></table></div></div></details></div>
+</section>
+<section class="part" id="partie-9">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18 8 h38 l12 12 v52 h-50 Z M56 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M27 26 h30 M27 36 h30 M27 46 h30 M27 56 h18 " stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="70" cy="56" r="15" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M61.6 56 L66.4 62.4 L77.6 47.2" stroke="#106a3e" stroke-width="3.4" fill="none"/></g></svg>
+<h2><span>9.</span> Bilan</h2>
+<div class="texte">
+<p>À la fin de l'atelier, le réseau local de RIOCA était fonctionnel : chaque service dans son propre VLAN, routage et adresses gérés par le switch cœur, switchs administrables à distance et sauvegardés, domaine Active Directory en place.</p>
+<p>C'est sur cette base qu'Infra-Site a ajouté une DMZ, une zone Internet et un pare-feu, en durcissant au passage ce qui avait été posé ici : SSH à la place de Telnet, ACL entre les services, sauvegardes automatiques.</p>
 </div>
-<div class="part" id="partie-6">
-<h2><span class="n">06</span>Administration centralisée</h2>
-<p>Pour gérer les quatre switchs depuis le poste IT sans se brancher sur chacun, nous avons comparé plusieurs outils et retenu mRemoteNG, gratuit et capable de regrouper toutes les connexions au même endroit.</p>
-<ul class="b"><li>Sur chaque switch, les lignes VTY demandent un mot de passe (<span class="k">login</span>) et acceptent les connexions à distance.</li><li>Dans mRemoteNG, un dossier RIOCA regroupe une connexion par switch, vers son adresse du VLAN 70.</li></ul>
-<figure class="shot"><a href="img/maquette-07.webp"><img src="img/maquette-07.webp" alt="mRemoteNG : dossier RIOCA contenant les connexions SWCoeur, SWRC, SW1ER et SW2ER." width="301" height="310" loading="lazy"></a><figcaption><b>Fig. 8</b> Les quatre switchs regroupés dans mRemoteNG.</figcaption></figure>
-<p>À ce stade les connexions se faisaient en Telnet, qui circule en clair. Le projet Infra-Site les a ensuite passées en SSH, avec un accès réservé au service IT.</p>
-</div>
-<div class="part" id="partie-7">
-<h2><span class="n">07</span>Sauvegarde des configurations</h2>
-<p>Un serveur TFTP (PumpKIN) tourne sur le poste d'administration. Depuis chaque switch, la commande <span class="k">copy running-config tftp</span> lui envoie la configuration en cours.</p>
-<figure class="shot"><a href="img/maquette-08.webp"><img src="img/maquette-08.webp" alt="Terminal du switch du rez-de-chaussée lançant copy running-config tftp, et fenêtre PumpKIN demandant de confirmer la réception du fichier sw_rc_grp3-confg." width="800" height="395" loading="lazy"></a><figcaption><b>Fig. 9</b> Envoi de la configuration d'un switch vers le serveur TFTP.</figcaption></figure>
-<figure class="shot"><a href="img/maquette-09.webp"><img src="img/maquette-09.webp" alt="Dossier de PumpKIN contenant les fichiers de configuration des quatre switchs." width="700" height="360" loading="lazy"></a><figcaption><b>Fig. 10</b> Les configurations des quatre switchs sauvegardées.</figcaption></figure>
-<p>Les sauvegardes étaient alors lancées à la main ; Infra-Site les a automatisées à horaires fixes.</p>
-</div>
-<div class="part" id="partie-8">
-<h2><span class="n">08</span>Infrastructure Windows</h2>
-<p>Sur ce réseau, trois missions ont mis en place les serveurs du VLAN 100 et les postes des utilisateurs :</p>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Élément</th><th scope="col">Réalisation</th></tr></thead><tbody><tr><td>Hyperviseur</td><td>Windows Server et le rôle Hyper-V sur un serveur physique (AMD Ryzen 5, 32 Go de RAM) : système sur un SSD, machines virtuelles sur un second SSD dédié, commutateur virtuel externe relié à la maquette. Adresse 172.19.100.1.</td></tr><tr><td>Contrôleur de domaine</td><td>Machine virtuelle Windows Server promue contrôleur de domaine Active Directory et serveur DNS du domaine RIOCA.LOCAL. Adresse 172.19.100.2.</td></tr><tr><td>Postes clients</td><td>Poste Windows d'un VLAN utilisateurs : adresse reçue du switch cœur par DHCP, puis jonction au domaine RIOCA.LOCAL.</td></tr></tbody></table></div>
-</div>
-<div class="part" id="partie-9">
-<h2><span class="n">09</span>Bilan</h2>
-<p>À la fin de l'atelier, le réseau local de RIOCA était fonctionnel : chaque service dans son propre VLAN, routage et adresses gérés par le switch cœur, switchs administrables à distance et sauvegardés, domaine Active Directory en place.</p>
-<p>C'est sur cette base qu'Infra-Site a ajouté une DMZ, une zone Internet et un pare-feu, en durcissant au passage ce qui avait été posé ici : SSH à la place de Telnet, ACL entre les services, sauvegardes automatiques.</p>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><span></span><a class="next" href="glpi.html"><span>Suivant</span>Serveur GLPI dans Microsoft Azure</a></nav>
-    </article>
-  </div>
-</div>
-
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="glpi.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 8 h34 l12 12 v50 h-46 Z M44 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 28 h5 v5 h-5 Z M18 41 h5 v5 h-5 Z M18 54 h5 v5 h-5 Z" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M29 31 h18 M29 44 h18 M29 57 h12" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M61.2 32.4 h33.6 v20.8 h-33.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.8 53.2 l-4 5.60 M81.2 53.2 l4 5.60 M66.8 59.2 h22.40" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M66 40 L54 36 M57.9 40.6 L54 36 L59.8 34.6" stroke="#b32121" stroke-width="2.4" fill="none"/></g></svg><span>Suivant</span> Serveur GLPI dans Microsoft Azure</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

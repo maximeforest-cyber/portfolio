@@ -1,7 +1,11 @@
 # GitHub Pages : fichiers de travail à ne pas publier sur le site
 exclude:
   - CLAUDE.md
+  - AGENTS.md
   - A-PUBLIER.md
   - .claude
   - VEILLE-A-VENIR.md
   - IDEES-THEME-RESEAU.md
+  - refonte
+  - _construire
+  - _outils

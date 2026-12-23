@@ -1,156 +1,129 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/intranet-web-ftp.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intranet web et FTP à accès restreints | Maxime Forest</title>
 <meta name="description" content="Compte rendu : mise en place d&#x27;un intranet Apache protégé par authentification et d&#x27;un serveur FTP réservé aux développeurs, sur Ubuntu Server.">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/intranet-web-ftp.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/intranet-web-ftp.html">
 <meta property="og:title" content="Intranet web et FTP à accès restreints | Maxime Forest">
 <meta property="og:description" content="Compte rendu : mise en place d&#x27;un intranet Apache protégé par authentification et d&#x27;un serveur FTP réservé aux développeurs, sur Ubuntu Server.">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Atelier professionnel, février à mars 2025, en binôme</p>
+<h1>Intranet web et FTP à accès restreints</h1>
+<p>Mise en place, pour le laboratoire fictif GSB, d'un intranet sous Apache protégé par authentification et d'un serveur FTP réservé aux développeurs, sur Ubuntu Server.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-web-ftp">← Projets et stages</a></p>
-    <p class="kicker">Atelier professionnel · <b>février – mars 2025</b> · en binôme</p>
-    <h1>Intranet web et FTP à accès restreints</h1>
-    <p class="lead">Mise en place, pour le laboratoire fictif GSB, d'un intranet sous Apache protégé par authentification et d'un serveur FTP réservé aux développeurs, sur Ubuntu Server.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>Galaxy Swiss Bourdin (GSB), laboratoire pharmaceutique fictif</dd></div><div><dt>Cadre</dt><dd>Atelier professionnel de 1<sup>re</sup> année de BTS SIO, en binôme</dd></div><div><dt>Technique</dt><dd>Hyper-V, Ubuntu Server 24.04, Apache 2.4, vsftpd, FileZilla, DNS</dd></div><div><dt>Sécurité</dt><dd>Authentification HTTP, liste d'utilisateurs FTP autorisés, droits par groupe</dd></div></dl>
-    <ul class="tags"><li>Linux</li><li>Apache</li><li>vsftpd</li><li>DNS</li><li>Habilitations</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Un seul serveur, deux services : le site pour les salariés, le dépôt des fichiers réservé aux développeurs." viewBox="0 0 490 420" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="420"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path class="tirets" d="M150 30 h190 v150 h-190 Z" stroke="#1d3fa8" stroke-width="2.4" fill="#fff"/><path d="M215.1 59.7 h59.8 v96.6 h-59.8 Z M274.9 59.7 l13.799999999999999 -11.5 h-59.8 l-13.799999999999999 11.5 M288.7 48.2 v96.6 l-13.799999999999999 11.5" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M225.45 75.8 h39.099999999999994 M225.45 88.45 h39.099999999999994 M225.45 101.1 h39.099999999999994" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="245" cy="135.60000000000002" r="5.75" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M68 286 h84 v52 h-84 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M102 338 l-4 14 M118 338 l4 14 M82 353 h56" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><circle cx="330" cy="306" r="8" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M314 336 c0 -28 32 -28 32 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="385" cy="306" r="8" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M369 336 c0 -28 32 -28 32 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="440" cy="306" r="8" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M424 336 c0 -28 32 -28 32 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M214 158 L128 268 M135.5 265.2 L128 268 L128.9 260.1" stroke="#106a3e" stroke-width="2.8" fill="none"/><path d="M276 158 L366 268 M364.9 260.1 L366 268 L358.4 265.4" stroke="#b32121" stroke-width="2.8" fill="none"/></g>
+<g aria-hidden="true"><text x="356" y="62" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="start">une VM</text><text x="356" y="86" fill="#1d3fa8" font-size="20" font-weight="400" text-anchor="start">Hyper-V</text><text x="80" y="222" fill="#106a3e" font-size="21" font-weight="600" text-anchor="middle">site web</text><text x="410" y="222" fill="#b32121" font-size="21" font-weight="600" text-anchor="middle">FTP</text><text x="110" y="384" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">salariés</text><text x="385" y="384" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">groupe devs</text></g>
+</svg>
+<figcaption>Un seul serveur, deux services : le site pour les salariés, le dépôt des fichiers réservé aux développeurs.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte et objectifs</a></li><li><a href="#partie-2"><span>02</span>Environnement</a></li><li><a href="#partie-3"><span>03</span>Adresse IP statique</a></li><li><a href="#partie-4"><span>04</span>Serveur web Apache</a></li><li><a href="#partie-5"><span>05</span>Sécurisation du serveur web</a></li><li><a href="#partie-6"><span>06</span>Validation du service web</a></li><li><a href="#partie-7"><span>07</span>Serveur FTP</a></li><li><a href="#partie-8"><span>08</span>Sécurisation du serveur FTP</a></li><li><a href="#partie-9"><span>09</span>Validation du service FTP</a></li><li><a href="#partie-10"><span>10</span>Résolution de noms</a></li><li><a href="#partie-11"><span>11</span>Bilan</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Contexte et objectifs</h2>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>Galaxy Swiss Bourdin (GSB), laboratoire pharmaceutique fictif.</p></div><div><h2>Cadre</h2><p>Atelier professionnel de 1<sup>re</sup> année de BTS SIO, en binôme.</p></div><div><h2>Technique</h2><p>Hyper-V, Ubuntu Server 24.04, Apache 2.4, vsftpd, FileZilla, DNS.</p></div><div><h2>Sécurité</h2><p>Authentification HTTP, liste d'utilisateurs FTP autorisés, droits par groupe.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Linux, Apache, vsftpd, DNS, Habilitations</p>
+</div>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>1.</span> Contexte et objectifs</h2>
+<div class="texte">
 <p>Galaxy Swiss Bourdin (GSB) est un laboratoire pharmaceutique issu de la fusion de deux entreprises. Cette fusion demande d'améliorer le système informatique pour faciliter l'activité des visiteurs médicaux et la communication interne.</p>
 <p>L'objectif est de mettre en place un intranet et un serveur FTP sécurisé, par lequel les développeurs déposent les mises à jour du site. L'accès doit être réservé aux acteurs de l'entreprise.</p>
 <ul class="b"><li>Mettre en place un serveur intranet sécurisé avec Apache.</li><li>Configurer les accès des utilisateurs et les permissions.</li><li>Mettre en place un serveur FTP sécurisé.</li><li>Configurer la résolution du nom du serveur.</li><li>Vérifier et valider le tout par des tests.</li></ul>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Environnement</h2>
-<p>Nous créons sous Hyper-V une machine virtuelle Ubuntu Server 24.04, qui hébergera les services.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-01.webp"><img src="img/intranet-web-ftp-01.webp" alt="Gestionnaire Hyper-V listant la machine virtuelle Ubuntu Server." width="1400" height="591" loading="lazy"></a><figcaption><b>Fig. 1</b> La machine virtuelle dans le gestionnaire Hyper-V.</figcaption></figure>
-<p>Une fois sur le serveur, nous créons le groupe des développeurs et ses trois utilisateurs :</p>
-<pre class="cmd"><code>sudo groupadd devs
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26.2 25.6 C9.7 24.9 13.0 11.1 25.6 11.7 C25.6 -0.8 46.0 -3.5 50.7 5.1 C59.2 -3.5 77.1 1.2 74.4 11.7 C88.9 12.4 88.9 25.6 74.4 25.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M50 26 V40 M44 58 L26 66 M56 58 L74 66" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M28.16 42.7 L28.16 55.3 A21.84 8.4 0 0 0 71.84 55.3 L71.84 42.7" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><ellipse cx="50" cy="42.7" rx="21.84" ry="8.4" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M46.64 41.44 L35.72 39.34 M38.2 41.6 L35.72 39.34 L38.9 38.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M64.28 39.34 L53.78 41.44 M56.9 42.6 L53.78 41.44 L56.2 39.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M35.72 46.06 L46.22 43.96 M43.1 42.8 L46.22 43.96 L43.8 46.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M53.36 43.96 L64.28 46.06 M61.8 43.8 L64.28 46.06 L61.1 47.2" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M4.0 64.0 h36.0 v12.0 h-36.0 Z M4.0 64.0 l4.2 -4.2 h36.0 l-4.2 4.2 M44.2 59.8 v12.0 l-4.2 4.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M7.0 68.2 h3.28 v3.9 h-3.28 Z M12.3 68.2 h3.28 v3.9 h-3.28 Z M17.6 68.2 h3.28 v3.9 h-3.28 Z M22.9 68.2 h3.28 v3.9 h-3.28 Z M28.2 68.2 h3.28 v3.9 h-3.28 Z M33.5 68.2 h3.28 v3.9 h-3.28 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M58.0 64.0 h36.0 v12.0 h-36.0 Z M58.0 64.0 l4.2 -4.2 h36.0 l-4.2 4.2 M98.2 59.8 v12.0 l-4.2 4.2" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M61.0 68.2 h3.28 v3.9 h-3.28 Z M66.3 68.2 h3.28 v3.9 h-3.28 Z M71.6 68.2 h3.28 v3.9 h-3.28 Z M76.9 68.2 h3.28 v3.9 h-3.28 Z M82.2 68.2 h3.28 v3.9 h-3.28 Z M87.5 68.2 h3.28 v3.9 h-3.28 Z " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>2.</span> Environnement</h2>
+<div class="texte"><p>Nous créons sous Hyper-V une machine virtuelle Ubuntu Server 24.04, qui hébergera les services.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Environnement</span> <small>(1 capture, 1 extrait de commandes)</small><span class="vues"><img src="img/intranet-web-ftp-01.webp" width="1400" height="591" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-01.webp"><img src="img/intranet-web-ftp-01.webp" alt="Gestionnaire Hyper-V listant la machine virtuelle Ubuntu Server." width="1400" height="591" loading="lazy"></a><figcaption><b>Fig. 1</b> La machine virtuelle dans le gestionnaire Hyper-V.</figcaption></figure><p>Une fois sur le serveur, nous créons le groupe des développeurs et ses trois utilisateurs :</p><pre class="cmd"><code>sudo groupadd devs
 sudo useradd dev1
 sudo useradd dev2
 sudo useradd dev3
 sudo usermod -aG devs dev1
 sudo usermod -aG devs dev2
-sudo usermod -aG devs dev3</code></pre>
+sudo usermod -aG devs dev3</code></pre></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M42 10 h12 l2 9 l8 4 l9 -4 l7 10 l-6 7 v9 l6 7 l-7 10 l-9 -4 l-8 4 l-2 9 h-12 l-2 -9 l-8 -4 l-9 4 l-7 -10 l6 -7 v-9 l-6 -7 l7 -10 l9 4 l8 -4 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="48" cy="40.5" r="11" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/></g></svg>
+<h2><span>3.</span> Adresse IP statique</h2>
+<div class="texte"><p>Le serveur reçoit une adresse IP statique, 172.18.70.5, pour que les services restent joignables à la même adresse.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Adresse IP statique</span> <small>(2 captures)</small><span class="vues"><img src="img/intranet-web-ftp-02.webp" width="1273" height="1042" alt="" loading="lazy"><img src="img/intranet-web-ftp-03.webp" width="1385" height="283" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-02.webp"><img src="img/intranet-web-ftp-02.webp" alt="Fichier netplan du serveur : adresse 172.18.70.5/16, passerelle et serveur DNS." width="1273" height="1042" loading="lazy"></a><figcaption><b>Fig. 2</b> Configuration IP statique avec netplan.</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-03.webp"><img src="img/intranet-web-ftp-03.webp" alt="Résultat d&#x27;un ping vers 172.18.70.5 : trois réponses reçues." width="1385" height="283" loading="lazy"></a><figcaption><b>Fig. 3</b> Le serveur répond au ping depuis un poste client.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 12 h80 v56 h-80 Z M10 25 h80" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M17 19 h1 M23 19 h1 M29 19 h1" stroke="#b32121" stroke-width="3.4" fill="none"/><path d="M18 34 h30 M18 43 h30 M18 52 h20" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M58 34 h24 v24 h-24 Z M58 52 l9 -9 l7 6 l8 -7" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>4.</span> Serveur web Apache</h2>
+<div class="texte"><p>Apache, installé avec apt, sert l'intranet de l'entreprise.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Serveur web Apache</span> <small>(2 captures)</small><span class="vues"><img src="img/intranet-web-ftp-04.webp" width="882" height="278" alt="" loading="lazy"><img src="img/intranet-web-ftp-05.webp" width="455" height="65" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-04.webp"><img src="img/intranet-web-ftp-04.webp" alt="Sortie de systemctl status apache2 : service actif." width="882" height="278" loading="lazy"></a><figcaption><b>Fig. 4</b> Le service Apache est actif.</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-05.webp"><img src="img/intranet-web-ftp-05.webp" alt="Commande apache2 -v : Apache 2.4.58." width="455" height="65" loading="lazy"></a><figcaption><b>Fig. 5</b> Version d'Apache installée.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M36.95 37.1 v-13.04 a13.04 13.04 0 0 1 26.09 0 v13.04" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M28.25 37.1 h43.5 v33.35 h-43.5 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="50.15" r="4.35" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M50 54.5 v7.25" stroke="#1d3fa8" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>5.</span> Sécurisation du serveur web</h2>
+<div class="texte"><p>L'accès au site est protégé par un nom d'utilisateur et un mot de passe. La commande <span class="k">htpasswd</span> crée le fichier <span class="k">/etc/apache2/.htpasswd</span>, qui contient l'utilisateur et son mot de passe chiffré.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Sécurisation du serveur web</span> <small>(3 captures)</small><span class="vues"><img src="img/intranet-web-ftp-06.webp" width="674" height="20" alt="" loading="lazy"><img src="img/intranet-web-ftp-07.webp" width="843" height="724" alt="" loading="lazy"><img src="img/intranet-web-ftp-08.webp" width="1400" height="767" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-06.webp"><img src="img/intranet-web-ftp-06.webp" alt="Commande sudo htpasswd -c /etc/apache2/.htpasswd admin." width="674" height="20" loading="lazy"></a><figcaption><b>Fig. 6</b> Création du fichier .htpasswd.</figcaption></figure><p>Le fichier <span class="k">000-default.conf</span> reçoit ensuite les directives qui protègent le dossier du site, <span class="k">/var/www/html</span>.</p><figure class="shot"><a href="img/intranet-web-ftp-07.webp"><img src="img/intranet-web-ftp-07.webp" alt="Fichier 000-default.conf : AuthType Basic, AuthUserFile et Require valid-user sur /var/www/html." width="843" height="724" loading="lazy"></a><figcaption><b>Fig. 7</b> Directives d'authentification dans la configuration du site.</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-08.webp"><img src="img/intranet-web-ftp-08.webp" alt="Fenêtre d&#x27;authentification affichée par le navigateur à l&#x27;adresse du serveur." width="1400" height="767" loading="lazy"></a><figcaption><b>Fig. 8</b> Le navigateur demande une authentification.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-6">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M33.6 28 L36.9 32.4 L44.6 21.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 42 L36.9 46.4 L44.6 35.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 56 L36.9 60.4 L44.6 49.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M48 28 h18 M48 42 h18 M48 56 h14" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>6.</span> Validation du service web</h2>
+<div class="texte"><p>Nous vérifions que le serveur web répond et que l'authentification est bien active.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Validation du service web</span> <small>(2 captures)</small><span class="vues"><img src="img/intranet-web-ftp-09.webp" width="1385" height="445" alt="" loading="lazy"><img src="img/intranet-web-ftp-10.webp" width="1400" height="761" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-09.webp"><img src="img/intranet-web-ftp-09.webp" alt="Fenêtre « Se connecter pour accéder à ce site » sur 172.18.70.5." width="1385" height="445" loading="lazy"></a><figcaption><b>Fig. 9</b> Demande d'identifiants à l'ouverture du site.</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-10.webp"><img src="img/intranet-web-ftp-10.webp" alt="Page par défaut d&#x27;Apache sur Ubuntu." width="1400" height="761" loading="lazy"></a><figcaption><b>Fig. 10</b> Page par défaut d'Apache après authentification.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-7">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M16 18 h24 l5 6 h37 v42 h-66 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M16 32 h66" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>7.</span> Serveur FTP</h2>
+<div class="texte"><p>Le service vsftpd permet de transférer des fichiers vers le serveur avec un client FTP.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Serveur FTP</span> <small>(3 captures)</small><span class="vues"><img src="img/intranet-web-ftp-11.webp" width="1298" height="1040" alt="" loading="lazy"><img src="img/intranet-web-ftp-12.webp" width="1171" height="925" alt="" loading="lazy"><img src="img/intranet-web-ftp-13.webp" width="1388" height="701" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-11.webp"><img src="img/intranet-web-ftp-11.webp" alt="Sortie de systemctl status vsftpd : service actif." width="1298" height="1040" loading="lazy"></a><figcaption><b>Fig. 11</b> Le service vsftpd est actif.</figcaption></figure><p>Avec le client FileZilla, nous nous connectons au serveur et transférons dans <span class="k">/var/www/html</span> les fichiers du site à mettre en ligne.</p><figure class="shot"><a href="img/intranet-web-ftp-12.webp"><img src="img/intranet-web-ftp-12.webp" alt="FileZilla connecté à 172.18.70.5, dossier distant /var/www/html." width="1171" height="925" loading="lazy"></a><figcaption><b>Fig. 12</b> Connexion au serveur avec FileZilla (volet local masqué).</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-13.webp"><img src="img/intranet-web-ftp-13.webp" alt="Le site de l&#x27;intranet affiché dans le navigateur, et la demande d&#x27;identifiants dans une fenêtre privée." width="1388" height="701" loading="lazy"></a><figcaption><b>Fig. 13</b> Le site transféré, protégé par l'authentification.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-8">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M50 8 L80 18 V38 C80 56 66 68 50 74 C34 68 20 56 20 38 V18 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M36.8 40 L45.2 51.2 L64.8 24.6" stroke="#106a3e" stroke-width="3.4" fill="none"/></g></svg>
+<h2><span>8.</span> Sécurisation du serveur FTP</h2>
+<div class="texte"><p>Les développeurs ne doivent accéder qu'aux fichiers du site. Le groupe devs devient propriétaire du dossier du site et reçoit les droits de lecture et d'écriture :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Sécurisation du serveur FTP</span> <small>(3 captures, 1 extrait de commandes)</small><span class="vues"><img src="img/intranet-web-ftp-14.webp" width="854" height="306" alt="" loading="lazy"><img src="img/intranet-web-ftp-15.webp" width="1400" height="750" alt="" loading="lazy"><img src="img/intranet-web-ftp-16.webp" width="1203" height="595" alt="" loading="lazy"></span></summary><div class="depli"><pre class="cmd"><code>sudo chown -R root:devs /var/www/html
+sudo chmod -R 775 /var/www/html</code></pre><p>Un fichier <span class="k">vsftpd.allowed_users</span> liste les utilisateurs autorisés à se connecter en FTP : les développeurs et l'administrateur. La configuration de vsftpd refuse tous les autres.</p><figure class="shot"><a href="img/intranet-web-ftp-14.webp"><img src="img/intranet-web-ftp-14.webp" alt="Fichier vsftpd.conf : chroot_local_user, userlist_enable, userlist_deny=NO et userlist_file." width="854" height="306" loading="lazy"></a><figcaption><b>Fig. 14</b> Restriction des utilisateurs dans vsftpd.conf.</figcaption></figure><p>Le compte administrateur accède à tous les dossiers du serveur.</p><figure class="shot"><a href="img/intranet-web-ftp-15.webp"><img src="img/intranet-web-ftp-15.webp" alt="FileZilla connecté avec le compte administrateur : arborescence complète du serveur." width="1400" height="750" loading="lazy"></a><figcaption><b>Fig. 15</b> Accès de l'administrateur (volet local masqué).</figcaption></figure><p>Les développeurs n'accèdent qu'au dossier du site web.</p><figure class="shot"><a href="img/intranet-web-ftp-16.webp"><img src="img/intranet-web-ftp-16.webp" alt="FileZilla connecté avec le compte dev1 : seuls les dossiers du site sont visibles." width="1203" height="595" loading="lazy"></a><figcaption><b>Fig. 16</b> Accès d'un développeur, limité au dossier du site (volet local masqué).</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-9">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><circle cx="50" cy="45" r="25" stroke="#1d3fa8" stroke-width="2.8" fill="#fff"/><path d="M45 12 h10 M50 12 v8 M69 22 l6 -6" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M50 45 L50 28 M50 45 L62 52" stroke="#b32121" stroke-width="3" fill="none"/><path d="M50 24 v3 M50 63 v3 M29 45 h3 M68 45 h3" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>9.</span> Validation du service FTP</h2>
+<div class="texte"><p>Nous testons la connexion au serveur FTP, l'envoi et la suppression de fichiers, puis nous vérifions les droits sur le dossier du site.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Validation du service FTP</span> <small>(1 capture)</small><span class="vues"><img src="img/intranet-web-ftp-17.webp" width="627" height="210" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-17.webp"><img src="img/intranet-web-ftp-17.webp" alt="Sortie de ls -l dans /var/www/html : fichiers appartenant au groupe devs." width="627" height="210" loading="lazy"></a><figcaption><b>Fig. 17</b> Droits des fichiers du site : groupe devs.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-10">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 8 h34 l12 12 v50 h-46 Z M44 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 28 h5 v5 h-5 Z M18 41 h5 v5 h-5 Z M18 54 h5 v5 h-5 Z" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M29 31 h18 M29 44 h18 M29 57 h12" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M61.2 32.4 h33.6 v20.8 h-33.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.8 53.2 l-4 5.60 M81.2 53.2 l4 5.60 M66.8 59.2 h22.40" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M66 40 L54 36 M57.9 40.6 L54 36 L59.8 34.6" stroke="#b32121" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>10.</span> Résolution de noms</h2>
+<div class="texte"><p>Pour que le serveur soit joignable par un nom plutôt que par son adresse IP, nous ajoutons l'hôte « visiteurs » dans la zone DNS du contrôleur de domaine Windows Server (mdl.local), vers l'adresse 172.18.70.5.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Résolution de noms</span> <small>(3 captures)</small><span class="vues"><img src="img/intranet-web-ftp-18.webp" width="1081" height="647" alt="" loading="lazy"><img src="img/intranet-web-ftp-19.webp" width="561" height="681" alt="" loading="lazy"><img src="img/intranet-web-ftp-20.webp" width="1385" height="423" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/intranet-web-ftp-18.webp"><img src="img/intranet-web-ftp-18.webp" alt="Gestionnaire DNS : hôte visiteurs vers 172.18.70.5 dans la zone MDL.LOCAL." width="1081" height="647" loading="lazy"></a><figcaption><b>Fig. 18</b> Enregistrement DNS « visiteurs ».</figcaption></figure><p>Le poste client utilise le contrôleur de domaine (172.18.70.2) comme serveur DNS.</p><figure class="shot"><a href="img/intranet-web-ftp-19.webp"><img src="img/intranet-web-ftp-19.webp" alt="Propriétés IPv4 du poste client : serveur DNS préféré 172.18.70.2." width="561" height="681" loading="lazy"></a><figcaption><b>Fig. 19</b> Serveur DNS configuré sur le poste client.</figcaption></figure><figure class="shot"><a href="img/intranet-web-ftp-20.webp"><img src="img/intranet-web-ftp-20.webp" alt="Le formulaire d&#x27;authentification du site affiché à l&#x27;adresse visiteurs.mdl.local." width="1385" height="423" loading="lazy"></a><figcaption><b>Fig. 20</b> Le site répond à l'adresse visiteurs.mdl.local.</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-11">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18 8 h38 l12 12 v52 h-50 Z M56 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M27 26 h30 M27 36 h30 M27 46 h30 M27 56 h18 " stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="70" cy="56" r="15" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M61.6 56 L66.4 62.4 L77.6 47.2" stroke="#106a3e" stroke-width="3.4" fill="none"/></g></svg>
+<h2><span>11.</span> Bilan</h2>
+<div class="texte">
+<p>Nous avons répondu aux besoins de GSB en déployant un serveur web et un serveur FTP conformes au cahier des charges. Apache est protégé par une authentification par mot de passe, qui réserve l'accès aux utilisateurs autorisés. Le serveur FTP permet aux développeurs du groupe devs de modifier uniquement les fichiers du site. La résolution de nom simplifie l'accès sur le réseau local. Une série de tests a validé chaque fonction : connexion FTP, authentification web et restrictions.</p>
 </div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Adresse IP statique</h2>
-<p>Le serveur reçoit une adresse IP statique, 172.18.70.5, pour que les services restent joignables à la même adresse.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-02.webp"><img src="img/intranet-web-ftp-02.webp" alt="Fichier netplan du serveur : adresse 172.18.70.5/16, passerelle et serveur DNS." width="1273" height="1042" loading="lazy"></a><figcaption><b>Fig. 2</b> Configuration IP statique avec netplan.</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-03.webp"><img src="img/intranet-web-ftp-03.webp" alt="Résultat d&#x27;un ping vers 172.18.70.5 : trois réponses reçues." width="1385" height="283" loading="lazy"></a><figcaption><b>Fig. 3</b> Le serveur répond au ping depuis un poste client.</figcaption></figure>
-</div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>Serveur web Apache</h2>
-<p>Apache, installé avec apt, sert l'intranet de l'entreprise.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-04.webp"><img src="img/intranet-web-ftp-04.webp" alt="Sortie de systemctl status apache2 : service actif." width="882" height="278" loading="lazy"></a><figcaption><b>Fig. 4</b> Le service Apache est actif.</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-05.webp"><img src="img/intranet-web-ftp-05.webp" alt="Commande apache2 -v : Apache 2.4.58." width="455" height="65" loading="lazy"></a><figcaption><b>Fig. 5</b> Version d'Apache installée.</figcaption></figure>
-</div>
-<div class="part" id="partie-5">
-<h2><span class="n">05</span>Sécurisation du serveur web</h2>
-<p>L'accès au site est protégé par un nom d'utilisateur et un mot de passe. La commande <span class="k">htpasswd</span> crée le fichier <span class="k">/etc/apache2/.htpasswd</span>, qui contient l'utilisateur et son mot de passe chiffré.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-06.webp"><img src="img/intranet-web-ftp-06.webp" alt="Commande sudo htpasswd -c /etc/apache2/.htpasswd admin." width="674" height="20" loading="lazy"></a><figcaption><b>Fig. 6</b> Création du fichier .htpasswd.</figcaption></figure>
-<p>Le fichier <span class="k">000-default.conf</span> reçoit ensuite les directives qui protègent le dossier du site, <span class="k">/var/www/html</span>.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-07.webp"><img src="img/intranet-web-ftp-07.webp" alt="Fichier 000-default.conf : AuthType Basic, AuthUserFile et Require valid-user sur /var/www/html." width="843" height="724" loading="lazy"></a><figcaption><b>Fig. 7</b> Directives d'authentification dans la configuration du site.</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-08.webp"><img src="img/intranet-web-ftp-08.webp" alt="Fenêtre d&#x27;authentification affichée par le navigateur à l&#x27;adresse du serveur." width="1400" height="767" loading="lazy"></a><figcaption><b>Fig. 8</b> Le navigateur demande une authentification.</figcaption></figure>
-</div>
-<div class="part" id="partie-6">
-<h2><span class="n">06</span>Validation du service web</h2>
-<p>Nous vérifions que le serveur web répond et que l'authentification est bien active.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-09.webp"><img src="img/intranet-web-ftp-09.webp" alt="Fenêtre « Se connecter pour accéder à ce site » sur 172.18.70.5." width="1385" height="445" loading="lazy"></a><figcaption><b>Fig. 9</b> Demande d'identifiants à l'ouverture du site.</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-10.webp"><img src="img/intranet-web-ftp-10.webp" alt="Page par défaut d&#x27;Apache sur Ubuntu." width="1400" height="761" loading="lazy"></a><figcaption><b>Fig. 10</b> Page par défaut d'Apache après authentification.</figcaption></figure>
-</div>
-<div class="part" id="partie-7">
-<h2><span class="n">07</span>Serveur FTP</h2>
-<p>Le service vsftpd permet de transférer des fichiers vers le serveur avec un client FTP.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-11.webp"><img src="img/intranet-web-ftp-11.webp" alt="Sortie de systemctl status vsftpd : service actif." width="1298" height="1040" loading="lazy"></a><figcaption><b>Fig. 11</b> Le service vsftpd est actif.</figcaption></figure>
-<p>Avec le client FileZilla, nous nous connectons au serveur et transférons dans <span class="k">/var/www/html</span> les fichiers du site à mettre en ligne.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-12.webp"><img src="img/intranet-web-ftp-12.webp" alt="FileZilla connecté à 172.18.70.5, dossier distant /var/www/html." width="1171" height="925" loading="lazy"></a><figcaption><b>Fig. 12</b> Connexion au serveur avec FileZilla (volet local masqué).</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-13.webp"><img src="img/intranet-web-ftp-13.webp" alt="Le site de l&#x27;intranet affiché dans le navigateur, et la demande d&#x27;identifiants dans une fenêtre privée." width="1388" height="701" loading="lazy"></a><figcaption><b>Fig. 13</b> Le site transféré, protégé par l'authentification.</figcaption></figure>
-</div>
-<div class="part" id="partie-8">
-<h2><span class="n">08</span>Sécurisation du serveur FTP</h2>
-<p>Les développeurs ne doivent accéder qu'aux fichiers du site. Le groupe devs devient propriétaire du dossier du site et reçoit les droits de lecture et d'écriture :</p>
-<pre class="cmd"><code>sudo chown -R root:devs /var/www/html
-sudo chmod -R 775 /var/www/html</code></pre>
-<p>Un fichier <span class="k">vsftpd.allowed_users</span> liste les utilisateurs autorisés à se connecter en FTP : les développeurs et l'administrateur. La configuration de vsftpd refuse tous les autres.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-14.webp"><img src="img/intranet-web-ftp-14.webp" alt="Fichier vsftpd.conf : chroot_local_user, userlist_enable, userlist_deny=NO et userlist_file." width="854" height="306" loading="lazy"></a><figcaption><b>Fig. 14</b> Restriction des utilisateurs dans vsftpd.conf.</figcaption></figure>
-<p>Le compte administrateur accède à tous les dossiers du serveur.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-15.webp"><img src="img/intranet-web-ftp-15.webp" alt="FileZilla connecté avec le compte administrateur : arborescence complète du serveur." width="1400" height="750" loading="lazy"></a><figcaption><b>Fig. 15</b> Accès de l'administrateur (volet local masqué).</figcaption></figure>
-<p>Les développeurs n'accèdent qu'au dossier du site web.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-16.webp"><img src="img/intranet-web-ftp-16.webp" alt="FileZilla connecté avec le compte dev1 : seuls les dossiers du site sont visibles." width="1203" height="595" loading="lazy"></a><figcaption><b>Fig. 16</b> Accès d'un développeur, limité au dossier du site (volet local masqué).</figcaption></figure>
-</div>
-<div class="part" id="partie-9">
-<h2><span class="n">09</span>Validation du service FTP</h2>
-<p>Nous testons la connexion au serveur FTP, l'envoi et la suppression de fichiers, puis nous vérifions les droits sur le dossier du site.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-17.webp"><img src="img/intranet-web-ftp-17.webp" alt="Sortie de ls -l dans /var/www/html : fichiers appartenant au groupe devs." width="627" height="210" loading="lazy"></a><figcaption><b>Fig. 17</b> Droits des fichiers du site : groupe devs.</figcaption></figure>
-</div>
-<div class="part" id="partie-10">
-<h2><span class="n">10</span>Résolution de noms</h2>
-<p>Pour que le serveur soit joignable par un nom plutôt que par son adresse IP, nous ajoutons l'hôte « visiteurs » dans la zone DNS du contrôleur de domaine Windows Server (mdl.local), vers l'adresse 172.18.70.5.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-18.webp"><img src="img/intranet-web-ftp-18.webp" alt="Gestionnaire DNS : hôte visiteurs vers 172.18.70.5 dans la zone MDL.LOCAL." width="1081" height="647" loading="lazy"></a><figcaption><b>Fig. 18</b> Enregistrement DNS « visiteurs ».</figcaption></figure>
-<p>Le poste client utilise le contrôleur de domaine (172.18.70.2) comme serveur DNS.</p>
-<figure class="shot"><a href="img/intranet-web-ftp-19.webp"><img src="img/intranet-web-ftp-19.webp" alt="Propriétés IPv4 du poste client : serveur DNS préféré 172.18.70.2." width="561" height="681" loading="lazy"></a><figcaption><b>Fig. 19</b> Serveur DNS configuré sur le poste client.</figcaption></figure>
-<figure class="shot"><a href="img/intranet-web-ftp-20.webp"><img src="img/intranet-web-ftp-20.webp" alt="Le formulaire d&#x27;authentification du site affiché à l&#x27;adresse visiteurs.mdl.local." width="1385" height="423" loading="lazy"></a><figcaption><b>Fig. 20</b> Le site répond à l'adresse visiteurs.mdl.local.</figcaption></figure>
-</div>
-<div class="part" id="partie-11">
-<h2><span class="n">11</span>Bilan</h2>
-<p>Nous avons répondu aux besoins de GSB en déployant un serveur web et un serveur FTP conformes au cahier des charges. Apache est protégé par une authentification par mot de passe, qui réserve l'accès aux utilisateurs autorisés. Le serveur FTP permet aux développeurs du groupe devs de modifier uniquement les fichiers du site. La résolution de nom simplifie l'accès sur le réseau local. Une série de tests a validé chaque fonction : connexion FTP, authentification web et restrictions.</p>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="nextcloud.html"><span>Précédent</span>Cloud interne sécurisé avec Nextcloud</a><a class="next" href="utilisateurs-active-directory.html"><span>Suivant</span>Gestion des utilisateurs avec un contrôleur de domaine</a></nav>
-    </article>
-  </div>
-</div>
-
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="nextcloud.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18.3 53.4 C-3.7 52.6 0.7 34.1 17.4 35.0 C17.4 18.2 44.7 14.7 50.9 26.2 C62.3 14.7 86.1 20.9 82.6 35.0 C101.9 35.8 101.9 53.4 82.6 53.4 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M42 50 V38 l-6 6 M42 38 l6 6 M60 36 V50 l-6 -6 M60 50 l6 -6" stroke="#b32121" stroke-width="2.6" fill="none"/></g></svg><span>Précédent</span> Cloud interne sécurisé avec Nextcloud</a><a href="utilisateurs-active-directory.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><circle cx="34" cy="29.6" r="9.6" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M14.8 65.6 c0 -33.6 38.4 -33.6 38.4 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="56" cy="56" r="7.2" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M63.2 56 h24.0 v6.4 M80.0 56 v5.60" stroke="#b32121" stroke-width="3" fill="none"/></g></svg><span>Suivant</span> Gestion des utilisateurs avec un contrôleur de domaine</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

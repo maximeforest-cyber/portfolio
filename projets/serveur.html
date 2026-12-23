@@ -1,92 +1,85 @@
 <!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/serveur.html, puis python3 _construire/construire.py -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Démontage et remontage d'un serveur | Maxime Forest</title>
 <meta name="description" content="Compte rendu : inventaire des composants d&#x27;un serveur HP ProLiant ML110 G6, évaluation de leurs performances et propositions d&#x27;évolution.">
 <meta name="author" content="Maxime Forest">
-<meta name="theme-color" content="#efe9df">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://forestmaxime-pf.fr/projets/serveur.html">
-<link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/serveur.html">
 <meta property="og:title" content="Démontage et remontage d&#x27;un serveur | Maxime Forest">
 <meta property="og:description" content="Compte rendu : inventaire des composants d&#x27;un serveur HP ProLiant ML110 G6, évaluation de leurs performances et propositions d&#x27;évolution.">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=8">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
-      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
-    </nav>
-  </div>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Travaux pratiques, 1<sup>re</sup> année, individuel</p>
+<h1>Démontage et remontage d'un serveur</h1>
+<p>Inventaire des composants d'un serveur HP ProLiant ML110 G6, évaluation de leurs performances et proposition d'évolutions matérielles.</p>
 </header>
-
-<main id="contenu">
-
-<div class="page-head">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projet-serveur">← Projets et stages</a></p>
-    <p class="kicker">Travaux pratiques · <b>1<sup>re</sup> année</b> · individuel</p>
-    <h1>Démontage et remontage d'un serveur</h1>
-    <p class="lead">Inventaire des composants d'un serveur HP ProLiant ML110 G6, évaluation de leurs performances et proposition d'évolutions matérielles.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>CentreCall (entreprise fictive) veut améliorer les performances de ses anciens serveurs</dd></div><div><dt>Cadre</dt><dd>Travaux pratiques de 1<sup>re</sup> année de BTS SIO, 4 heures</dd></div><div><dt>Matériel</dt><dd>HP ProLiant ML110 G6, commercialisé en 2010</dd></div><div><dt>Compétence</dt><dd>B1.2 – Répondre aux incidents et aux demandes d'assistance et d'évolution</dd></div></dl>
-    <ul class="tags"><li>Matériel</li><li>Diagnostic</li><li>Inventaire</li></ul>
-  </div>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Démonté, inventorié, remonté : il a redémarré." viewBox="0 0 490 430" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="430"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M150 40 h190 v330 h-190 Z M340 40 l34 -22 v330 l-34 22 M150 40 l34 -22 h190" stroke="#1d3fa8" stroke-width="3" fill="#fff"/><g transform="translate(174.5 72.0) scale(0.95)"><path d="M28 18 h44 v44 h-44 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M38 28 h24 v24 h-24 Z" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M38 18 v-9 M38 62 v9 M28 28 h-9 M72 28 h9 M50 18 v-9 M50 62 v9 M28 40 h-9 M72 40 h9 M62 18 v-9 M62 62 v9 M28 52 h-9 M72 52 h9 " stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M44 40 h12" stroke="#b32121" stroke-width="2.6" fill="none"/></g><g transform="translate(202.5 158.0) scale(0.95)"><path d="M8 28 h84 v26 h-38 v-4 h-6 v4 h-40 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M14 34 h11 v12 h-11 Z M31 34 h11 v12 h-11 Z M58 34 h11 v12 h-11 Z M75 34 h11 v12 h-11 Z " stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M13 54 v5 M20 54 v5 M27 54 v5 M34 54 v5 M41 54 v5 M55 54 v5 M62 54 v5 M69 54 v5 M76 54 v5 M83 54 v5 M90 54 v5 " stroke="#b32121" stroke-width="2" fill="none"/></g><g transform="translate(191.0 243.2) scale(0.62)"><path d="M22 16 h56 v48 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M32 54 v-20 h8 v-8 h20 v8 h8 v20 Z" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M40 54 v-9 M47 54 v-9 M54 54 v-9 M61 54 v-9" stroke="#b32121" stroke-width="2.4" fill="none"/></g><path d="M176 312 h128 v40 h-128 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="222" cy="332" r="12" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><circle cx="222" cy="332" r="2" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M120 98 L170 104 M163.7 99.0 L170 104 L162.7 107.3" stroke="#b32121" stroke-width="2.4" fill="none"/><path d="M120 206 L186 200 M178.8 196.5 L186 200 L179.6 204.8" stroke="#b32121" stroke-width="2.4" fill="none"/><path d="M120 340 L170 334 M162.7 330.7 L170 334 L163.7 339.0" stroke="#b32121" stroke-width="2.4" fill="none"/><path d="M396 268 L262 268 M268.8 272.2 L262 268 L268.8 263.8" stroke="#b32121" stroke-width="2.4" fill="none"/></g>
+<g aria-hidden="true"><text x="16" y="90" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">processeur</text><text x="16" y="114" fill="#1d3fa8" font-size="19" font-weight="400" text-anchor="start">2 cœurs</text><text x="16" y="200" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">mémoire</text><text x="16" y="224" fill="#1d3fa8" font-size="19" font-weight="400" text-anchor="start">2 Go</text><text x="16" y="332" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">disque</text><text x="16" y="356" fill="#1d3fa8" font-size="19" font-weight="400" text-anchor="start">250 Go</text><text x="400" y="262" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">réseau</text><text x="400" y="286" fill="#1d3fa8" font-size="19" font-weight="400" text-anchor="start">1 Gb/s</text><text x="245" y="414" fill="#1d3fa8" font-size="21" font-weight="600" text-anchor="middle">HP ProLiant ML110 G6</text></g>
+</svg>
+<figcaption>Démonté, inventorié, remonté : il a redémarré.</figcaption>
+</figure>
 </div>
-
-<div class="report">
-  <div class="wrap">
-    <nav class="toc" aria-label="Sommaire">
-      <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte</a></li><li><a href="#partie-2"><span>02</span>Inventaire des composants</a></li><li><a href="#partie-3"><span>03</span>Évaluation des performances</a></li><li><a href="#partie-4"><span>04</span>Évolutions proposées</a></li></ol>
-    </nav>
-    <article>
-<div class="part" id="partie-1">
-<h2><span class="n">01</span>Contexte</h2>
-<p>Tout juste embauché à la direction des systèmes d'information de CentreCall, je dois améliorer les performances des anciens serveurs de l'entreprise. La démarche se fait en trois temps : inventorier les composants d'un serveur en le démontant, évaluer leurs performances, puis proposer de nouveaux composants là où c'est utile.</p>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>CentreCall (entreprise fictive) veut améliorer les performances de ses anciens serveurs.</p></div><div><h2>Cadre</h2><p>Travaux pratiques de 1<sup>re</sup> année de BTS SIO, 4 heures.</p></div><div><h2>Matériel</h2><p>HP ProLiant ML110 G6, commercialisé en 2010.</p></div><div><h2>Compétence</h2><p>B1.2 – Répondre aux incidents et aux demandes d'assistance et d'évolution.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Matériel, Diagnostic, Inventaire</p>
 </div>
-<div class="part" id="partie-2">
-<h2><span class="n">02</span>Inventaire des composants</h2>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Composant</th><th scope="col">Relevé</th></tr></thead><tbody><tr><td>Serveur</td><td>HP ProLiant ML110 G6</td></tr><tr><td>Processeur</td><td>Intel Pentium G6950 (2,80 GHz, 73 W, 3 Mo de cache)</td></tr><tr><td>Carte vidéo</td><td>Puce Matrox G200eH intégrée, sortie VGA</td></tr><tr><td>Disque dur</td><td>Un disque dur Western Digital GB0250EAFYK de 250 Go</td></tr><tr><td>Carte réseau</td><td>Une carte Broadcom BCM5723 Gigabit Ethernet, intégrée à la carte mère</td></tr><tr><td>Mémoire vive</td><td>Une barrette Dane-Elec de 2 Go, DDR3 1333 MHz</td></tr><tr><td>Carte mère</td><td>HP ProLiant ML110 G6 (573944-001)</td></tr><tr><td>Connectique externe</td><td>Ports USB 2.0, VGA, DB9, DIN et deux ports Ethernet</td></tr><tr><td>Système d'exploitation</td><td>Ubuntu 16.04</td></tr></tbody></table></div>
-<p>Après remontage, le serveur est fonctionnel.</p>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>1.</span> Contexte</h2>
+<div class="texte">
+<p>Tout juste embauché à la direction des systèmes d'information de CentreCall, je dois améliorer les performances des anciens serveurs de l'entreprise. La démarche se fait en trois temps : inventorier les composants d'un serveur en le démontant, évaluer leurs performances, puis proposer de nouveaux composants là où c'est utile.</p>
 </div>
-<div class="part" id="partie-3">
-<h2><span class="n">03</span>Évaluation des performances</h2>
-<div class="tw"><table class="t"><thead><tr><th scope="col">Composant</th><th scope="col">Évaluation</th></tr></thead><tbody><tr><td>Serveur</td><td>Commercialisé en 2010</td></tr><tr><td>Processeur</td><td>Commercialisé en janvier 2010 : 2 cœurs à 2,8 GHz</td></tr><tr><td>Carte vidéo</td><td>Puce Matrox G200eH, commercialisée vers 2009</td></tr><tr><td>Disque dur</td><td>Commercialisé en 2009 : 7 200 tr/min, environ 100 à 120 Mo/s en lecture et 90 à 110 Mo/s en écriture</td></tr><tr><td>Carte réseau</td><td>Gigabit Ethernet (10/100/1000 Mb/s), soit 1 Gb/s</td></tr><tr><td>Mémoire vive</td><td>Commercialisée en 2009 : 1333 MHz ; pas de benchmark disponible pour ce modèle</td></tr><tr><td>Carte mère</td><td>Commercialisée en 2010 : disques SATA II, débit maximal de 3 Gbit/s</td></tr><tr><td>Entrées et sorties</td><td>USB 2.0 : 60 Mo/s théoriques au maximum ; VGA : jusqu'à 1600 × 1200 à 60 Hz</td></tr></tbody></table></div>
-<figure class="shot"><a href="img/serveur-01.webp"><img src="img/serveur-01.webp" alt="Tableau de résultats de benchmark du processeur Intel Pentium G6950." width="1320" height="795" loading="lazy"></a><figcaption><b>Fig. 1</b> Résultats de benchmark du processeur (source : PassMark).</figcaption></figure>
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 8 h34 l12 12 v50 h-46 Z M44 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 28 h5 v5 h-5 Z M18 41 h5 v5 h-5 Z M18 54 h5 v5 h-5 Z" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M29 31 h18 M29 44 h18 M29 57 h12" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M61.2 32.4 h33.6 v20.8 h-33.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.8 53.2 l-4 5.60 M81.2 53.2 l4 5.60 M66.8 59.2 h22.40" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M66 40 L54 36 M57.9 40.6 L54 36 L59.8 34.6" stroke="#b32121" stroke-width="2.4" fill="none"/></g></svg>
+<h2><span>2.</span> Inventaire des composants</h2>
+<div class="texte"><details class="suite-partie"><summary>Lire cette partie<span class="vh"> : Inventaire des composants</span> <small>(1 tableau)</small></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Composant</th><th scope="col">Relevé</th></tr></thead><tbody><tr><td>Serveur</td><td>HP ProLiant ML110 G6</td></tr><tr><td>Processeur</td><td>Intel Pentium G6950 (2,80 GHz, 73 W, 3 Mo de cache)</td></tr><tr><td>Carte vidéo</td><td>Puce Matrox G200eH intégrée, sortie VGA</td></tr><tr><td>Disque dur</td><td>Un disque dur Western Digital GB0250EAFYK de 250 Go</td></tr><tr><td>Carte réseau</td><td>Une carte Broadcom BCM5723 Gigabit Ethernet, intégrée à la carte mère</td></tr><tr><td>Mémoire vive</td><td>Une barrette Dane-Elec de 2 Go, DDR3 1333 MHz</td></tr><tr><td>Carte mère</td><td>HP ProLiant ML110 G6 (573944-001)</td></tr><tr><td>Connectique externe</td><td>Ports USB 2.0, VGA, DB9, DIN et deux ports Ethernet</td></tr><tr><td>Système d'exploitation</td><td>Ubuntu 16.04</td></tr></tbody></table></div><p>Après remontage, le serveur est fonctionnel.</p></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M14 10 V68 H92" stroke="#1d3fa8" stroke-width="3" fill="none"/><path d="M18 58 L32 44 L44 50 L58 24 L70 34 L88 14" stroke="#b32121" stroke-width="3.2" fill="none"/></g></svg>
+<h2><span>3.</span> Évaluation des performances</h2>
+<div class="texte"><details class="suite-partie"><summary>Lire cette partie<span class="vh"> : Évaluation des performances</span> <small>(1 capture, 1 tableau)</small><span class="vues"><img src="img/serveur-01.webp" width="1320" height="795" alt="" loading="lazy"></span></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Composant</th><th scope="col">Évaluation</th></tr></thead><tbody><tr><td>Serveur</td><td>Commercialisé en 2010</td></tr><tr><td>Processeur</td><td>Commercialisé en janvier 2010 : 2 cœurs à 2,8 GHz</td></tr><tr><td>Carte vidéo</td><td>Puce Matrox G200eH, commercialisée vers 2009</td></tr><tr><td>Disque dur</td><td>Commercialisé en 2009 : 7 200 tr/min, environ 100 à 120 Mo/s en lecture et 90 à 110 Mo/s en écriture</td></tr><tr><td>Carte réseau</td><td>Gigabit Ethernet (10/100/1000 Mb/s), soit 1 Gb/s</td></tr><tr><td>Mémoire vive</td><td>Commercialisée en 2009 : 1333 MHz ; pas de benchmark disponible pour ce modèle</td></tr><tr><td>Carte mère</td><td>Commercialisée en 2010 : disques SATA II, débit maximal de 3 Gbit/s</td></tr><tr><td>Entrées et sorties</td><td>USB 2.0 : 60 Mo/s théoriques au maximum ; VGA : jusqu'à 1600 × 1200 à 60 Hz</td></tr></tbody></table></div><figure class="shot"><a href="img/serveur-01.webp"><img src="img/serveur-01.webp" alt="Tableau de résultats de benchmark du processeur Intel Pentium G6950." width="1320" height="795" loading="lazy"></a><figcaption><b>Fig. 1</b> Résultats de benchmark du processeur (source : PassMark).</figcaption></figure></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 62 C24 40 40 70 52 46 C58 34 66 30 80 28" stroke="#1d3fa8" stroke-width="3" fill="none"/><path d="M70 18 L84 27 L74 40" stroke="#b32121" stroke-width="3.2" fill="none"/><path d="M10 62 l-3 -6 M10 62 l6 -3" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>4.</span> Évolutions proposées</h2>
+<div class="texte">
+<ul class="b"><li>Mémoire vive : passer à 4 barrettes de 4 Go de DDR3 1333 MHz, pour les données actives.</li><li>Un SSD de 128 Go réservé au système, pour accélérer le démarrage et le lancement des applications.</li><li>Quatre disques de 2 To en RAID 5 logiciel, pour garantir la redondance des données.</li><li>Une alimentation de 500 W certifiée Gold, pour alimenter les nouveaux composants.</li><li>Une carte réseau 10 Gb/s, pour offrir une meilleure bande passante aux employés.</li><li>Un processeur Intel Xeon.</li></ul>
 </div>
-<div class="part" id="partie-4">
-<h2><span class="n">04</span>Évolutions proposées</h2>
-<ul class="b"><li>Mémoire vive : passer à 4 barrettes de 4 Go de DDR3 1333 MHz, pour les données actives.</li><li>Un SSD de 128 Go réservé au système, pour accélérer le démarrage et le lancement des applications.</li><li>Quatre disques de 2 To en RAID 5 logiciel, pour garantir la redondance des données.</li><li>Une alimentation de 500 W certifiée Gold, pour alimenter les nouveaux composants.</li><li>Une carte réseau 10 Gb/s, pour offrir une meilleure bande passante aux employés.</li><li>Un processeur Intel Xeon.</li></ul>
-</div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="scripts-gpo.html"><span>Précédent</span>Automatisation par scripts et GPO</a><a class="next" href="homelab.html"><span>Suivant</span>Homelab : un ancien PC devenu serveur</a></nav>
-    </article>
-  </div>
-</div>
-
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="scripts-gpo.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M22 6 h42 l12 12 v56 h-54 Z M64 6 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><text x="38" y="33" fill="#b32121" font-family="Ecriture, cursive" font-size="17" font-weight="700" text-anchor="middle">#!</text><path d="M32 44 h30 M38 53 h26 M32 62 h18" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg><span>Précédent</span> Automatisation par scripts et GPO</a><a href="homelab.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M27.72 11.24 h40.56 v65.52 h-40.56 Z M68.28 11.24 l9.36 -7.80 h-40.56 l-9.36 7.80 M77.64 3.44 v65.52 l-9.36 7.80" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34.74 22.16 h26.52 M34.74 30.74 h26.52 M34.74 39.32 h26.52" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="48" cy="62.71" r="3.90" stroke="#1d3fa8" stroke-width="2.2" fill="none"/></g></svg><span>Suivant</span> Homelab : un ancien PC devenu serveur</a></nav>
+<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
-  </div>
+<p>© 2026 Maxime Forest</p>
+<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
+<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
-
-<script src="../script.js?v=11"></script>
+<script src="../feuille/feuille.js?v=8"></script>
 </body>
 </html>

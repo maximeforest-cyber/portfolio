@@ -1,6 +1,6 @@
 # À publier sur LinkedIn
 
-Une entrée par nouveauté du site, la plus récente en haut. Les posts sont publiés avec Claude Desktop, après relecture. Format : voir `CLAUDE.md`, partie 4.
+Une entrée par nouveauté du site, la plus récente en haut. Les posts sont publiés avec Claude Desktop, après relecture. Format : voir `AGENTS.md`, partie 4.
 
 **Calendrier proposé** (2 posts par semaine, le soir vers 18 h 30 : le lancement du homelab, posté vers 22-23 h, a fait 80 à 90 impressions, le post Cato de 9 h seulement 4) :
 
@@ -18,6 +18,34 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | jeu. 26/11 | Homelab, étape 9 : une IA locale sur la carte graphique du labo |
 | mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
 | jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
+
+## 2026-12-23 : Mon portfolio devient une feuille de TP
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/
+- Image proposée : aucune (une capture de l'accueil sera à prendre sur le site en ligne)
+
+J'ai refait la présentation de mon portfolio : c'est maintenant une feuille de TP.
+
+Papier quadrillé, marge rouge, stylo bleu. L'accueil est le schéma de la maquette réseau sur laquelle je travaille en BTS SIO : deux routeurs vers Internet, un pare-feu, un switch cœur et trois étages. Chaque projet est noté en rouge à l'endroit où il se trouve : HSRP à côté des routeurs, ArchiSite à côté du serveur web, 802.1X à côté du poste du 1er étage. Un clic ouvre le compte rendu.
+
+Chaque compte rendu commence par un schéma et l'essentiel en quelques lignes. Les configurations, les captures et les tests se déplient ensuite, pour ceux qui veulent vérifier.
+
+Le site reste statique : aucun cookie, aucun traceur, aucune ressource externe. Je l'ai fait avec l'assistance d'une IA, et c'est écrit dans la fiche du projet.
+
+## 2026-12-23 : SUPERVIZ : superviser l'infrastructure avec Zabbix (projet de BTS)
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/#projet-superviz
+- Image proposée : aucune
+
+Notre serveur de supervision est en production depuis le 15 décembre.
+
+SUPERVIZ est un projet de BTS SIO mené en binôme, dont je suis chef de projet : un serveur Zabbix surveille les serveurs, les switchs, les routeurs et le pare-feu de RIOCA, une entreprise fictive, et prévient le technicien responsable par e-mail quand un seuil est dépassé.
+
+Côté organisation, j'ai découpé le projet en 30 tâches sur quatre séances, avec un diagramme de Gantt et un tableau de suivi. Côté technique : des agents Linux et Windows chiffrés par clé partagée, du SNMPv3 sur les équipements Cisco et le pare-feu Zyxel, et des alertes vérifiées sur des e-mails réellement reçus.
+
+Une sauvegarde ne vaut que si on sait la restaurer : nous avons donc restauré la base dans une base de test avant de conclure. Il reste à finaliser la documentation technique.
 
 ## 2026-12-01 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
 
@@ -204,6 +232,7 @@ Un AD et un pare-feu, j'en ai déjà monté en cours. Ici, je veux mesurer : un 
 ## 2026-11-08 : Suivre un paquet pas à pas sur le plan du portfolio
 
 - Statut : à relire
+- Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/#simulation
 - Image proposée : aucune (une capture du paquet arrêté sur le trunk, avec son étiquette VID, serait à prendre sur le site en ligne)
 
@@ -216,6 +245,7 @@ S'il passe, le paquet vous emmène jusqu'à la rubrique du site. C'est une maque
 ## 2026-11-08 : L'étiquette 802.1Q du plan se déplie
 
 - Statut : à relire
+- Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/
 - Image proposée : aucune (une capture de l'étiquette dépliée serait à prendre sur le site en ligne)
 
@@ -228,6 +258,7 @@ Et une exception à connaître : le VLAN natif passe sans étiquette. On le met 
 ## 2026-11-07 : Envoyer un paquet à travers le pare-feu de mon portfolio
 
 - Statut : à relire
+- Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/#simulation
 - Image proposée : aucune (une capture du simulateur serait à prendre sur le site en ligne)
 
@@ -242,6 +273,7 @@ Et pour les plus curieux, il y a un câble qui traîne sur le schéma.
 ## 2026-11-07 : Des preuves plutôt que des décors sur mon portfolio
 
 - Statut : à relire
+- Attention (23/12/2026) : la matrice des flux de la rubrique Contact n'est plus sur le site ; retirer cette phrase avant de publier.
 - Lien : https://forestmaxime-pf.fr/projets/infra-site.html
 - Image proposée : projets/img/infra-site-04.webp (le show ip route de RNET, déjà publié)
 
@@ -256,6 +288,7 @@ Et j'ai corrigé mes propres approximations : le tableau de contact est devenu u
 ## 2026-11-06 : Quelques clins d'œil réseau sur mon portfolio
 
 - Statut : à relire
+- Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/
 - Image proposée : aucune (une capture du plan de l'accueil avec le tampon pourrait être faite, elle n'est pas encore publiée)
 

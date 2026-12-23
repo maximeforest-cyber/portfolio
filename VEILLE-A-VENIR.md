@@ -12,9 +12,11 @@ Avant de publier une fiche :
 - changer le numéro et le mois dans `<p class="meta">Sujet N · …</p>` ;
 - relire la fiche avec la RFC 9989 (sujet 3) : `reject` est déconseillé aux domaines dont les utilisateurs écrivent sur des listes de diffusion, DKIM y est obligatoire, et une messagerie ne doit plus refuser un e-mail sur le seul `p=reject` (section 7.4) : nuancer « jusqu'à `reject` » ;
 - ajouter l'entrée LinkedIn en haut de `A-PUBLIER.md`.
-- garder le même format que les sujets 1 et 2 : un encadré « En bref » de 3 lignes en haut de la fiche, et au moins un schéma (classes `.bref`, `.hl-fig`, `.graph`, `.etapes` dans `style.css`, section Veille).
+- garder le même format que les sujets 1 et 2 : un encadré « En bref » de 3 lignes en haut de la fiche, et au moins un schéma (classes `.bref`, `.hl-fig`, `.graph`, `.etapes`).
 
-Le code HTML est prêt à coller dans `index.html`, dans la grille de « La sécurité de la messagerie », après la fiche du sujet 3 (la grille est déjà en `grid g3`).
+(23/12/2026) Le site a changé de présentation (« feuille de TP »). Coller le code dans `_construire/textes/index.html`, ajouter `veille-phishing-ia` dans `VIGNETTES` (`_construire/construire.py`), reconstruire, puis vérifier que les schémas s'affichent bien au stylo.
+
+Le code HTML est prêt, dans la grille de « La sécurité de la messagerie », après la fiche du sujet 3 (la grille est déjà en `grid g3`).
 
 ## Sujet 4 (janvier 2027)
 
@@ -99,7 +101,7 @@ Ce que DMARC bloque ou non, après le faux e-mail :
             </div>
 ```
 
-CSS à ajouter dans `style.css` (section Veille), puis passer `?v=` au numéro suivant dans toutes les pages :
+CSS écrit pour l'ancien site (ses variables `--ink`, `--paper`, `--cable`, `--mono` n'existent plus) : à adapter dans `feuille/feuille.css`, puis augmenter `V` dans `construire.py` :
 
 ```css
 .faux-mail .fm { padding: 12px 14px; background: #fff; border: 1.5px solid var(--ink); font-size: 14.5px; }

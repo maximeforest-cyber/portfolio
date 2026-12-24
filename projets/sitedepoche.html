@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Page construite : le texte se modifie dans _construire/textes/projets/sitedepoche.html, puis python3 _construire/construire.py -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de Poche : héberger et protéger les sites de mes clients | Maxime Forest</title>
+<meta name="description" content="La partie technique de ma micro-entreprise Site de Poche : DNS, HTTPS et en-têtes de sécurité, espace de gestion protégé par un accès Zero Trust, journal, sauvegardes et restauration.">
+<meta name="author" content="Maxime Forest">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://forestmaxime-pf.fr/projets/sitedepoche.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://forestmaxime-pf.fr/projets/sitedepoche.html">
+<meta property="og:title" content="Site de Poche : héberger et protéger les sites de mes clients | Maxime Forest">
+<meta property="og:description" content="La partie technique de ma micro-entreprise Site de Poche : DNS, HTTPS et en-têtes de sécurité, espace de gestion protégé par un accès Zero Trust, journal, sauvegardes et restauration.">
+<meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-sitedepoche.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Site de Poche : héberger et protéger les sites de mes clients, sur le portfolio de Maxime Forest">
+<link rel="icon" type="image/png" href="../favicon.png?v=16">
+<link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../feuille/feuille.css?v=16">
+</head>
+<body class="compte-rendu">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<main class="page" id="contenu">
+<header class="titre">
+<p class="kicker">Micro-entreprise, depuis octobre 2026, en service</p>
+<h1>Site de Poche : héberger et protéger les sites de mes clients</h1>
+<p>Depuis octobre 2026, je crée des sites pour les commerçants et artisans autour de Vernon. Cette page montre la partie qui touche à mon métier : le nom de domaine, l'hébergement, les accès et les sauvegardes.</p>
+</header>
+<div class="cote">
+<figure class="colle" data-etat="0">
+<svg class="dessin schema" role="img" aria-label="Le visiteur lit le site. Le client doit prouver qui il est avant de le modifier, et la base est copiée chaque semaine." viewBox="0 0 490 460" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="stylo" filterUnits="userSpaceOnUse" x="0" y="0" width="490" height="460"><feTurbulence baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<g filter="url(#stylo)" aria-hidden="true"><path d="M175.4 238.1 C94.4 234.9 110.6 166.8 172.1 170.1 C172.1 108.5 272.6 95.6 295.2 137.7 C337.4 95.6 424.8 118.2 411.9 170.1 C483.2 173.3 483.2 238.1 411.9 238.1 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M219.2 178.4 h41.6 v67.2 h-41.6 Z M260.8 178.4 l9.600000000000001 -8.0 h-41.6 l-9.600000000000001 8.0 M270.40000000000003 170.4 v67.2 l-9.600000000000001 8.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M226.39999999999998 189.6 h27.200000000000003 M226.39999999999998 198.4 h27.200000000000003 M226.39999999999998 207.20000000000002 h27.200000000000003" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="240" cy="231.20000000000002" r="4.0" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><circle cx="48" cy="52.8" r="8.8" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30.4 85.8 c0 -30.800000000000004 35.2 -30.800000000000004 35.2 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="48" cy="306.8" r="8.8" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30.4 339.8 c0 -30.800000000000004 35.2 -30.800000000000004 35.2 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M80 84 L188 176 M185.5 168.4 L188 176 L180.1 174.8" stroke="#106a3e" stroke-width="3" fill="none"/><path d="M80 316 L112 292" stroke="#b32121" stroke-width="3" fill="none"/><path d="M138 272 L192 230" stroke="#106a3e" stroke-width="3" fill="none"/><path d="M179 232 l14 -3 l-5 13" stroke="#106a3e" stroke-width="3" fill="none"/><path d="M117.8 280.4 v-7.2 a7.2 7.2 0 0 1 14.4 0 v7.2" stroke="#b32121" stroke-width="2.6" fill="none"/><path d="M113.0 280.4 h24.0 v18.400000000000002 h-24.0 Z" stroke="#b32121" stroke-width="2.6" fill="#fff"/><circle cx="125" cy="287.6" r="2.4000000000000004" stroke="#b32121" stroke-width="2.2" fill="none"/><path d="M125 290.0 v4.0" stroke="#b32121" stroke-width="2.4" fill="none"/><path d="M276 212 Q310.0 207.0 334 212" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><g transform="translate(329.0 183.6) scale(0.66)"><path d="M22 18 v44 c0 14 56 14 56 0 v-44" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><ellipse cx="50" cy="18" rx="28" ry="9" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M22 33 c0 13 56 13 56 0 M22 47 c0 13 56 13 56 0" stroke="#1d3fa8" stroke-width="2.6" fill="none"/></g><path d="M362 250 V316" stroke="#106a3e" stroke-width="3" fill="none"/><path d="M355 304 l7 13 l8 -12" stroke="#106a3e" stroke-width="3" fill="none"/><g transform="translate(319.5 320.0) scale(0.85)"><path d="M22 12 h46 l10 10 v46 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34 12 v18 h28 v-18 M32 68 v-24 h36 v24 M39 52 h22 M39 60 h22" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M54 16 v9" stroke="#b32121" stroke-width="3" fill="none"/></g></g>
+<g aria-hidden="true"><text x="48" y="122" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">visiteur</text><text x="48" y="378" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">client</text><text x="292" y="84" fill="#1d3fa8" font-size="23" font-weight="600" text-anchor="middle">Cloudflare</text><text x="240" y="160" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">le site</text><text x="362" y="172" fill="#1d3fa8" font-size="20" font-weight="600" text-anchor="middle">la base</text><text x="134" y="334" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">code par</text><text x="134" y="358" fill="#b32121" font-size="20" font-weight="600" text-anchor="start">e-mail</text><text x="362" y="418" fill="#106a3e" font-size="20" font-weight="600" text-anchor="middle">copie chaque lundi</text></g>
+</svg>
+<figcaption>Le visiteur lit le site. Le client doit prouver qui il est avant de le modifier, et la base est copiée chaque semaine.</figcaption>
+</figure>
+</div>
+<div class="faits">
+<div class="deux"><div><h2>Contexte</h2><p>Un client veut un site à son nom, et changer ses prix ou ses photos lui-même.</p></div><div><h2>Cadre</h2><p>Ma micro-entreprise, en parallèle de la 2<sup>e</sup> année de BTS SIO.</p></div><div><h2>Matériel</h2><p>Cloudflare : DNS, Workers, base D1, stockage R2, Access et envoi d'e-mails.</p></div><div><h2>Points clés</h2><p>DNS, HTTPS, en-têtes de sécurité, Zero Trust, journal, sauvegarde et restauration.</p></div><div><h2>Résultat</h2><p>Un espace de gestion en service chez un client depuis octobre 2026.</p></div></div>
+<p class="outils"><b>Outils et notions :</b> Cloudflare, Zero Trust, DNS, HTTPS, Sauvegarde</p>
+</div>
+<article class="suite-cr">
+<section class="part" id="partie-1">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 12 h80 v56 h-80 Z M10 25 h80" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M17 19 h1 M23 19 h1 M29 19 h1" stroke="#b32121" stroke-width="3.4" fill="none"/><path d="M18 34 h30 M18 43 h30 M18 52 h20" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M58 34 h24 v24 h-24 Z M58 52 l9 -9 l7 6 l8 -7" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>1.</span> Mettre un site en ligne</h2>
+<div class="texte">
+<p>Chaque client a son nom de domaine, enregistré au nom de sa société : s'il part, il le garde.</p><ul class="b"><li><b>Le DNS et l'hébergement</b> sont chez Cloudflare. Quand le client a déjà des e-mails sur un autre domaine, je n'y touche pas.</li><li><b>Le HTTPS</b> est imposé : le navigateur refuse de revenir en HTTP (HSTS).</li><li><b>Les en-têtes de sécurité</b> n'autorisent que les fichiers du site : un script venu d'ailleurs est refusé.</li></ul><p>Le code des sites est écrit avec l'aide d'une IA (Claude). Les réglages chez Cloudflare et la mise en ligne, c'est moi qui les fais.</p>
+</div>
+</section>
+<section class="part" id="partie-2">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M50 4 L40 18 M50 4 L60 18" stroke="#b32121" stroke-width="2.6" fill="none"/><path d="M26 18 h48 v54 h-48 Z M44 24 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="39.6" r="5.6" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M38.8 60.6 c0 -19.59 22.4 -19.59 22.4 0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M36 66 h28" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>2.</span> Laisser entrer le client, et personne d'autre</h2>
+<div class="texte"><p>L'espace de gestion permet de modifier le site : c'est la porte la plus sensible. Il n'y a pas de mot de passe à voler. Le client reçoit par e-mail un code à usage unique, demandé par Cloudflare Access.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Laisser entrer le client, et personne d'autre</span> <small>(1 tableau)</small></summary><div class="depli"><p>Le serveur ne fait pas confiance à cette seule porte. Il vérifie lui-même le jeton de connexion :</p><div class="tw"><table class="t"><thead><tr><th scope="col">On se présente avec</th><th scope="col">Résultat attendu et obtenu</th></tr></thead><tbody><tr><td>Aucun jeton</td><td>Refusé</td></tr><tr><td>Un jeton valable, mais une adresse e-mail non autorisée</td><td>Refusé</td></tr><tr><td>Un jeton expiré</td><td>Refusé</td></tr><tr><td>Un jeton signé par une autre clé, ou sans signature</td><td>Refusé</td></tr><tr><td>Les réglages d'accès oubliés</td><td>Tout est refusé</td></tr></tbody></table></div><p>Ces essais sont automatiques, avec de faux jetons : ils font partie des tests du projet.</p></div></details></div>
+</section>
+<section class="part" id="partie-3">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M35 28 h28 M35 38 h28 M35 48 h28 M35 58 h17 " stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M66 66 L88 36 l6 5 L72 71 l-8 3 Z M84 41 l6 5" stroke="#b32121" stroke-width="2.4" fill="#fff"/></g></svg>
+<h2><span>3.</span> Modifier sans tout casser</h2>
+<div class="texte"><p>Le client travaille sur un brouillon. Avant de publier, il voit la liste de ce qui change, et un prix qui bouge de plus de moitié doit être confirmé.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Modifier sans tout casser</span> <small>(1 capture)</small><span class="vues"><img src="img/sitedepoche-01.webp" width="1110" height="990" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/sitedepoche-01.webp"><img src="img/sitedepoche-01.webp" alt="L'espace de gestion sur un restaurant fictif, La Table d'Élise : la fenêtre de publication montre l'ancien et le nouveau prix avant de confirmer." width="1110" height="990" loading="lazy"></a><figcaption><b>Fig. 1</b> L'espace de gestion, ici sur un restaurant fictif et sur mon ordinateur. Avant de publier, on relit ce qui change.</figcaption></figure><ul class="b"><li><b>Chaque publication est notée</b> dans un journal, avec sa date et son auteur. La base refuse qu'on l'efface.</li><li><b>On peut revenir</b> à une version précédente.</li><li><b>Les photos sont vérifiées</b> à l'arrivée, et leurs informations cachées, comme le lieu de prise de vue, sont retirées.</li><li><b>Le nombre d'envois est limité</b>, pour qu'un compte volé ne puisse pas tout remplir.</li></ul></div></details></div>
+</section>
+<section class="part" id="partie-4">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M22 12 h46 l10 10 v46 h-56 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M34 12 v18 h28 v-18 M32 68 v-24 h36 v24 M39 52 h22 M39 60 h22" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M54 16 v9" stroke="#b32121" stroke-width="3" fill="none"/></g></svg>
+<h2><span>4.</span> Sauvegarder et restaurer</h2>
+<div class="texte">
+<p>Chaque lundi, la base est copiée automatiquement, et les 12 dernières copies sont gardées. Un script permet aussi d'en prendre une sur mon ordinateur.</p><p>Pour restaurer, un autre script contrôle d'abord que la copie est complète et qu'elle vient bien du bon site. Il garde l'état actuel, remplace la base, puis la relit ligne par ligne.</p>
+</div>
+</section>
+<section class="part" id="partie-5">
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 62 C24 40 40 70 52 46 C58 34 66 30 80 28" stroke="#1d3fa8" stroke-width="3" fill="none"/><path d="M70 18 L84 27 L74 40" stroke="#b32121" stroke-width="3.2" fill="none"/><path d="M10 62 l-3 -6 M10 62 l6 -3" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
+<h2><span>5.</span> Limites et suite</h2>
+<div class="texte">
+<p>La restauration est essayée sur mon ordinateur, après une panne simulée. Elle n'a pas encore servi sur un vrai site.</p><ul class="b"><li><b>Tout repose sur Cloudflare</b> : si le service tombe, les sites aussi.</li><li><b>La surveillance</b> des sites est décrite dans <a href="homelab-etape-7.html">l'étape 7 de mon homelab</a> : une alerte arrive sur mon téléphone.</li><li><b>Le site de l'activité</b> : <a href="https://sitedepoche.fr/" rel="noopener">sitedepoche.fr</a>.</li></ul>
+</div>
+</section>
+</article>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="homelab-si.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path class="tirets" d="M8 12 H92 V70 H8 Z" stroke="#b32121" stroke-width="2.4" fill="#fff"/><path d="M21.0 23.0 h26.0 v42.0 h-26.0 Z M47.0 23.0 l6.0 -5.0 h-26.0 l-6.0 5.0 M53.0 18.0 v42.0 l-6.0 5.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M25.5 30.0 h17.0 M25.5 35.5 h17.0 M25.5 41.0 h17.0" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="34" cy="56.0" r="2.5" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><path d="M53.0 23.0 h26.0 v42.0 h-26.0 Z M79.0 23.0 l6.0 -5.0 h-26.0 l-6.0 5.0 M85.0 18.0 v42.0 l-6.0 5.0" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M57.5 30.0 h17.0 M57.5 35.5 h17.0 M57.5 41.0 h17.0" stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="66" cy="56.0" r="2.5" stroke="#1d3fa8" stroke-width="2.2" fill="none"/><text x="50" y="9" fill="#b32121" font-family="Ecriture, cursive" font-size="14" font-weight="700" text-anchor="middle"></text></g></svg><span>Précédent</span> Homelab n°2 : un petit SI défendu</a><a href="maquette-rioca.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 6 h48 v68 h-48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30 14 h40 v9 h-40 Z M30 27 h40 v9 h-40 Z M30 40 h40 v9 h-40 Z" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M36 18 v1 M42 18 v1 M36 31 v1 M42 31 v1" stroke="#b32121" stroke-width="3" fill="none"/><path d="M64 18 C82 24 84 40 64 45" stroke="#106a3e" stroke-width="2.4" fill="none"/></g></svg><span>Suivant</span> Maquette du réseau RIOCA</a></nav>
+<p class="signe">Maxime Forest. Je cherche une alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
+</main>
+<footer>
+<p>© 2026 Maxime Forest</p>
+</footer>
+<script src="../feuille/feuille.js?v=16"></script>
+</body>
+</html>

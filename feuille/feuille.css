@@ -121,6 +121,12 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tw:focus-visible,
 .projet h4 a:hover { color: var(--stylo); }
 .projet .quand { font-size: 17px; line-height: 23px; margin-top: 4px; }
 .projet summary, .veilles summary { font-size: 19px; line-height: 26px; }
+/* les quatre à lire en premier : deux par ligne, le résultat visible */
+.projets.devant { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 36px; }
+.devant .projet { padding-left: 120px; min-height: 100px; }
+.devant .projet > .petit-dessin { width: 106px; }
+.devant .projet h4, .devant .projet h4 a { font-size: 25px; line-height: 31px; }
+.obtenu { margin-top: 8px; }
 .projet .fichier { font-size: 17px; line-height: 26px; }
 .veilles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 16px; font-size: 18px; line-height: 27px; }
 .veilles .card:has(> details[open]) { grid-column: 1 / -1; font-size: 20px; line-height: 32px; }
@@ -375,9 +381,10 @@ footer a { display: inline-block; }
   #a-propos .corps, .comp, .cols, .certifs { grid-template-columns: minmax(0, 1fr); }
   .facts div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 12px; }
   .comp { gap: 18px; }
-  .projets, .veilles { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .projet { padding-left: 80px; min-height: 64px; }
-  .projet > .petit-dessin { width: 66px; }
+  .projets, .projets.devant, .veilles { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .projet, .devant .projet { padding-left: 80px; min-height: 64px; }
+  .projet > .petit-dessin, .devant .projet > .petit-dessin { width: 66px; }
+  .devant .projet h4, .devant .projet h4 a { font-size: 22px; line-height: 28px; }
   .projet .quand { margin-top: 0; }
   /* « En bref » : juste la flèche, au bout de la ligne */
   .projet h4, .projet .quand { padding-right: 44px; }

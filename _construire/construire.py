@@ -17,7 +17,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 15  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
+V = 16  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
@@ -113,7 +113,7 @@ def note(x, y, s, lien, sub=(), a='start', titre=None):
 
 LIENS = dict(superviz='superviz.html', proxy='proxy.html', hsrp='hsrp.html', glbp='glbp.html', infra='infra-site.html', archi='archisite.html', rioca='maquette-rioca.html',
              nas='nas-gpo.html', gpo='nas-gpo.html#partie-5', audit='audit-ad.html', x='radius-8021x.html', stp='spanning-tree.html',
-             lab='homelab.html', stage='#stage-pyroalliance', mac='mac-flooding.html', glpi='glpi.html', lab2='homelab-si.html', un='#premiere-annee')
+             lab='homelab.html', stage='#stage-pyroalliance', mac='mac-flooding.html', glpi='glpi.html', lab2='homelab-si.html', poche='sitedepoche.html', un='#premiere-annee')
 K = {k: v if v[0] == '#' else 'projets/' + v for k, v in LIENS.items()}
 
 g = ''.join([L(660,122,600,180),L(700,122,765,180),L(600,238,665,280),L(765,238,700,280),L(680,302,680,362),L(630,398,592,398),L(528,398,502,398),L(680,432,680,540),
@@ -126,8 +126,8 @@ nn = [note(845,168,'HSRP',K['hsrp'],'un 2e accès à Internet'),note(845,236,'GL
  note(1100,418,'GPO',K['gpo']),note(1163,418,'Audit AD',K['audit']),note(1318,418,'NAS',K['nas'],'en RAID 1','middle'),
  note(1240,500,'802.1X',K['x'],['le VLAN de','son service']),note(1018,585,'Spanning Tree',K['stp'],'des liens de secours'),
  note(1130,112,'Homelab',K['lab'],['un ancien PC','devenu serveur']),note(1290,185,'Stage',K['stage'],'Pyroalliance'),
- note(440,822,'MAC flooding',K['mac'],'sur un réseau de test'),note(700,822,'GLPI',K['glpi'],'un serveur dans Azure'),
- note(945,822,'Homelab n°2',K['lab2'],'un petit SI défendu'),note(1185,822,'1re année',K['un'],'8 projets')]
+ note(440,822,'MAC flooding',K['mac'],'sur un réseau de test'),note(650,822,'GLPI',K['glpi'],'un serveur dans Azure'),
+ note(845,822,'Homelab n°2',K['lab2'],'un petit SI défendu'),note(1045,822,'Site de Poche',K['poche'],'mes clients'),note(1245,822,'1re année',K['un'],'8 projets')]
 t = (T(680,100,'Internet',B,24,600,'middle')+T(1050,62,'Chez moi',B,21)+T(1275,62,'En entreprise',B,21)+T(1010,293,'2e étage',B,19)
  +T(1010,474,'1er étage',B,19)+T(1010,654,'Rez-de-chaussée',B,19)+T(440,742,'Schéma simplifié',B,18,400)+''.join(b for a,b in nn))
 PC = svg('stylo', (426,26,984,844), g+''.join(a for a,b in nn), t, 'class="dessin grand"')
@@ -138,9 +138,9 @@ g = ''.join([L(175,345,105,390),L(215,345,285,390),L(95,445,165,500),L(295,445,2
  P('M20 1166 C120 1160 260 1172 370 1164',B,2),tour(46,1262,.75),portable(238,1264,.5),P('M20 1330 C120 1324 260 1336 370 1328',B,2)])
 nn = [note(195,413,'HSRP',K['hsrp'],(),'middle'),note(195,457,'GLBP',K['glbp'],(),'middle'),note(22,590,'Infra-Site',K['infra']),note(278,665,'ArchiSite',K['archi']),note(20,715,'Maquette RIOCA',K['rioca']),note(284,776,'SUPERVIZ',K['superviz']),note(215,716,'Proxy',K['proxy']),
  note(20,965,'Spanning Tree',K['stp']),note(20,1015,'802.1X',K['x']),note(215,1090,'GPO',K['gpo'],(),'middle'),note(215,1138,'Audit AD',K['audit'],(),'middle'),note(335,1090,'NAS',K['nas'],(),'middle'),
- note(88,1254,'Homelab',K['lab'],['un ancien PC']),note(282,1254,'Stage',K['stage'],'Pyroalliance'),note(20,1370,'MAC flooding',K['mac']),note(215,1370,'GLPI',K['glpi']),note(20,1422,'Homelab n°2',K['lab2']),note(215,1422,'1re année',K['un'])]
+ note(88,1254,'Homelab',K['lab'],['un ancien PC']),note(282,1254,'Stage',K['stage'],'Pyroalliance'),note(20,1370,'MAC flooding',K['mac']),note(215,1370,'GLPI',K['glpi']),note(20,1422,'Homelab n°2',K['lab2']),note(215,1422,'Site de Poche',K['poche']),note(20,1474,'1re année',K['un'])]
 t = T(195,328,'Internet',B,20,600,'middle')+T(20,1198,'Chez moi',B,18)+T(212,1198,'En entreprise',B,18)+''.join(b for a,b in nn)
-TEL = svg('stylo-tel', (0,256,390,1186), g+''.join(a for a,b in nn), t, 'class="dessin petit"')
+TEL = svg('stylo-tel', (0,256,390,1238), g+''.join(a for a,b in nn), t, 'class="dessin petit"')
 
 
 def section(ident):
@@ -187,14 +187,22 @@ VIGNETTES = {'stage-pyroalliance': 'stage', 'projet-maquette': 'baie', 'projet-g
              'projet-nas-gpo': 'nas', 'projet-audit-ad': 'score', 'projet-proxy': 'proxy', 'projet-superviz': 'surveille', 'projet-nextcloud': 'cloud',
              'projet-web-ftp': 'transfert', 'projet-utilisateurs-ad': 'compte', 'projet-scripts-gpo': 'script', 'projet-calcul-ip': 'calcul',
              'projet-medicaments': 'medicament', 'projet-centrecall': 'casque', 'projet-serveur': 'composants', 'projet-homelab': 'serveur',
-             'projet-homelab-si': 'dmz', 'veille-exigences-messagerie': 'courrier-sur', 'veille-dmarc-france': 'france',
+             'projet-homelab-si': 'dmz', 'projet-sitedepoche': 'boutique', 'veille-exigences-messagerie': 'courrier-sur', 'veille-dmarc-france': 'france',
              'veille-rfc-9989': 'norme', 'veille-iot': 'camera', 'veille-black-basta': 'rancon', 'veille-edr-killer': 'aveugle'}
 
 # Projets : la liste complète, sous la maquette
 pj = section('projets')
 pj = re.sub(r'<p class="sub">.*?</p>\s*<p class="cote">.*?</p>', '', pj, flags=re.S)
 pj = re.sub(r'<article.*?</article>', projet, pj, flags=re.S)
-pj = re.sub(r'<div class="grid[^"]*">', '<div class="projets">', annees(pj))
+# Les quatre à lire en premier : sortis de leur année, leur résultat visible sans rien ouvrir
+AVANT = ''
+for i in ('audit-ad', 'superviz', 'proxy', 'homelab-si'):
+    un = re.search(rf'<article class="projet" id="projet-{i}">.*?</article>', pj, re.S)[0]
+    res = re.search(r'<p class="resultat"><b>Résultat :</b> (.*?)</p>', un, re.S)
+    pj = pj.replace(un, '')
+    AVANT += un.replace(res[0], '').replace('<details>', f'<p class="obtenu">{res[1][0].upper() + res[1][1:]}</p>\n<details>', 1) + '\n'
+pj = f'<div class="year"><h3>À lire en premier</h3><span>quatre projets</span></div>\n<div class="grid devant">{AVANT}</div>\n' + pj
+pj = re.sub(r'<div class="grid( devant)?[^"]*">', r'<div class="projets\1">', annees(pj))
 
 # À propos : le texte, les repères, puis le CV à déplier
 ap = section('a-propos')
@@ -253,7 +261,7 @@ ct = f'''<p>Vous avez une alternance à proposer, ou une question sur mon parcou
 </ul>'''
 
 
-RUB = {'a-propos': 'personne', 'projets': 'crayon', 'competences': 'engrenage', 'parcours': 'plan', 'certifications': 'certificat', 'veille': 'loupe', 'contact': 'courrier'}
+RUB = {'a-propos': 'etiquette', 'projets': 'crayon', 'competences': 'outils', 'parcours': 'plan', 'certifications': 'certificat', 'veille': 'loupe', 'contact': 'mot'}
 
 
 def plie(s, debut, noms):
@@ -429,7 +437,7 @@ def plier(corps, titre):
 
 
 # Le dessin d'une partie se choisit d'après son titre ; jamais deux fois le même sur une page.
-MOTS = [(r'^Dévier', 'routeur switch'), (r'^Alerter', 'alerte'), (r'^Surveiller', 'surveille'), (r'^Bloquer', 'interdit'), (r'^Choisir', 'choix'),
+MOTS = [(r'^Mettre un site', 'site'), (r'^Laisser entrer', 'badge cle'), (r'^Modifier sans', 'enonce crayon'), (r'^Dévier', 'routeur switch'), (r'^Alerter', 'alerte'), (r'^Surveiller', 'surveille'), (r'^Bloquer', 'interdit'), (r'^Choisir', 'choix'),
         (r'^Contexte|^Cadrer|^Besoins|^Le projet$|^Objectif', 'enonce personne crayon'), (r'principes|^Choix|Les choix|pourquoi ces choix', 'choix noeud'), (r'RAID', 'raid'), (r'Baie', 'baie cable'),
         (r'NAT', 'nat'), (r'VTP|VLAN', 'vlan'), (r'Routage|HSRP à GLBP', 'routeur'), (r'réseau local|ACL', 'filtre'), (r'[Pp]are-feu|segmentation', 'mur filtre'), (r'Switch', 'switch'),
         (r'mise en ligne', 'cloud'), (r'TLS|HTTPS|[Cc]ertificat', 'https certificat cle'), (r'Autorité', 'certificat'), (r'Docker|Kuma', 'conteneurs'), (r'carte graphique', 'carte'), (r'pilote', 'engrenage'),

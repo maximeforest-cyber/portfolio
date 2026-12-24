@@ -156,7 +156,7 @@ def proxy():
     textes += (etat(avec, S(425, 470, 'proxy', R, 23)) + etat((2,), S(20, 420, 'déviation', R, 21, 600, 'start') + S(20, 444, 'vers le proxy', R, 21, 600, 'start'))
                + etat((4,), S(358, 540, 'page de blocage', R, 20, 600, 'start')) + etat((0, 6), S(358, 540, 'site interdit', R, 20, 600, 'start')) + etat((0,), S(330, 200, 'site autorisé', V_, 20, 600, 'start'))
                + etat((3,), S(330, 200, 'HTTPS déchiffré', V_, 20, 600, 'start') + S(330, 224, 'au passage', V_, 20, 600, 'start'))
-               + etat((5,), S(300, 612, 'GPO : navigateurs', R, 20, 600, 'start') + S(300, 636, 'réglés', R, 20, 600, 'start')) + etat((6,), S(300, 636, 'rien de réglé', B, 20, 600, 'start')))
+               + etat((5,), S(300, 612, 'GPO : navigateurs', R, 20, 600, 'start') + S(300, 636, 'réglés', R, 20, 600, 'start')) + etat((6,), S(300, 636, 'proxy ignoré', B, 20, 600, 'start')))
     textes += S(245, 660, 'poste', B, 20)
     return h, traits, textes, [
         'Le poste ne règle rien : le switch cœur envoie son trafic web au proxy, qui laisse passer ou bloque.',
@@ -165,7 +165,7 @@ def proxy():
         'Le proxy déchiffre le HTTPS pour pouvoir le filtrer.',
         'Site interdit : le poste reçoit une page qui explique pourquoi.',
         'En plus de la déviation, une GPO règle les navigateurs.',
-        'Le test : un poste où rien n’est réglé est filtré quand même.',
+        'Le test : un programme qui ignore le proxy est filtré quand même.',
         'Le trafic du poste au proxy, puis à Internet.']
 
 
@@ -207,6 +207,14 @@ SCHEMAS['serveur'] = (430,
     S(16, 90, 'processeur', R, 20, 600, 'start') + S(16, 114, '2 cœurs', B, 19, 400, 'start') + S(16, 200, 'mémoire', R, 20, 600, 'start') + S(16, 224, '2 Go', B, 19, 400, 'start') + S(16, 332, 'disque', R, 20, 600, 'start') + S(16, 356, '250 Go', B, 19, 400, 'start')
     + S(400, 262, 'réseau', R, 20, 600, 'start') + S(400, 286, '1 Gb/s', B, 19, 400, 'start') + S(245, 414, 'HP ProLiant ML110 G6', B, 21),
     'Démonté, inventorié, remonté : il a redémarré.')
+
+SCHEMAS['sitedepoche'] = (460,
+    ''.join([nuage(292, 196, 1.62), tour(240, 212, .8), bonhomme(48, 66, 1.1), bonhomme(48, 320, 1.1),
+             fl(80, 84, 188, 176, V_, 3), P('M80 316 L112 292', R, 3), P('M138 272 L192 230', V_, 3) + P('M179 232 l14 -3 l-5 13', V_, 3), cadenas_(125, 282, .8, R),
+             L(276, 212, 334, 212), mis('base', 362, 210, .66), P('M362 250 V316', V_, 3) + P('M355 304 l7 13 l8 -12', V_, 3), mis('sauvegarde', 362, 354, .85)]),
+    S(48, 122, 'visiteur', B, 20) + S(48, 378, 'client', B, 20) + S(292, 84, 'Cloudflare', B, 23) + S(240, 160, 'le site', B, 20) + S(362, 172, 'la base', B, 20)
+    + S(134, 334, 'code par', R, 20, 600, 'start') + S(134, 358, 'e-mail', R, 20, 600, 'start') + S(362, 418, 'copie chaque lundi', V_, 20),
+    'Le visiteur lit le site. Le client doit prouver qui il est avant de le modifier, et la base est copiée chaque semaine.')
 
 # ------------------------------------------------ les deux homelabs
 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de Poche : héberger et protéger les sites de mes clients | Maxime Forest</title>
+<meta name="description" content="La partie technique de ma micro-entreprise Site de Poche : DNS, HTTPS et en-têtes de sécurité, espace de gestion protégé par un accès Zero Trust, journal, sauvegardes et restauration.">
+<meta name="author" content="Maxime Forest">
+<meta name="theme-color" content="#efe9df">
+<link rel="canonical" href="https://forestmaxime-pf.fr/projets/sitedepoche.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://forestmaxime-pf.fr/projets/sitedepoche.html">
+<meta property="og:title" content="Site de Poche : héberger et protéger les sites de mes clients | Maxime Forest">
+<meta property="og:description" content="La partie technique de ma micro-entreprise Site de Poche : DNS, HTTPS et en-têtes de sécurité, espace de gestion protégé par un accès Zero Trust, journal, sauvegardes et restauration.">
+<meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-sitedepoche.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Site de Poche : héberger et protéger les sites de mes clients, sur le portfolio de Maxime Forest">
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../#projet-sitedepoche">← Projets et stages</a></p>
+    <p class="kicker">Micro-entreprise · <b>depuis octobre 2026</b> · en service</p>
+    <h1>Site de Poche : héberger et protéger les sites de mes clients</h1>
+    <p class="lead">Depuis octobre 2026, je crée des sites pour les commerçants et artisans autour de Vernon. Cette page montre la partie qui touche à mon métier : le nom de domaine, l'hébergement, les accès et les sauvegardes.</p>
+    <dl class="facts"><div><dt>Contexte</dt><dd>Un client veut un site à son nom, et changer ses prix ou ses photos lui-même</dd></div><div><dt>Cadre</dt><dd>Ma micro-entreprise, en parallèle de la 2<sup>e</sup> année de BTS SIO</dd></div><div><dt>Matériel</dt><dd>Cloudflare : DNS, Workers, base D1, stockage R2, Access et envoi d'e-mails</dd></div><div><dt>Points clés</dt><dd>DNS, HTTPS, en-têtes de sécurité, Zero Trust, journal, sauvegarde et restauration</dd></div><div><dt>Résultat</dt><dd>Un espace de gestion en service chez un client depuis octobre 2026</dd></div></dl>
+    <ul class="tags"><li>Cloudflare</li><li>Zero Trust</li><li>DNS</li><li>HTTPS</li><li>Sauvegarde</li></ul>
+  </div>
+</div>
+
+<div class="report">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sommaire">
+      <p>Sommaire</p>
+      <ol><li><a href="#partie-1"><span>01</span>Mettre un site en ligne</a></li><li><a href="#partie-2"><span>02</span>Laisser entrer le client, et personne d'autre</a></li><li><a href="#partie-3"><span>03</span>Modifier sans tout casser</a></li><li><a href="#partie-4"><span>04</span>Sauvegarder et restaurer</a></li><li><a href="#partie-5"><span>05</span>Limites et suite</a></li></ol>
+    </nav>
+    <article>
+<div class="part" id="partie-1">
+<h2><span class="n">01</span>Mettre un site en ligne</h2>
+<p>Chaque client a son nom de domaine, enregistré au nom de sa société : s'il part, il le garde.</p><ul class="b"><li><b>Le DNS et l'hébergement</b> sont chez Cloudflare. Quand le client a déjà des e-mails sur un autre domaine, je n'y touche pas.</li><li><b>Le HTTPS</b> est imposé : le navigateur refuse de revenir en HTTP (HSTS).</li><li><b>Les en-têtes de sécurité</b> n'autorisent que les fichiers du site : un script venu d'ailleurs est refusé.</li></ul><p>Le code des sites est écrit avec l'aide d'une IA (Claude). Les réglages chez Cloudflare et la mise en ligne, c'est moi qui les fais.</p>
+</div>
+<div class="part" id="partie-2">
+<h2><span class="n">02</span>Laisser entrer le client, et personne d'autre</h2>
+<p>L'espace de gestion permet de modifier le site : c'est la porte la plus sensible. Il n'y a pas de mot de passe à voler. Le client reçoit par e-mail un code à usage unique, demandé par Cloudflare Access.</p><p>Le serveur ne fait pas confiance à cette seule porte. Il vérifie lui-même le jeton de connexion :</p><div class="tw"><table class="t"><thead><tr><th scope="col">On se présente avec</th><th scope="col">Résultat attendu et obtenu</th></tr></thead><tbody><tr><td>Aucun jeton</td><td>Refusé</td></tr><tr><td>Un jeton valable, mais une adresse e-mail non autorisée</td><td>Refusé</td></tr><tr><td>Un jeton expiré</td><td>Refusé</td></tr><tr><td>Un jeton signé par une autre clé, ou sans signature</td><td>Refusé</td></tr><tr><td>Les réglages d'accès oubliés</td><td>Tout est refusé</td></tr></tbody></table></div><p>Ces essais sont automatiques, avec de faux jetons : ils font partie des tests du projet.</p>
+</div>
+<div class="part" id="partie-3">
+<h2><span class="n">03</span>Modifier sans tout casser</h2>
+<p>Le client travaille sur un brouillon. Avant de publier, il voit la liste de ce qui change, et un prix qui bouge de plus de moitié doit être confirmé.</p><figure class="shot"><a href="img/sitedepoche-01.webp"><img src="img/sitedepoche-01.webp" alt="L'espace de gestion sur un restaurant fictif, La Table d'Élise : la fenêtre de publication montre l'ancien et le nouveau prix avant de confirmer." width="1110" height="990" loading="lazy"></a><figcaption><b>Fig. 1</b> L'espace de gestion, ici sur un restaurant fictif et sur mon ordinateur. Avant de publier, on relit ce qui change.</figcaption></figure><ul class="b"><li><b>Chaque publication est notée</b> dans un journal, avec sa date et son auteur. La base refuse qu'on l'efface.</li><li><b>On peut revenir</b> à une version précédente.</li><li><b>Les photos sont vérifiées</b> à l'arrivée, et leurs informations cachées, comme le lieu de prise de vue, sont retirées.</li><li><b>Le nombre d'envois est limité</b>, pour qu'un compte volé ne puisse pas tout remplir.</li></ul>
+</div>
+<div class="part" id="partie-4">
+<h2><span class="n">04</span>Sauvegarder et restaurer</h2>
+<p>Chaque lundi, la base est copiée automatiquement, et les 12 dernières copies sont gardées. Un script permet aussi d'en prendre une sur mon ordinateur.</p><p>Pour restaurer, un autre script contrôle d'abord que la copie est complète et qu'elle vient bien du bon site. Il garde l'état actuel, remplace la base, puis la relit ligne par ligne.</p>
+</div>
+<div class="part" id="partie-5">
+<h2><span class="n">05</span>Limites et suite</h2>
+<p>La restauration est essayée sur mon ordinateur, après une panne simulée. Elle n'a pas encore servi sur un vrai site.</p><ul class="b"><li><b>Tout repose sur Cloudflare</b> : si le service tombe, les sites aussi.</li><li><b>La surveillance</b> des sites est décrite dans <a href="homelab-etape-7.html">l'étape 7 de mon homelab</a> : une alerte arrive sur mon téléphone.</li><li><b>Le site de l'activité</b> : <a href="https://sitedepoche.fr/" rel="noopener">sitedepoche.fr</a>.</li></ul>
+</div>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="homelab-si.html"><span>Précédent</span>Homelab n°2 : un petit SI défendu</a><a class="next" href="maquette-rioca.html"><span>Suivant</span>Maquette du réseau RIOCA</a></nav>
+    </article>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="annee">2026</span> Maxime Forest</span>
+    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
+    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
+  </div>
+</footer>
+
+<script src="../script.js?v=12"></script>
+</body>
+</html>

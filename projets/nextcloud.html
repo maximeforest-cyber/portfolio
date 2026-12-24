@@ -17,10 +17,10 @@
 <meta property="og:title" content="Cloud interne sécurisé avec Nextcloud | Maxime Forest">
 <meta property="og:description" content="Compte rendu : déploiement et sécurisation d&#x27;un cloud interne Nextcloud sur Ubuntu Server (politique de mots de passe, chiffrement, double authentification).">
 <meta property="og:image" content="https://forestmaxime-pf.fr/favicon.png">
-<link rel="icon" type="image/png" href="../favicon.png?v=15">
+<link rel="icon" type="image/png" href="../favicon.png?v=16">
 <link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../feuille/feuille.css?v=15">
+<link rel="stylesheet" href="../feuille/feuille.css?v=16">
 </head>
 <body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -87,7 +87,7 @@
 <div class="texte"><p>L'application Nextcloud est installée sur un téléphone depuis l'App Store, pour matérialiser l'accès d'un utilisateur au service.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Application mobile</span> <small>(2 captures)</small><span class="vues"><img src="img/nextcloud-21.webp" width="413" height="899" alt="" loading="lazy"><img src="img/nextcloud-22.webp" width="414" height="900" alt="" loading="lazy"></span></summary><div class="depli"><div class="shots"><figure class="shot"><a href="img/nextcloud-21.webp"><img src="img/nextcloud-21.webp" alt="Fiche de l&#x27;application Nextcloud dans l&#x27;App Store." width="413" height="899" loading="lazy"></a><figcaption><b>Fig. 21</b> L'application dans l'App Store.</figcaption></figure><figure class="shot"><a href="img/nextcloud-22.webp"><img src="img/nextcloud-22.webp" alt="Écran de connexion à Nextcloud sur le téléphone, à l&#x27;adresse 172.18.70.5." width="414" height="900" loading="lazy"></a><figcaption><b>Fig. 22</b> Connexion au serveur depuis le téléphone.</figcaption></figure></div></div></details></div>
 </section>
 <section class="part" id="partie-8">
-<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M12 62 A38 38 0 0 1 88 62" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><path d="M12 62 h8 M88 62 h-8 M24 35 l5 5 M76 35 l-5 5 M50 24 v7" stroke="#1d3fa8" stroke-width="2.4" fill="none"/><path d="M50 62 L70 36" stroke="#b32121" stroke-width="3.4" fill="none"/><circle cx="50" cy="62" r="4" stroke="#b32121" stroke-width="3" fill="#fff"/></g></svg>
+<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M12 62 A38 38 0 0 1 88 62" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><path d="M12 62 h8 M88 62 h-8 M24 35 l5 5 M76 35 l-5 5 M50 24 v7" stroke="#1d3fa8" stroke-width="2.4" fill="none"/><path d="M50 62 L27 44" stroke="#106a3e" stroke-width="3.4" fill="none"/><circle cx="50" cy="62" r="4" stroke="#106a3e" stroke-width="3" fill="#fff"/></g></svg>
 <h2><span>8.</span> Fiche de configuration et tests</h2>
 <div class="texte"><details class="suite-partie"><summary>Lire cette partie<span class="vh"> : Fiche de configuration et tests</span> <small>(2 tableaux)</small></summary><div class="depli"><div class="tw"><table class="t"><thead><tr><th scope="col">Élément</th><th scope="col">Valeur</th></tr></thead><tbody><tr><td>Service</td><td>Nextcloud</td></tr><tr><td>Système du serveur</td><td>Ubuntu Server 24.04</td></tr><tr><td>Adresse IP statique</td><td>172.18.70.5</td></tr><tr><td>Nom interne</td><td>nextcloud.<wbr>centrecall.<wbr>local</td></tr><tr><td>Dossier d'installation</td><td>/<wbr>var/<wbr>www/<wbr>nextcloud</td></tr><tr><td>Base de données</td><td>MariaDB, base nextcloud</td></tr><tr><td>Double authentification</td><td>twofactor_<wbr>totp activé</td></tr></tbody></table></div><div class="tw"><table class="t"><thead><tr><th scope="col">N°</th><th scope="col">Cas de test</th><th scope="col">Étapes</th><th scope="col">Résultat attendu</th><th scope="col">Statut</th></tr></thead><tbody><tr><td>T1</td><td>Accès web</td><td>Saisir 172.18.70.5 dans le navigateur</td><td>Page de connexion visible</td><td>Fonctionnel</td></tr><tr><td>T2</td><td>Authentification et 2FA</td><td>Identifiants puis code TOTP</td><td>Connexion réussie</td><td>Fonctionnel</td></tr><tr><td>T3</td><td>Accès global au service</td><td>Tests d'utilisation de Nextcloud</td><td>Applications fonctionnelles</td><td>Fonctionnel</td></tr></tbody></table></div></div></details></div>
 </section>
@@ -103,6 +103,6 @@
 <footer>
 <p>© 2026 Maxime Forest</p>
 </footer>
-<script src="../feuille/feuille.js?v=15"></script>
+<script src="../feuille/feuille.js?v=16"></script>
 </body>
 </html>

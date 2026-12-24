@@ -2,7 +2,7 @@
 
 Elle sert deux fois : la ligne « Compétences du BTS » de chaque compte rendu (construire.py)
 et le tableau de synthèse officiel (tableau_e5.py). Une compétence n'est écrite que si la page la prouve.
-Le TP « MAC flooding » n'y est pas exprès : c'est un essai d'attaque, pas une réalisation pour une organisation.
+Le TP « MAC flooding » est laissé de côté volontairement : c'est un essai d'attaque, pas une réalisation pour une organisation.
 """
 
 # Les intitulés sont ceux du référentiel, dans l'ordre des colonnes du tableau.

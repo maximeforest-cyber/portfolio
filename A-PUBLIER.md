@@ -29,7 +29,7 @@ L'audit de l'Active Directory de notre maquette de BTS est terminé : le score d
 
 Nous l'avons fait en binôme, en trois audits : 85 le 12 novembre, 43 le 20 novembre, 30 le 4 décembre. L'objectif était de passer sous 59.
 
-Le compte rendu explique chaque correction, le test qui montre que rien n'est cassé, et ce qui reste à faire.
+Le compte rendu donne chaque correction avec son test, et ce qui reste à faire.
 
 ## 2026-12-24 : Un proxy transparent pour filtrer Internet
 
@@ -49,7 +49,7 @@ Personne n'a à régler son navigateur : le trafic web est dirigé vers un serve
 
 J'ai ajouté à mon portfolio le côté technique de ma micro-entreprise, Site de Poche.
 
-Le site d'un client est hébergé chez Cloudflare, avec un espace de gestion protégé par un code reçu par e-mail et une copie de sauvegarde chaque lundi. La page dit aussi les limites de ce que j'ai mis en place.
+Le site d'un client est hébergé chez Cloudflare, avec un espace de gestion protégé par un code reçu par e-mail et une copie de la base chaque lundi. La page dit aussi les limites de ce que j'ai mis en place.
 
 ## 2026-12-24 : Une animation d'entrée : un bureau, puis mon cahier s'ouvre
 

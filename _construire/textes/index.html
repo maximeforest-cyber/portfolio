@@ -68,7 +68,7 @@
         <p class="kicker">BTS SIO · option SISR · <b>Vernon</b></p>
         <h1>Maxime Forest</h1>
         <p class="lead">Systèmes, réseaux et <u>cybersécurité</u></p>
-        <p class="note">Je recherche une <strong>alternance en cybersécurité à partir de septembre 2027</strong>. Prochain stage : Pyroalliance (groupe ArianeGroup), de janvier à février 2027.</p>
+        <p class="note">Je cherche une <strong>alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027</strong>. Prochain stage : Pyroalliance (groupe ArianeGroup), de janvier à février 2027.</p>
         <div class="actions">
           <a class="btn main" href="#contact">Me contacter</a>
           <a class="btn" href="#cv">Mon CV</a>
@@ -209,12 +209,14 @@
         <p>Après une année de classe préparatoire intégrée à l'ESIEE Paris, où j'ai découvert la programmation, j'ai choisi le BTS SIO option SISR pour me spécialiser dans l'administration des systèmes et des réseaux.</p>
         <p>En formation comme en stage, j'aime comprendre comment une infrastructure fonctionne, la mettre en place proprement, puis la tester pour être sûr qu'elle marche vraiment. Mon stage au service informatique de Pyroalliance, dans un environnement à fortes exigences de sécurité, a confirmé mon envie de m'orienter vers la cybersécurité.</p>
         <p>Je souhaite poursuivre en Bachelor puis en Master spécialisé en cybersécurité, en alternance.</p>
+        <p>Ce site a été fait avec l'aide d'une IA (Claude).</p>
       </div>
       <dl class="facts">
         <div><dt>Formation</dt><dd>BTS SIO option SISR, 2<sup>e</sup> année</dd></div>
-        <div><dt>Lieu</dt><dd>Vernon (Eure), mobile en Île-de-France</dd></div>
+        <div><dt>Lieu</dt><dd>Vernon (Eure), mobile en Île-de-France, permis B et véhicule</dd></div>
         <div><dt>Langues</dt><dd>Français natif, anglais très bon niveau</dd></div>
-        <div><dt>Recherche</dt><dd>Alternance en cybersécurité, sept. 2027</dd></div>
+        <div><dt>Recherche</dt><dd>Alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027</dd></div>
+        <div><dt>Prochain stage</dt><dd>Pyroalliance (groupe ArianeGroup), du 4 janvier au 19 février 2027</dd></div>
       </dl>
     </div>
     <div class="grid">
@@ -850,33 +852,6 @@
         <ul class="tags"><li>KVM / libvirt</li><li>OPNsense</li><li>Segmentation</li><li>Essais automatisés</li></ul>
       </article>
 
-      <article class="card project wide" id="projet-portfolio">
-        <p class="meta">Projet personnel · octobre 2026</p>
-        <h3>Ce portfolio : hébergement et sécurité</h3>
-        <p>Site statique hébergé sur GitHub Pages et placé derrière Cloudflare, conçu et sécurisé avec l'assistance d'une IA (Claude). Les mesures en place sont publiques et vérifiables par tout visiteur.</p>
-        <details>
-          <summary>Voir la fiche</summary>
-          <div class="fiche">
-            <h4>Contexte</h4>
-            <p>Remplacer un site Wix par un site statique, sans base de données, sans compte utilisateur et sans dépendance externe, puis le durcir comme un service exposé sur Internet. Ce travail a été mené avec l'assistance d'une IA : il sert de vitrine à mes projets d'études, je ne le présente pas comme une compétence acquise.</p>
-            <h4>Mesures en place</h4>
-            <ul>
-              <li>HTTPS imposé : redirection, HSTS d'un an et TLS 1.2 au minimum</li>
-              <li>Politique de sécurité du contenu (CSP) en liste blanche : aucun script ni style en ligne, aucune ressource externe</li>
-              <li>Protection contre l'affichage dans un cadre (clickjacking) et contre la détection automatique du type des fichiers</li>
-              <li>Cloudflare en reverse proxy pour envoyer ces en-têtes, réglé pour ne rien modifier dans les pages</li>
-              <li>Zone DNS signée avec DNSSEC</li>
-              <li>Domaine protégé contre l'usurpation d'adresse e-mail : SPF et DMARC en rejet strict</li>
-              <li>Comptes d'administration protégés par double authentification</li>
-              <li>Aucun cookie, aucun traceur</li>
-            </ul>
-            <h4>Vérifier</h4>
-            <p>Le <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=forestmaxime-pf.fr" rel="noopener">test Mozilla Observatory</a> contrôle les en-têtes de sécurité (note A+), et le <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">code source</a> du site est public.</p>
-          </div>
-        </details>
-        <ul class="tags"><li>GitHub Pages</li><li>Cloudflare</li><li>HTTPS et HSTS</li><li>CSP</li><li>DNSSEC</li><li>SPF et DMARC</li></ul>
-      </article>
-
     </div>
   </div>
 </section>
@@ -1385,7 +1360,7 @@
 <section id="contact">
   <div class="wrap">
     <div class="folio"><span class="n" aria-hidden="true">07</span><div><p class="host">fw-contact · 10.0.10.1</p><h2>Contact</h2></div></div>
-    <p class="sub">Vous avez un stage ou une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
+    <p class="sub">Vous avez une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
     <table class="rules">
       <caption># Matrice des flux : pour me joindre</caption>
       <thead>
@@ -1411,8 +1386,6 @@
 <footer>
   <div class="wrap">
     <span>© <span id="annee">2026</span> Maxime Forest</span>
-    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
-    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
   </div>
 </footer>
 

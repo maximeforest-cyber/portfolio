@@ -48,7 +48,7 @@
 <header class="moi">
 <h1>Maxime Forest</h1>
 <p>Étudiant en BTS SIO option SISR à Vernon.</p>
-<p class="cherche">Je recherche une alternance en cybersécurité à partir de septembre 2027.</p>
+<p class="cherche">Je cherche une alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027.</p>
 <ul class="joindre-vite">
 <li><a href="cv-maxime-forest.pdf">CV</a></li><li><a href="mailto:maxime.foresttt@gmail.com">E-mail</a></li><li><a href="https://www.linkedin.com/in/maxime-forest-cyber" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/maximeforest-cyber" rel="noopener">GitHub</a></li>
 </ul>
@@ -78,12 +78,14 @@
 <p>Après une année de classe préparatoire intégrée à l'ESIEE Paris, où j'ai découvert la programmation, j'ai choisi le BTS SIO option SISR pour me spécialiser dans l'administration des systèmes et des réseaux.</p>
 <p>En formation comme en stage, j'aime comprendre comment une infrastructure fonctionne, la mettre en place proprement, puis la tester pour être sûr qu'elle marche vraiment. Mon stage au service informatique de Pyroalliance, dans un environnement à fortes exigences de sécurité, a confirmé mon envie de m'orienter vers la cybersécurité.</p>
 <p>Je souhaite poursuivre en Bachelor puis en Master spécialisé en cybersécurité, en alternance.</p>
+<p>Ce site a été fait avec l'aide d'une IA (Claude).</p>
 </div>
 <dl class="facts">
 <div><dt>Formation</dt><dd>BTS SIO option SISR, 2<sup>e</sup> année</dd></div>
-<div><dt>Lieu</dt><dd>Vernon (Eure), mobile en Île-de-France</dd></div>
+<div><dt>Lieu</dt><dd>Vernon (Eure), mobile en Île-de-France, permis B et véhicule</dd></div>
 <div><dt>Langues</dt><dd>Français natif, anglais très bon niveau</dd></div>
-<div><dt>Recherche</dt><dd>Alternance en cybersécurité, sept. 2027</dd></div>
+<div><dt>Recherche</dt><dd>Alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027</dd></div>
+<div><dt>Prochain stage</dt><dd>Pyroalliance (groupe ArianeGroup), du 4 janvier au 19 février 2027</dd></div>
 </dl><details class="mon-cv" id="cv"><summary>Consulter le CV</summary><div class="cv">
 <div class="cv-tete">
 <div>
@@ -520,28 +522,6 @@
 <h5>La suite</h5>
 <p>Active Directory mesuré avec PingCastle avant et après durcissement, détection avec Wazuh, puis des faiblesses classiques rejouées dans le labo pour vérifier qu'elles sont détectées et corrigées.</p>
 <p class="outils"><b>Outils et notions :</b> KVM / libvirt, OPNsense, Segmentation, Essais automatisés</p></div></details>
-</article>
-<article class="projet" id="projet-portfolio">
-<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 12 h80 v56 h-80 Z M10 27 h80" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M32 19.5 h48" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M17.12 18.36 v-2.88 a2.88 2.88 0 0 1 5.76 0 v2.88" stroke="#106a3e" stroke-width="2.6" fill="none"/><path d="M15.2 18.36 h9.6 v7.36 h-9.6 Z" stroke="#106a3e" stroke-width="2.6" fill="#fff"/><circle cx="20" cy="21.24" r="0.96" stroke="#106a3e" stroke-width="2.2" fill="none"/><path d="M20 22.2 v1.6" stroke="#106a3e" stroke-width="2.4" fill="none"/><path d="M41.45 44.1 v-8.54 a8.54 8.54 0 0 1 17.09 0 v8.54" stroke="#106a3e" stroke-width="2.6" fill="none"/><path d="M35.75 44.1 h28.5 v21.84 h-28.5 Z" stroke="#106a3e" stroke-width="2.6" fill="#fff"/><circle cx="50" cy="52.65" r="2.84" stroke="#106a3e" stroke-width="2.2" fill="none"/><path d="M50 55.5 v4.75" stroke="#106a3e" stroke-width="2.4" fill="none"/></g></svg>
-<h4>Ce portfolio : hébergement et sécurité</h4>
-<p class="quand">Projet personnel, octobre 2026</p>
-<details><summary>En bref<span class="vh"> : Ce portfolio : hébergement et sécurité</span></summary><div class="fiche"><p>Site statique hébergé sur GitHub Pages et placé derrière Cloudflare, conçu et sécurisé avec l'assistance d'une IA (Claude). Les mesures en place sont publiques et vérifiables par tout visiteur.</p>
-<h5>Contexte</h5>
-<p>Remplacer un site Wix par un site statique, sans base de données, sans compte utilisateur et sans dépendance externe, puis le durcir comme un service exposé sur Internet. Ce travail a été mené avec l'assistance d'une IA : il sert de vitrine à mes projets d'études, je ne le présente pas comme une compétence acquise.</p>
-<h5>Mesures en place</h5>
-<ul>
-<li>HTTPS imposé : redirection, HSTS d'un an et TLS 1.2 au minimum</li>
-<li>Politique de sécurité du contenu (CSP) en liste blanche : aucun script ni style en ligne, aucune ressource externe</li>
-<li>Protection contre l'affichage dans un cadre (clickjacking) et contre la détection automatique du type des fichiers</li>
-<li>Cloudflare en reverse proxy pour envoyer ces en-têtes, réglé pour ne rien modifier dans les pages</li>
-<li>Zone DNS signée avec DNSSEC</li>
-<li>Domaine protégé contre l'usurpation d'adresse e-mail : SPF et DMARC en rejet strict</li>
-<li>Comptes d'administration protégés par double authentification</li>
-<li>Aucun cookie, aucun traceur</li>
-</ul>
-<h5>Vérifier</h5>
-<p>Le <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=forestmaxime-pf.fr" rel="noopener">test Mozilla Observatory</a> contrôle les en-têtes de sécurité (note A+), et le <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">code source</a> du site est public.</p>
-<p class="outils"><b>Outils et notions :</b> GitHub Pages, Cloudflare, HTTPS et HSTS, CSP, DNSSEC, SPF et DMARC</p></div></details>
 </article>
 </div>
 
@@ -1043,7 +1023,7 @@
 <section class="rub" id="contact">
 <h2>Contact<svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M15.0 19.5 h70.0 v45.0 h-70.0 Z M15.0 19.5 l35.0 27.5 l35.0 -27.5" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/></g></svg></h2>
 <div class="corps">
-<p>Vous avez un stage ou une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
+<p>Vous avez une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
 <ul class="joindre">
 <li><span>E-mail</span> <a href="mailto:maxime.foresttt@gmail.com">maxime.foresttt@gmail.com</a></li>
 <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/maxime-forest-cyber" rel="noopener">linkedin.com/in/maxime-forest-cyber</a></li>
@@ -1054,8 +1034,6 @@
 </main>
 <footer>
 <p>© 2026 Maxime Forest</p>
-<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
-<p><a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a></p>
 </footer>
 <script src="feuille/feuille.js?v=15"></script>
 </body>

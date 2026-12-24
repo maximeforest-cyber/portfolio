@@ -22,6 +22,7 @@ VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
 GH = 'https://github.com/maximeforest-cyber'
+CHERCHE = "Je cherche une alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027."
 
 
 def insec(h):
@@ -74,8 +75,6 @@ def tete(src, base, source):
 
 pied = lambda base: f'''<footer>
 <p>© 2026 Maxime Forest</p>
-<p>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</p>
-<p><a href="{GH}/portfolio" rel="noopener">Code source</a></p>
 </footer>
 <script src="{base}feuille/feuille.js?v={V}"></script>
 </body>
@@ -188,7 +187,7 @@ VIGNETTES = {'stage-pyroalliance': 'stage', 'projet-maquette': 'baie', 'projet-g
              'projet-nas-gpo': 'nas', 'projet-audit-ad': 'score', 'projet-proxy': 'proxy', 'projet-superviz': 'surveille', 'projet-nextcloud': 'cloud',
              'projet-web-ftp': 'transfert', 'projet-utilisateurs-ad': 'compte', 'projet-scripts-gpo': 'script', 'projet-calcul-ip': 'calcul',
              'projet-medicaments': 'medicament', 'projet-centrecall': 'casque', 'projet-serveur': 'composants', 'projet-homelab': 'serveur',
-             'projet-homelab-si': 'dmz', 'projet-portfolio': 'https', 'veille-exigences-messagerie': 'courrier-sur', 'veille-dmarc-france': 'france',
+             'projet-homelab-si': 'dmz', 'veille-exigences-messagerie': 'courrier-sur', 'veille-dmarc-france': 'france',
              'veille-rfc-9989': 'norme', 'veille-iot': 'camera', 'veille-black-basta': 'rancon', 'veille-edr-killer': 'aveugle'}
 
 # Projets : la liste complète, sous la maquette
@@ -246,7 +245,7 @@ ve, n = re.subn(r'( J.ai choisi ce thème.*?)</p>\s*(<p>Ma méthode.*?</p>)', r'
 assert n == 1
 ce = ce.replace('class="grid g2"', 'class="certifs"')
 
-ct = f'''<p>Vous avez un stage ou une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
+ct = f'''<p>Vous avez une alternance à proposer, ou une question sur mon parcours ? Écrivez-moi, je réponds rapidement.</p>
 <ul class="joindre">
 <li><span>E-mail</span> <a href="mailto:{MAIL}">{MAIL}</a></li>
 <li><span>LinkedIn</span> <a href="{LI}" rel="noopener">linkedin.com/in/maxime-forest-cyber</a></li>
@@ -287,7 +286,7 @@ page = tete(ACCUEIL, '', 'index.html').replace('<link rel="stylesheet"', ENTREE 
 <header class="moi">
 <h1>Maxime Forest</h1>
 <p>Étudiant en BTS SIO option SISR à Vernon.</p>
-<p class="cherche">Je recherche une alternance en cybersécurité à partir de septembre 2027.</p>
+<p class="cherche">{CHERCHE}</p>
 <ul class="joindre-vite">
 <li><a href="cv-maxime-forest.pdf">CV</a></li><li><a href="mailto:{MAIL}">E-mail</a></li><li><a href="{LI}" rel="noopener">LinkedIn</a></li><li><a href="{GH}" rel="noopener">GitHub</a></li>
 </ul>
@@ -551,7 +550,7 @@ def compte_rendu(nom):
 <article class="suite-cr">
 {parties}</article>
 <nav class="pager" aria-label="Autres comptes rendus">{pager}</nav>
-<p class="signe">Maxime Forest. Je recherche une alternance en cybersécurité à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:{MAIL}">M'écrire</a></p>
+<p class="signe">Maxime Forest. {CHERCHE} <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:{MAIL}">M'écrire</a></p>
 </main>
 """ + pied('../')
     page = page.replace('href="../index.html', 'href="../')

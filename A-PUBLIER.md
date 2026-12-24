@@ -13,14 +13,14 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | 02/02/2027 | Audit Active Directory |
 | 09/02/2027 | 802.1X et RADIUS |
 | 16/02/2027 | Serveur NAS et GPO |
-| 23/02/2027 | Homelab n°2, étape 2 |
+| 23/02/2027 | Homelab, étape 10 |
 | 02/03/2027 | Veille : la nouvelle norme DMARC |
 | 09/03/2027 | Proxy transparent |
-| 16/03/2027 | Homelab, étape 10 |
+| 16/03/2027 | Homelab n°2, étape 2 |
 | 23/03/2027 | MAC flooding |
 | 30/03/2027 | Spanning Tree |
 
-Une nouveauté qui passe devant décale un post, ou sort le jeudi de la même semaine. Le soir vers 18 h 30 : le lancement du homelab, posté vers 22-23 h, a fait 80 à 90 impressions, le post Cato de 9 h seulement 4.
+Une nouveauté qui passe devant décale un post, ou sort le jeudi de la même semaine. Le soir vers 18 h 30 : le lancement du homelab, posté vers 22-23 h, a fait 114 impressions au 24/12/2026, le post Cato de 9 h seulement 14. Les vues des 15 posts déjà sortis sont dans `~/linkedin-posts/MESURES.md`.
 
 ## 2026-12-24 : Audit Active Directory : de 85 à 30 sur 100
 
@@ -254,7 +254,7 @@ Le moment le plus utile a été un test qui aurait dû échouer : la base de don
 
 ## 2026-11-20 : Homelab n°2, étape 2 : le pare-feu et la segmentation
 
-- Statut : gardé, réécrit et prévu le 23/02/2027
+- Statut : gardé, réécrit et prévu le 16/03/2027
 - Lien : https://forestmaxime-pf.fr/projets/homelab-si-etape-2.html
 - Image proposée : projets/img/homelab-si-etape-2-09.webp (la Freebox bloquée depuis les 3 zones, adresse publique masquée)
 
@@ -266,7 +266,7 @@ Ces essais ont confirmé un vrai trou : la règle « internet = tout sauf les r�
 
 ## 2026-11-20 : Homelab n°2 : un petit SI segmenté, défendu et supervisé (lancement et étape 1)
 
-- Statut : fusionné dans l'étape 2 (23/02), ne pas publier seul
+- Statut : fusionné dans l'étape 2 (16/03), ne pas publier seul
 - Lien : https://forestmaxime-pf.fr/projets/homelab-si.html
 - Image proposée : projets/img/apercu-homelab-si.jpg (ou projets/img/homelab-si-etape-1-02.webp : la VM de test, 25,5 Mo occupés pour 20 Go annoncés)
 
@@ -359,7 +359,7 @@ Chaque case numérotée mène à la fiche de l'étape qui la met en place : 10 �
 
 ## 2026-10-30 : Homelab, étape 10 : des services dans Docker, avec un vrai certificat
 
-- Statut : gardé, réécrit et prévu le 16/03/2027
+- Statut : gardé, réécrit et prévu le 23/02/2027
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-10.html
 - Image proposée : projets/img/homelab-etape-10-12.webp
 

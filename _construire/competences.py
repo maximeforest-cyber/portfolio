@@ -40,7 +40,7 @@ FORMATION = [
     ('infra-site', 'Infra-Site : DMZ, pare-feu et routage', '09/26 au 10/26',
      {'patrimoine': 'sauvegarde automatique des configurations', 'projet': 'Gantt, Trello et écarts expliqués', 'service': 'tests de chaque accès'}),
     ('maquette-rioca', 'Maquette du réseau RIOCA : réseau local et Windows', '09/26',
-     {'patrimoine': 'sauvegarde des configurations', 'service': 'réseau et domaine mis en service'}),
+     {'patrimoine': 'sauvegarde des configurations', 'projet': 'une carte Trello par étape de la mission', 'service': 'réseau et domaine mis en service'}),
     ('nextcloud', 'Cloud interne avec Nextcloud', '03/25',
      {'service': "installation, tests et application mobile"}),
     ('intranet-web-ftp', 'Intranet web et FTP à accès restreints', '02/25 au 03/25',

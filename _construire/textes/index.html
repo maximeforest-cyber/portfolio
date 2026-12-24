@@ -640,24 +640,27 @@
       </article>
 
       <article class="card project" id="projet-proxy">
-        <p class="meta">Travaux pratiques · en cours</p>
+        <p class="meta">Travaux pratiques</p>
         <h3>Accès Internet sécurisé par un proxy transparent</h3>
-        <p>Un proxy pour les postes de RIOCA, invisible pour les utilisateurs : cache des pages web, listes blanches et noires, page de blocage personnalisée, réglages des navigateurs déployés par GPO.</p>
+        <p>Un proxy pour les postes de RIOCA, invisible pour les utilisateurs : cache des pages web, sites interdits bloqués avec une page qui explique pourquoi, même en HTTPS.</p>
         <details>
           <summary>Voir la fiche</summary>
           <div class="fiche">
             <h4>Contexte</h4>
             <p>RIOCA veut accélérer et contrôler l'accès à Internet de ses postes, sans que personne ait à régler son navigateur.</p>
-            <h4>En cours</h4>
+            <h4>Ce que nous avons mis en place</h4>
             <ul>
-              <li>Comparaison de solutions et choix argumenté</li>
-              <li>Proxy transparent avec cache, sur une machine virtuelle du VLAN des serveurs</li>
-              <li>Filtrage par listes blanches et noires, page de blocage avec le contact du service informatique</li>
-              <li>GPO et modèles ADMX pour Chrome et Firefox, puis tests de validation</li>
+              <li>Comparaison de trois solutions, puis Squid et SquidGuard sur une machine virtuelle Debian</li>
+              <li>Déviation du trafic web vers le proxy par le switch cœur (route-map)</li>
+              <li>Filtrage par catégories, listes noire et blanche, et déchiffrement HTTPS avec l'autorité de certification de RIOCA</li>
+              <li>GPO pour Edge, Chrome et Firefox</li>
             </ul>
+            <h4>Résultat</h4>
+            <p>Les 9 tests sont réussis : un poste où rien n'est réglé est filtré lui aussi.</p>
           </div>
         </details>
-        <ul class="tags"><li>Proxy</li><li>Filtrage web</li><li>GPO</li></ul>
+        <a class="doc" href="projets/proxy.html">Lire le compte rendu</a>
+        <ul class="tags"><li>Squid</li><li>Proxy</li><li>Filtrage web</li><li>GPO</li></ul>
       </article>
 
       <article class="card project" id="projet-superviz">
@@ -668,16 +671,20 @@
           <summary>Voir la fiche</summary>
           <div class="fiche">
             <h4>Mon rôle</h4>
-            <p>Je suis chef de projet, en binôme. J'ai découpé le projet en 30 tâches réparties sur quatre séances, fait le diagramme de Gantt et préparé le tableau de suivi, avec une carte par tâche. La mise en production a eu lieu le 15 décembre 2026. La documentation technique reste à finaliser.</p>
+            <p>J'étais chef de projet, en binôme. J'ai découpé le projet en 30 tâches réparties sur quatre séances, fait le diagramme de Gantt et préparé le tableau de suivi, avec une carte par tâche.</p>
             <h4>Ce que nous avons mis en place</h4>
             <ul>
-              <li>Analyse : comparatif des solutions, prérequis (heure synchronisée par NTP, noms DNS), matrice des flux à ouvrir sur le pare-feu</li>
-              <li>Installation et sécurisation de Zabbix sur une machine virtuelle Debian, agents Linux et Windows chiffrés par clé partagée (PSK)</li>
-              <li>SNMPv3 sur les équipements Cisco et le pare-feu Zyxel, seuils d'alerte et alertes par e-mail, vérifiées sur des e-mails réellement reçus</li>
-              <li>Sauvegarde automatique chaque jour ouvré, avec une copie hors de la machine virtuelle, et une restauration de la base réussie le 15 décembre, dans une base de test</li>
+              <li>Comparaison de trois outils et matrice des flux à ouvrir sur le pare-feu</li>
+              <li>Zabbix sur une machine virtuelle Debian, agents Linux et Windows chiffrés par clé partagée (PSK)</li>
+              <li>SNMPv3 sur les équipements Cisco, le pare-feu Zyxel et le NAS</li>
+              <li>Seuils, alertes par e-mail et carte de l'infrastructure</li>
+              <li>Sauvegarde automatique chaque jour ouvré, avec une copie hors de la machine virtuelle</li>
             </ul>
+            <h4>Résultat</h4>
+            <p>En production depuis le 15 décembre 2026 : 19 équipements suivis, 67 e-mails d'alerte vérifiés et une restauration réussie dans une base de test.</p>
           </div>
         </details>
+        <a class="doc" href="projets/superviz.html">Lire le compte rendu</a>
         <ul class="tags"><li>Zabbix</li><li>Supervision</li><li>SNMPv3</li><li>Gestion de projet</li></ul>
       </article>
 

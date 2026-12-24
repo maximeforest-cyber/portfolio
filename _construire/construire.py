@@ -111,7 +111,7 @@ def note(x, y, s, lien, sub=(), a='start', titre=None):
     return SOU(X, y + 9, w), f'<a href="{lien}"{nom}><rect class="zone" x="{X2-8:.0f}" y="{y-28}" width="{W2+16:.0f}" height="{haut}"/>{rond}{textes}</a>'
 
 
-LIENS = dict(hsrp='hsrp.html', glbp='glbp.html', infra='infra-site.html', archi='archisite.html', rioca='maquette-rioca.html',
+LIENS = dict(superviz='superviz.html', proxy='proxy.html', hsrp='hsrp.html', glbp='glbp.html', infra='infra-site.html', archi='archisite.html', rioca='maquette-rioca.html',
              nas='nas-gpo.html', gpo='nas-gpo.html#partie-5', audit='audit-ad.html', x='radius-8021x.html', stp='spanning-tree.html',
              lab='homelab.html', stage='#stage-pyroalliance', mac='mac-flooding.html', glpi='glpi.html', lab2='homelab-si.html', un='#premiere-annee')
 K = {k: v if v[0] == '#' else 'projets/' + v for k, v in LIENS.items()}
@@ -122,7 +122,7 @@ g = ''.join([L(660,122,600,180),L(700,122,765,180),L(600,238,665,280),L(765,238,
  nuage(680,92),routeur(595,210,.9),routeur(770,210,.9),switch(680,292,.62),mur(680,397),switch(560,400,.52),tour(475,398,.85),switch(680,572,1.15),
  switch(1000,332,.88),switch(1000,512,.88),switch(1000,692,.88),tour(1150,330,.9),nas(1300,328,.9),pc(1185,512,.85),pc(1185,692,.85),tour(1085,125,.85),portable(1325,120,.75),P('M440 772 C640 760 1000 778 1395 765',B,2)])
 nn = [note(845,168,'HSRP',K['hsrp'],'un 2e accès à Internet'),note(845,236,'GLBP',K['glbp'],'deux PC, deux routeurs'),note(745,385,'Infra-Site',K['infra'],'DMZ, pare-feu'),
- note(440,478,'ArchiSite',K['archi'],'le site en HTTPS'),note(590,645,'Maquette RIOCA',K['rioca'],'VLAN, DHCP, domaine'),
+ note(440,478,'ArchiSite',K['archi'],'le site en HTTPS'),note(590,645,'Maquette RIOCA',K['rioca'],'VLAN, DHCP, domaine'),note(440,592,'SUPERVIZ',K['superviz'],'19 équipements'),note(702,492,'Proxy',K['proxy']),
  note(1100,418,'GPO',K['gpo']),note(1163,418,'Audit AD',K['audit']),note(1318,418,'NAS',K['nas'],'en RAID 1','middle'),
  note(1240,500,'802.1X',K['x'],['le VLAN de','son service']),note(1018,585,'Spanning Tree',K['stp'],'des liens de secours'),
  note(1130,112,'Homelab',K['lab'],['un ancien PC','devenu serveur']),note(1290,185,'Stage',K['stage'],'Pyroalliance'),
@@ -136,7 +136,7 @@ g = ''.join([L(175,345,105,390),L(215,345,285,390),L(95,445,165,500),L(295,445,2
  L(140,790,85,880),D(155,792,102,880),L(188,792,188,880),D(203,792,203,880),L(245,790,305,880),D(262,788,322,880),D(112,900,150,900),D(236,900,272,900),L(310,920,225,985),L(322,920,335,1001),
  nuage(195,320,.8),routeur(85,420,.85),routeur(305,420,.85),switch(195,510,.55),mur(195,592,.95),switch(283,592,.36),tour(340,592,.7),switch(195,770,1.05),switch(70,900,.62),switch(193,900,.62),switch(314,900,.62),tour(215,1025,.8),nas(335,1022,.75),
  P('M20 1166 C120 1160 260 1172 370 1164',B,2),tour(46,1262,.75),portable(238,1264,.5),P('M20 1330 C120 1324 260 1336 370 1328',B,2)])
-nn = [note(195,413,'HSRP',K['hsrp'],(),'middle'),note(195,457,'GLBP',K['glbp'],(),'middle'),note(22,590,'Infra-Site',K['infra']),note(278,665,'ArchiSite',K['archi']),note(20,715,'Maquette RIOCA',K['rioca']),
+nn = [note(195,413,'HSRP',K['hsrp'],(),'middle'),note(195,457,'GLBP',K['glbp'],(),'middle'),note(22,590,'Infra-Site',K['infra']),note(278,665,'ArchiSite',K['archi']),note(20,715,'Maquette RIOCA',K['rioca']),note(284,776,'SUPERVIZ',K['superviz']),note(215,716,'Proxy',K['proxy']),
  note(20,965,'Spanning Tree',K['stp']),note(20,1015,'802.1X',K['x']),note(215,1090,'GPO',K['gpo'],(),'middle'),note(215,1138,'Audit AD',K['audit'],(),'middle'),note(335,1090,'NAS',K['nas'],(),'middle'),
  note(88,1254,'Homelab',K['lab'],['un ancien PC']),note(282,1254,'Stage',K['stage'],'Pyroalliance'),note(20,1370,'MAC flooding',K['mac']),note(215,1370,'GLPI',K['glpi']),note(20,1422,'Homelab n°2',K['lab2']),note(215,1422,'1re année',K['un'])]
 t = T(195,328,'Internet',B,20,600,'middle')+T(20,1198,'Chez moi',B,18)+T(212,1198,'En entreprise',B,18)+''.join(b for a,b in nn)
@@ -429,7 +429,8 @@ def plier(corps, titre):
 
 
 # Le dessin d'une partie se choisit d'après son titre ; jamais deux fois le même sur une page.
-MOTS = [(r'^Contexte|^Cadrer|^Besoins|^Le projet$|^Objectif', 'enonce personne crayon'), (r'principes|^Choix|Les choix|pourquoi ces choix', 'choix noeud'), (r'RAID', 'raid'), (r'Baie', 'baie cable'),
+MOTS = [(r'^Dévier', 'routeur switch'), (r'^Alerter', 'alerte'), (r'^Surveiller', 'surveille'), (r'^Bloquer', 'interdit'), (r'^Choisir', 'choix'),
+        (r'^Contexte|^Cadrer|^Besoins|^Le projet$|^Objectif', 'enonce personne crayon'), (r'principes|^Choix|Les choix|pourquoi ces choix', 'choix noeud'), (r'RAID', 'raid'), (r'Baie', 'baie cable'),
         (r'NAT', 'nat'), (r'VTP|VLAN', 'vlan'), (r'Routage|HSRP à GLBP', 'routeur'), (r'réseau local|ACL', 'filtre'), (r'[Pp]are-feu|segmentation', 'mur filtre'), (r'Switch', 'switch'),
         (r'mise en ligne', 'cloud'), (r'TLS|HTTPS|[Cc]ertificat', 'https certificat cle'), (r'Autorité', 'certificat'), (r'Docker|Kuma', 'conteneurs'), (r'carte graphique', 'carte'), (r'pilote', 'engrenage'),
         (r'Panne d.un lien', 'cable'), (r'panne|Panne|Anomalies', 'panne interdit'), (r'AVG|Un routeur par client', 'partage deux-routeurs'), (r'Algorithmes', 'calcul'), (r'Base de données|historique', 'base'),

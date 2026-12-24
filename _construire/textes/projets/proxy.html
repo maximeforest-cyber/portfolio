@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un proxy transparent pour filtrer Internet avec Squid | Maxime Forest</title>
+<meta name="description" content="Un proxy transparent pour les postes de RIOCA : Squid et SquidGuard sous Debian, trafic dévié par le switch cœur, filtrage HTTPS avec l&#x27;autorité interne, page de blocage et GPO. Les 9 tests sont réussis.">
+<meta name="author" content="Maxime Forest">
+<meta name="theme-color" content="#efe9df">
+<link rel="canonical" href="https://forestmaxime-pf.fr/projets/proxy.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://forestmaxime-pf.fr/projets/proxy.html">
+<meta property="og:title" content="Un proxy transparent pour filtrer Internet avec Squid | Maxime Forest">
+<meta property="og:description" content="Un proxy transparent pour les postes de RIOCA : Squid et SquidGuard sous Debian, trafic dévié par le switch cœur, filtrage HTTPS avec l&#x27;autorité interne, page de blocage et GPO. Les 9 tests sont réussis.">
+<meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-proxy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Un proxy transparent pour filtrer Internet avec Squid, sur le portfolio de Maxime Forest">
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../#projet-proxy">← Projets et stages</a></p>
+    <p class="kicker">Travaux pratiques · <b>décembre 2026</b> · en binôme</p>
+    <h1>Un proxy transparent pour filtrer Internet</h1>
+    <p class="lead">Les postes de RIOCA sortaient sur Internet sans aucun filtrage. Nous avons mis en place un proxy qui garde les pages en cache et bloque les sites interdits, même sur un poste où rien n'est réglé.</p>
+    <dl class="facts"><div><dt>Contexte</dt><dd>RIOCA veut accélérer et contrôler l'accès au web, sans que personne ait à régler son navigateur</dd></div><div><dt>Cadre</dt><dd>Travaux pratiques de 2<sup>e</sup> année de BTS SIO sur la maquette de RIOCA, en binôme</dd></div><div><dt>Matériel</dt><dd>VM Debian 13 avec Squid 6.13, SquidGuard 1.6.0 et Apache ; switch cœur Cisco ; Active Directory pour les GPO</dd></div><div><dt>Points clés</dt><dd>Proxy transparent, routage par politique, déchiffrement HTTPS, listes de filtrage, GPO, cache</dd></div><div><dt>Résultat</dt><dd>9 tests sur 9 réussis ; un poste sans aucun réglage est filtré lui aussi</dd></div></dl>
+    <ul class="tags"><li>Squid</li><li>Proxy</li><li>Filtrage web</li><li>GPO</li></ul>
+  </div>
+</div>
+
+<div class="report">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sommaire">
+      <p>Sommaire</p>
+      <ol><li><a href="#partie-1"><span>01</span>Choisir la solution</a></li><li><a href="#partie-2"><span>02</span>Dévier le trafic sans toucher aux postes</a></li><li><a href="#partie-3"><span>03</span>Filtrer aussi le HTTPS</a></li><li><a href="#partie-4"><span>04</span>Bloquer, et dire pourquoi</a></li><li><a href="#partie-5"><span>05</span>Régler les navigateurs par GPO</a></li><li><a href="#partie-6"><span>06</span>Les tests</a></li><li><a href="#partie-7"><span>07</span>Difficultés rencontrées</a></li></ol>
+    </nav>
+    <article>
+<div class="part" id="partie-1">
+<h2><span class="n">01</span>Choisir la solution</h2>
+<p>Nous avons retenu Squid avec SquidGuard : c'est gratuit, et le proxy s'ajoute au réseau sans rien y changer d'autre.</p><div class="tw"><table class="t"><thead><tr><th scope="col">Solution</th><th scope="col">Pourquoi oui, pourquoi non</th></tr></thead><tbody><tr><td><b>Squid et SquidGuard</b></td><td>Cache, mode transparent, listes par catégories et filtrage HTTPS, sur une petite VM</td></tr><tr><td>pfSense</td><td>Il devait devenir la passerelle de tous les postes, et ses paquets Squid et SquidGuard sont abandonnés</td></tr><tr><td>Filtrage du pare-feu Zyxel</td><td>Déjà en place, mais pas de cache, et les catégories demandent une licence payante</td></tr></tbody></table></div>
+</div>
+<div class="part" id="partie-2">
+<h2><span class="n">02</span>Dévier le trafic sans toucher aux postes</h2>
+<p>C'est le réseau qui envoie le trafic au proxy. Sur le switch cœur, une route-map dévie vers lui le web des VLAN utilisateurs ; le trafic interne garde son chemin normal.</p><figure class="shot"><a href="img/proxy-01.webp"><img src="img/proxy-01.webp" alt="Console du switch cœur : route-map PBR-PROXY avec le prochain saut 172.19.100.4, et ACL PROXY-REDIR qui exclut le proxy et les réseaux internes, puis autorise les ports web et 443." width="690" height="369" loading="lazy"></a><figcaption><b>Fig. 1</b> La route-map et son ACL : seuls les ports 80 et 443 vers Internet sont déviés.</figcaption></figure><p>Sur le proxy, <span class="k">iptables</span> passe ensuite le trafic aux deux ports d'interception de Squid :</p><pre class="cmd"><code># ce qui est destiné au proxy lui-même n'est pas intercepté
+iptables -t nat -A PREROUTING -p tcp -d 172.19.100.4 -j RETURN
+iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 3129
+iptables -t nat -A PREROUTING -p tcp --dport 443 ! -d 172.19.100.4 -j REDIRECT --to-ports 3130</code></pre>
+</div>
+<div class="part" id="partie-3">
+<h2><span class="n">03</span>Filtrer aussi le HTTPS</h2>
+<p>En HTTPS, un proxy ne voit que le nom du site : il peut couper la connexion, pas afficher une page de blocage. Squid déchiffre donc la connexion, puis présente au poste un certificat qu'il fabrique.</p><ul class="b"><li><b>Une autorité pour le proxy</b>, signée par l'autorité racine de RIOCA que les postes connaissent déjà, et déployée par GPO dans les autorités intermédiaires.</li><li><b>Une clé privée protégée</b> : seul l'utilisateur qui fait tourner Squid peut la lire.</li><li><b>Des exceptions</b> : Discord refuse d'être déchiffré, il passe donc sans déchiffrement, filtré par son nom. La même liste pourrait servir aux sites des banques.</li></ul>
+</div>
+<div class="part" id="partie-4">
+<h2><span class="n">04</span>Bloquer, et dire pourquoi</h2>
+<p>SquidGuard lit les règles dans l'ordre : la liste blanche passe toujours, puis les listes interdites sont bloquées, et le reste est autorisé.</p><ul class="b"><li><b>Catégories interdites</b> : contenu adulte, jeux d'argent, logiciels malveillants et phishing, avec les listes de l'Université Toulouse Capitole.</li><li><b>Liste noire de RIOCA</b> : des sites, comme Facebook et TikTok, et des mots-clés, comme « casino ».</li><li><b>Liste blanche</b> : le mot « supermarche », pour qu'une recherche « casino supermarche » passe quand même.</li></ul><figure class="shot"><a href="img/proxy-02.webp"><img src="img/proxy-02.webp" alt="Extrait de squidGuard.conf : les listes liste_blanche, liste_noire, adult, gambling, malware et phishing, la ligne pass qui les met dans l'ordre et la redirection 302 vers la page de blocage." width="1021" height="291" loading="lazy"></a><figcaption><b>Fig. 2</b> L'ordre de filtrage dans la configuration de SquidGuard.</figcaption></figure><p>La page de blocage est aux couleurs de RIOCA, qui vend des vélos : un cycliste prend le mauvais chemin et tombe. Elle donne le site demandé, la raison et le contact du service informatique.</p><figure class="shot"><a href="img/proxy-03.webp"><img src="img/proxy-03.webp" alt="Page de blocage RIOCA : « Oups, mauvais chemin ! », un vélo à terre devant une barrière « sentier fermé », le site demandé (Facebook en HTTPS), la raison « Site interdit par RIOCA » et la date." width="1350" height="625" loading="lazy"></a><figcaption><b>Fig. 3</b> La page affichée quand on ouvre Facebook, en HTTPS.</figcaption></figure>
+</div>
+<div class="part" id="partie-5">
+<h2><span class="n">05</span>Régler les navigateurs par GPO</h2>
+<p>Une GPO déclare aussi le proxy dans Windows, Edge, Chrome et Firefox. Les deux se complètent : la GPO règle les navigateurs, la déviation attrape tout le reste.</p><p>Les modèles ADMX de Chrome et de Firefox ont été ajoutés au magasin central du domaine. Firefox a son propre magasin de certificats : un réglage lui fait utiliser celui de Windows, sinon il refuserait les certificats du proxy.</p>
+</div>
+<div class="part" id="partie-6">
+<h2><span class="n">06</span>Les tests</h2>
+<p>Le plus parlant : sur un poste qui ignore volontairement le proxy, Facebook est bloqué quand même.</p><figure class="shot"><a href="img/proxy-04.webp"><img src="img/proxy-04.webp" alt="PowerShell : curl.exe --noproxy avec facebook.com reçoit une réponse 302 de squid/6.13, avec une redirection vers la page de blocage, catégorie liste_noire." width="971" height="273" loading="lazy"></a><figcaption><b>Fig. 4</b> Sans proxy réglé, c'est tout de même Squid qui répond et renvoie vers la page de blocage.</figcaption></figure><div class="tw"><table class="t"><thead><tr><th scope="col">Test</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Site autorisé</td><td>La page s'affiche en HTTPS</td></tr><tr><td>Facebook, en liste noire</td><td>Page de blocage avec le motif</td></tr><tr><td>Contact du service informatique</td><td>Affiché sur la page, avec un bouton pour écrire</td></tr><tr><td>Site de paris</td><td>Bloqué par la catégorie des jeux d'argent</td></tr><tr><td>Recherche « casino »</td><td>Bloquée par le mot-clé</td></tr><tr><td>Recherche « casino supermarche »</td><td>Autorisée par la liste blanche</td></tr><tr><td>Même page demandée deux fois</td><td>La seconde fois, elle vient du cache</td></tr><tr><td>Poste sans proxy, en HTTP</td><td>Redirigé vers la page de blocage</td></tr><tr><td>Poste sans proxy, en HTTPS</td><td>Le certificat reçu vient bien du proxy</td></tr></tbody></table></div><p>Le journal de Squid montre le cache au travail : <span class="k">TCP_MISS</span> au premier accès, <span class="k">TCP_MEM_HIT</span> au second.</p>
+</div>
+<div class="part" id="partie-7">
+<h2><span class="n">07</span>Difficultés rencontrées</h2>
+<p>La page de blocage a demandé deux essais avant de s'afficher comme prévu.</p><ul class="b"><li><b>Un message d'erreur à la place de la page.</b> Sur les sites HTTPS, le navigateur disait seulement « impossible d'accéder à la page ». C'est ce qui nous a menés au déchiffrement.</li><li><b>Une page sans le motif.</b> SquidGuard remplaçait la page sans changer l'adresse. Avec une vraie redirection (302), la page lit le motif dans son adresse.</li><li><b>Discord ne se connectait plus.</b> Le journal montrait une erreur sur sa passerelle : nous l'avons sorti du déchiffrement.</li></ul><p>Pour aller plus loin : des rapports à partir des journaux, et une mise à jour automatique des listes.</p>
+</div>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="audit-ad.html"><span>Précédent</span>Audit de sécurité de l'Active Directory</a><a class="next" href="superviz.html"><span>Suivant</span>SUPERVIZ : superviser RIOCA avec Zabbix</a></nav>
+    </article>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="annee">2026</span> Maxime Forest</span>
+    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
+    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
+  </div>
+</footer>
+
+<script src="../script.js?v=12"></script>
+</body>
+</html>

@@ -99,7 +99,7 @@ def cadran():
               + e(un + deux + tout, a[0]) + e(deux + tout, b[0]) + e(tout, z[0]))
     q = pt(59, 206)
     textes = (S(52, 300, '0', B, 20, 400) + S(438, 300, '100', B, 20, 400) + S(round(q[0]) + 4, round(q[1]) - 2, 'objectif : 59', N, 18, 400, 'start')
-              + e(un + deux + tout, nombre(85, R)) + e(deux + tout, nombre(43, B)) + e(tout, nombre(30, V_)) + S(245, 350, 'Règles déclenchées', B, 21)
+              + e(un + deux + tout, nombre(85, R)) + e(deux + tout, nombre(43, B)) + e(tout, nombre(30, V_)) + e(un + deux + tout, S(245, 350, 'Règles déclenchées', B, 21))
               + e(un + deux + tout, a[1]) + e(deux + tout, b[1]) + e(tout, z[1]))
     return 480, traits, textes, [
         'La note de risque PingCastle, de 85 à 30 sur 100 en trois audits. Plus c’est bas, mieux c’est.',
@@ -112,6 +112,64 @@ def cadran():
 
 
 SCHEMAS['audit-ad'] = cadran()
+
+
+# état 0 = tout ; état N = la partie N du compte rendu
+def etat(etats, x):
+    return f'<g class="e {" ".join(f"e{n}" for n in etats)}">{x}</g>'
+
+
+def superviz():
+    tous = {'net', 'r1', 'r2', 'sw', 'mur', 'coeur', 'rdc', 'e1', 'e2', 'web', 'base', 'pc1', 'pc2', 'ad', 'nas'} - {'pc1', 'pc2'}
+    ok = ''.join(coche(x, y, .55) for x, y in ((190, 142), (390, 142), (292, 222), (196, 296), (118, 290), (122, 494), (287, 494), (446, 494), (396, 584), (474, 582)))
+    ecran = P('M366 368 h112 v66 h-112 Z', B, 2.8, W) + P('M376 414 l16 -14 l14 8 l18 -24 l16 12 l26 -16', V_, 2.8) + P('M422 434 v12 M402 447 h40', B, 2.8)
+    lien = P('M310 412 C330 402 345 400 364 402', R, 2.8).replace('<path', '<path class="tirets"')
+    base_ko = L(290, 318, 378, 318, PALE) + tour(398, 318, .72, PALE) + croix(334, 318, 1)
+    h, traits, textes = rioca(tous, sans=('base',))
+    suivi, coupee = (0, 3, 4, 6), (5,)
+    traits += (etat((1, 2, 7) + suivi, L(290, 318, 378, 318) + tour(398, 318, .72)) + etat(suivi, coche(432, 292, .55)) + etat(suivi + coupee, ok) + etat(coupee, base_ko)
+               + etat((0, 2, 3, 4, 5, 6, 7), ecran) + etat((0, 3, 4, 5, 6), lien) + etat((7,), croix(422, 400, 1.5)) + etat((4, 5), enveloppe_(470, 463, .5)))
+    textes += etat((0, 2, 3, 4, 5, 6, 7), S(416, 470, 'Zabbix', R, 22)) + etat(coupee, S(440, 262, 'lien coupé', R, 20))
+    return h, traits, textes, [
+        'Un seul serveur, Zabbix, surveille les serveurs, les switchs, les routeurs et le pare-feu.',
+        'La maquette de RIOCA avant le projet : une panne ne prévient personne.',
+        'Le serveur Zabbix, seul dans son VLAN, derrière le switch cœur.',
+        'Chaque serveur et chaque équipement réseau est suivi.',
+        'Un seuil dépassé, et le bon technicien reçoit un e-mail.',
+        'Le test : on coupe le lien vers une DMZ. Un seul problème s’affiche.',
+        'Toute interface coupée reste maintenant suivie.',
+        'La limite : si Zabbix s’arrête, plus personne ne surveille.']
+
+
+SCHEMAS['superviz'] = superviz()
+
+
+def proxy():
+    h, traits, textes = rioca({'net', 'r1', 'sw', 'mur', 'coeur', 'e1', 'pc2'}, sans=('base', 'web', 'r2', 'e2', 'ad', 'nas', 'rdc', 'pc1'), noms=False)
+    tour_ = tour(425, 412, .95)
+    monte = fl(268, 582, 268, 444, V_, 3)
+    devie = fl(304, 410, 392, 410, V_, 3)
+    sort = P('M404 376 C390 340 340 322 296 320', V_, 3) + P('M308 312 l-13 8 l12 9', V_, 3) + P('M272 288 C300 230 292 140 268 92', V_, 3) + P('M266 106 l1 -15 l12 9', V_, 3)
+    bloque = P('M392 432 C350 480 330 520 284 590', R, 3) + P('M286 574 l-3 17 l15 -8', R, 3)
+    avec = (0, 2, 3, 4, 5, 6, 7)
+    traits += (etat(avec, tour_ + monte + devie) + etat((0, 2, 3, 5, 6, 7), sort) + etat((0, 4, 6), bloque + croix(345, 505, .9)) + etat((3,), cadenas_(470, 372, .7, V_)))
+    textes += (etat(avec, S(425, 470, 'proxy', R, 23)) + etat((2,), S(20, 420, 'déviation', R, 21, 600, 'start') + S(20, 444, 'vers le proxy', R, 21, 600, 'start'))
+               + etat((4,), S(358, 540, 'page de blocage', R, 20, 600, 'start')) + etat((0, 6), S(358, 540, 'site interdit', R, 20, 600, 'start')) + etat((0,), S(330, 200, 'site autorisé', V_, 20, 600, 'start'))
+               + etat((3,), S(330, 200, 'HTTPS déchiffré', V_, 20, 600, 'start') + S(330, 224, 'au passage', V_, 20, 600, 'start'))
+               + etat((5,), S(300, 612, 'GPO : navigateurs', R, 20, 600, 'start') + S(300, 636, 'réglés', R, 20, 600, 'start')) + etat((6,), S(300, 636, 'rien de réglé', B, 20, 600, 'start')))
+    textes += S(245, 660, 'poste', B, 20)
+    return h, traits, textes, [
+        'Le poste ne règle rien : le switch cœur envoie son trafic web au proxy, qui laisse passer ou bloque.',
+        'Avant : les postes sortent sur Internet sans aucun filtrage.',
+        'Le switch cœur dévie le web vers le proxy, qui sort à la place du poste.',
+        'Le proxy déchiffre le HTTPS pour pouvoir le filtrer.',
+        'Site interdit : le poste reçoit une page qui explique pourquoi.',
+        'En plus de la déviation, une GPO règle les navigateurs.',
+        'Le test : un poste où rien n’est réglé est filtré quand même.',
+        'Le trafic du poste au proxy, puis à Internet.']
+
+
+SCHEMAS['proxy'] = proxy()
 
 # ------------------------------------------------ les projets hors maquette
 

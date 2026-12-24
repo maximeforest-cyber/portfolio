@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix | Maxime Forest</title>
+<meta name="description" content="Supervision de l&#x27;entreprise RIOCA avec Zabbix 7.0 : 19 serveurs et équipements suivis en SNMPv3 et par agents chiffrés, seuils, alertes par e-mail au bon technicien, carte du réseau, sauvegarde restaurée. Projet que j&#x27;ai piloté, en binôme.">
+<meta name="author" content="Maxime Forest">
+<meta name="theme-color" content="#efe9df">
+<link rel="canonical" href="https://forestmaxime-pf.fr/projets/superviz.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://forestmaxime-pf.fr/projets/superviz.html">
+<meta property="og:title" content="SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix | Maxime Forest">
+<meta property="og:description" content="Supervision de l&#x27;entreprise RIOCA avec Zabbix 7.0 : 19 serveurs et équipements suivis en SNMPv3 et par agents chiffrés, seuils, alertes par e-mail au bon technicien, carte du réseau, sauvegarde restaurée. Projet que j&#x27;ai piloté, en binôme.">
+<meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-superviz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix, sur le portfolio de Maxime Forest">
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">MF</span>Maxime Forest</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul><li><a href="../#a-propos">À propos</a></li><li><a href="../#competences">Compétences</a></li><li><a class="on" href="../#projets">Projets et stages</a></li><li><a href="../#parcours">Parcours</a></li><li><a href="../#certifications">Certifications</a></li><li><a href="../#veille">Veille</a></li><li><a href="../#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../#projet-superviz">← Projets et stages</a></p>
+    <p class="kicker">Atelier professionnel · <b>novembre et décembre 2026</b> · en binôme, chef de projet</p>
+    <h1>SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix</h1>
+    <p class="lead">Avant, une panne se découvrait quand quelque chose ne marchait plus. Maintenant, un serveur Zabbix surveille les 19 serveurs et équipements de RIOCA et prévient le bon technicien par e-mail. J'étais chef de projet.</p>
+    <dl class="facts"><div><dt>Contexte</dt><dd>La DSI de RIOCA veut repérer un incident avant qu'il gêne les utilisateurs</dd></div><div><dt>Cadre</dt><dd>Projet de 2<sup>e</sup> année de BTS SIO sur la maquette de RIOCA, en binôme ; quatre séances, du 24 novembre au 15 décembre 2026</dd></div><div><dt>Matériel</dt><dd>Zabbix 7.0 LTS sur une VM Debian 13 ; 8 serveurs Linux et Windows, un NAS, 9 routeurs et switchs Cisco, un pare-feu Zyxel</dd></div><div><dt>Points clés</dt><dd>Gestion de projet, SNMPv3, agents chiffrés, seuils, dépendances, alertes par e-mail, sauvegarde et restauration</dd></div><div><dt>Résultat</dt><dd>En production le 15 décembre 2026 : 19 équipements suivis, 67 e-mails d'alerte vérifiés, restauration réussie</dd></div></dl>
+    <ul class="tags"><li>Zabbix</li><li>Supervision</li><li>SNMPv3</li><li>Gestion de projet</li></ul>
+  </div>
+</div>
+
+<div class="report">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sommaire">
+      <p>Sommaire</p>
+      <ol><li><a href="#partie-1"><span>01</span>Conduire le projet</a></li><li><a href="#partie-2"><span>02</span>Choisir et installer Zabbix</a></li><li><a href="#partie-3"><span>03</span>Surveiller les serveurs et le réseau</a></li><li><a href="#partie-4"><span>04</span>Alerter sans noyer le technicien</a></li><li><a href="#partie-5"><span>05</span>Tester pour de vrai</a></li><li><a href="#partie-6"><span>06</span>Difficultés rencontrées</a></li><li><a href="#partie-7"><span>07</span>Limites et suite</a></li></ol>
+    </nav>
+    <article>
+<div class="part" id="partie-1">
+<h2><span class="n">01</span>Conduire le projet</h2>
+<p>J'étais chef de projet. J'ai découpé le travail en 30 tâches, réparties sur quatre séances, avec un diagramme de Gantt et une carte Trello par tâche.</p><p>Les quatre étapes :</p><ul class="b"><li><b>analyser</b> : comparer les outils, prévoir l'adressage et lister les flux à ouvrir ;</li><li><b>installer</b> Zabbix et y ajouter les serveurs ;</li><li><b>ajouter le réseau</b>, puis régler les seuils et les alertes ;</li><li><b>tester, sauvegarder, documenter</b>, puis mettre en production.</li></ul><p>Chaque problème était noté sur sa carte, avec sa cause et sa solution. C'est ce qui a servi à écrire la partie 6.</p>
+</div>
+<div class="part" id="partie-2">
+<h2><span class="n">02</span>Choisir et installer Zabbix</h2>
+<p>Nous avons comparé trois outils avec une grille pondérée. Zabbix arrive premier : il réunit agents, SNMPv3, alertes et cartes dans un seul outil.</p><div class="tw"><table class="t"><thead><tr><th scope="col">Outil</th><th scope="col">Total</th></tr></thead><tbody><tr><td><b>Zabbix</b></td><td><b>53 points</b></td></tr><tr><td>Centreon</td><td>45 points</td></tr><tr><td>LibreNMS</td><td>41 points</td></tr></tbody></table></div><p>La version 8.0 venait de sortir, le 5 novembre. Nous avons préféré la 7.0 LTS, qui a plus de recul et des correctifs de sécurité jusqu'en juin 2029.</p><p>Le serveur est seul dans son VLAN, le 110 : le pare-feu et les ACL peuvent ainsi autoriser la supervision depuis cette seule adresse. L'interface est en HTTPS, avec un certificat de l'autorité du domaine. Le compte Admin d'origine et le compte invité sont désactivés, et les techniciens ne peuvent que lire et acquitter les alertes.</p>
+</div>
+<div class="part" id="partie-3">
+<h2><span class="n">03</span>Surveiller les serveurs et le réseau</h2>
+<p>Deux méthodes selon l'équipement : un agent sur les serveurs, SNMPv3 sur le reste.</p><div class="tw"><table class="t"><thead><tr><th scope="col">Équipements</th><th scope="col">Méthode</th><th scope="col">Protection</th></tr></thead><tbody><tr><td>8 serveurs Linux et Windows</td><td>Zabbix Agent 2</td><td>Échanges chiffrés, une clé différente par serveur</td></tr><tr><td>9 Cisco, le pare-feu Zyxel et le NAS</td><td>SNMPv3, en lecture seule</td><td>Authentification et chiffrement ; sur les Cisco, une ACL limite l'accès au serveur Zabbix</td></tr></tbody></table></div><p>Sur le réseau, nous ne suivons pas tous les ports : 34 interfaces stratégiques sont choisies, celles des liens entre équipements et vers les serveurs.</p><figure class="shot"><a href="img/superviz-01.webp"><img src="img/superviz-01.webp" alt="Liste des hôtes dans Zabbix : 19 lignes, du pare-feu aux switchs, avec leur adresse interne, leur modèle, leur disponibilité en vert (SNMP ou ZBX) et le chiffrement PSK des agents. Une seule disponibilité est en rouge, celle du serveur web RIO-SRV-WEB01." width="1700" height="668" loading="lazy"></a><figcaption><b>Fig. 1</b> Les 19 équipements. RIO-SRV-WEB01 est en rouge exprès : nous testions une mauvaise clé, et Zabbix refuse bien l'agent.</figcaption></figure>
+</div>
+<div class="part" id="partie-4">
+<h2><span class="n">04</span>Alerter sans noyer le technicien</h2>
+<p>Une supervision qui envoie trop d'e-mails finit ignorée. Chaque alerte part donc vers un seul technicien, système ou réseau, avec un second e-mail quand le problème est résolu.</p><div class="tw"><table class="t"><thead><tr><th scope="col">Indicateur</th><th scope="col">Avertissement</th><th scope="col">Critique</th><th scope="col">Fin de l'alerte</th></tr></thead><tbody><tr><td>Disque utilisé</td><td>plus de 80 %</td><td>plus de 90 %</td><td>moins de 75 %</td></tr><tr><td>Processeur, pendant 5 min</td><td>plus de 80 %</td><td>plus de 95 %</td><td>moins de 70 %</td></tr><tr><td>Mémoire disponible</td><td>moins de 20 %</td><td>moins de 10 %</td><td>plus de 25 %</td></tr></tbody></table></div><p>Deux réglages évitent les alertes inutiles :</p><ul class="b"><li><b>la fin d'alerte est décalée</b> : un disque qui oscille autour de 80 % n'envoie pas un e-mail à chaque passage ;</li><li><b>les dépendances</b> : si un switch tombe, Zabbix n'affiche que lui, pas tout ce qui est derrière.</li></ul><figure class="shot"><a href="img/superviz-02.webp"><img src="img/superviz-02.webp" alt="Déclencheurs Zabbix pour les serveurs Linux : processeur, disque et mémoire, chacun avec un avertissement et un niveau haut, l'expression qui déclenche le problème et celle qui le termine." width="1700" height="423" loading="lazy"></a><figcaption><b>Fig. 2</b> Les seuils des serveurs Linux : une condition pour déclencher, une autre pour terminer.</figcaption></figure><p>Une carte montre aussi toute l'infrastructure. Chaque lien y change de couleur quand une de ses interfaces tombe.</p><figure class="shot"><a href="img/superviz-03.webp"><img src="img/superviz-03.webp" alt="Carte de l'infrastructure dans Zabbix : le switch des serveurs RIO-SW-SRV01 est entouré de rouge avec le message Link down, et son lien vers le switch cœur est en pointillés rouges. Les autres équipements sont OK ; le serveur Zabbix est en jaune pour deux messages mineurs." width="1312" height="705" loading="lazy"></a><figcaption><b>Fig. 3</b> Un des liens entre le cœur et le switch des serveurs est coupé : la carte le montre tout de suite.</figcaption></figure>
+</div>
+<div class="part" id="partie-5">
+<h2><span class="n">05</span>Tester pour de vrai</h2>
+<p>Nous avons provoqué les pannes au lieu d'attendre qu'elles arrivent, puis vérifié 67 e-mails réellement reçus le 15 décembre.</p><div class="tw"><table class="t"><thead><tr><th scope="col">Le test</th><th scope="col">Ce qui devait arriver</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Couper le lien vers une DMZ</td><td>Un seul problème affiché, pas un par équipement</td><td>Un seul problème pendant les 13 minutes de coupure</td></tr><tr><td>Donner une mauvaise clé à un agent</td><td>Zabbix refuse l'agent</td><td>Agent en rouge</td></tr><tr><td>Couper une interface d'un routeur Internet</td><td>Alerte haute au technicien réseau</td><td>Réussi au deuxième réglage (partie 6)</td></tr><tr><td>Restaurer la sauvegarde</td><td>Retrouver tous les hôtes</td><td>70 hôtes et modèles dans la base de test, autant qu'en production</td></tr></tbody></table></div><figure class="shot"><a href="img/superviz-04.webp"><img src="img/superviz-04.webp" alt="Liste des problèmes Zabbix : à 13:52:06, sévérité Haut, sur le routeur RIO-RT-NET02, Interface Gi0/1 Link down, depuis 18 secondes." width="1500" height="216" loading="lazy"></a><figcaption><b>Fig. 4</b> L'interface d'un routeur Internet coupée : le problème est affiché, ouvert depuis 18 secondes.</figcaption></figure><p>La base et la configuration sont sauvegardées du lundi au vendredi à 12 h 30, puis copiées sur un autre serveur. La restauration a été faite dans une base à part, sans toucher à la production.</p>
+</div>
+<div class="part" id="partie-6">
+<h2><span class="n">06</span>Difficultés rencontrées</h2>
+<p>Le plus instructif : une panne que Zabbix faisait disparaître tout seul.</p><ul class="b"><li><b>L'interface coupée devenait invisible.</b> Quand on coupait un port, la découverte automatique l'ignorait et arrêtait de le suivre : le problème s'effaçait. Il fallait lui dire de ne jamais abandonner une interface perdue.</li><li><b>Pas d'e-mail quand le DNS tombait.</b> Pour envoyer l'alerte, Zabbix avait besoin du DNS… qui était en panne. Nous lui avons donné un DNS de secours.</li><li><b>Un port ouvert à tous.</b> L'installeur de l'agent Windows ouvre le port 10050 à tout le réseau. Nous l'avons limité au serveur Zabbix.</li><li><b>Une horloge en retard de 6 jours.</b> Le service de temps d'un hyperviseur était désactivé. Nous l'avons remis à l'heure du domaine.</li><li><b>Une alerte permanente.</b> Un hôte Hyper-V donne presque toute sa mémoire à ses VM : nous avons abaissé les seuils pour ces trois serveurs.</li></ul>
+</div>
+<div class="part" id="partie-7">
+<h2><span class="n">07</span>Limites et suite</h2>
+<p>La limite principale : Zabbix tourne sur un hyperviseur et derrière un switch qu'il surveille lui-même. Si l'un des deux tombe, plus aucune alerte ne part.</p><ul class="b"><li><b>Pour y remédier</b> : un deuxième lien, ou un proxy Zabbix sur une autre machine.</li><li><b>Le pare-feu Zyxel répond encore en SNMPv1</b>, impossible à couper sur cette version. Nous avons remplacé les noms de communauté par de longues valeurs aléatoires.</li><li><b>Les identifiants SNMPv3 sont communs</b> aux équipements réseau, pour simplifier. En entreprise, il en faudrait un par équipement.</li></ul>
+</div>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="proxy.html"><span>Précédent</span>Un proxy transparent pour filtrer Internet</a><a class="next" href="nextcloud.html"><span>Suivant</span>Cloud interne sécurisé avec Nextcloud</a></nav>
+    </article>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="annee">2026</span> Maxime Forest</span>
+    <span>Site statique : aucun cookie, aucun traceur, aucune ressource externe.</span>
+    <a href="https://github.com/maximeforest-cyber/portfolio" rel="noopener">Code source</a>
+  </div>
+</footer>
+
+<script src="../script.js?v=12"></script>
+</body>
+</html>

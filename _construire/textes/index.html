@@ -270,7 +270,7 @@
               <li><b>Infra-Site, chef de projet en binôme</b> : DMZ, pare-feu Zyxel, routage RIP v2, NAT, SSH, sauvegardes TFTP</li>
               <li><b>ArchiSite</b> : site HTTPS avec autorité de certification interne, FTPS et base de données isolée dans la DMZ</li>
               <li><b>802.1X et RADIUS</b> : VLAN attribué selon le groupe AD (NPS, PEAP, EAP-TLS) ; <b>Spanning Tree</b> : liens de secours en Rapid-PVST ; <b>HSRP</b> : deuxième accès à Internet, suivi par IP SLA</li>
-              <li><b>Serveur NAS TrueNAS et GPO</b> : RAID 1, partages SMB avec ACL, lecteurs réseau et logiciels déployés par GPO ; <b>audit AD PingCastle</b> en cours</li>
+              <li><b>Serveur NAS TrueNAS et GPO</b> : RAID 1, partages SMB avec ACL, lecteurs réseau et logiciels déployés par GPO ; <b>audit AD PingCastle</b> : note de risque de 85 à 30 sur 100</li>
               <li><b>Cloud privé Nextcloud et intranet web / FTP</b> sous Linux, à accès restreints</li>
             </ul>
             <h4>Compétences techniques</h4>
@@ -613,10 +613,10 @@
       </article>
 
       <article class="card project" id="projet-audit-ad">
-        <p class="meta">Atelier professionnel · en cours · en binôme</p>
+        <p class="meta">Atelier professionnel · en binôme</p>
         <h3>Audit de sécurité de l'Active Directory</h3>
-        <p>Audit du domaine de RIOCA avec PingCastle, comme un prestataire : autorisation signée, périmètre écrit, compte sans droits, puis un plan de correction priorisé.</p>
-        <p class="resultat"><b>Où on en est :</b> note initiale de 85 sur 100 (plus c'est bas, mieux c'est) et 34 règles analysées ; 17 corrections prévues pour descendre à 59 au plus, contre-audit à venir.</p>
+        <p>Audit du domaine de RIOCA avec PingCastle, comme un prestataire : autorisation signée, périmètre écrit, 34 règles analysées, puis 18 corrections testées une par une.</p>
+        <p class="resultat"><b>Résultat :</b> note de risque de 85 à 30 sur 100 (plus c'est bas, mieux c'est), pour un objectif de 59.</p>
         <details>
           <summary>Voir la fiche</summary>
           <div class="fiche">
@@ -625,13 +625,13 @@
             <h4>Fait</h4>
             <ul>
               <li>Autorisation d'audit, fiche périmètre, instantané du contrôleur avant l'audit</li>
-              <li>Audit PingCastle avec un simple compte utilisateur</li>
+              <li>Audit PingCastle initial, audit intermédiaire et contre-audit</li>
               <li>Tableau d'analyse : ANSSI, MITRE ATT&amp;CK, scénario et risque pour chaque règle</li>
-              <li>Plan de remédiation : priorités, test et retour arrière pour chaque correction, risques acceptés</li>
+              <li>Plan de remédiation, puis 18 corrections : comptes admin séparés, NTLMv1 refusé, LAPS, LLMNR coupé…</li>
             </ul>
-            <h4>En cours</h4>
+            <h4>Limites</h4>
             <ul>
-              <li>Corrections, contre-audit et rapport final</li>
+              <li>4 risques acceptés et justifiés, dont l'absence d'un deuxième contrôleur de domaine</li>
             </ul>
           </div>
         </details>

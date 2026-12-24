@@ -436,7 +436,7 @@ MOTS = [(r'^Contexte|^Cadrer|^Besoins|^Le projet$|^Objectif', 'enonce personne c
         (r'[Ss]auvegarde', 'sauvegarde restaure'), (r'FTPS?$|fichiers en|FTP$', 'transfert dossier'), (r'Sécurisation|durci|Protection|port-security', 'cadenas bouclier'), (r'Accès des dév', 'code'),
         (r'distance|SSH', 'cle portable terminal'), (r'mobile', 'telephone'), (r'noms?$', 'inventaire azure donnees'), (r'inventaire|Inventaire', 'inventaire composants'), (r'Azure|Machine virtuelle', 'azure vm'),
         (r'Données personnelles|RGPD', 'donnees'), (r'couleur', 'choix'), (r'rapports|règles$|Fiche', 'enonce score plan'), (r'Worker', 'surveille'), (r'Relecture', 'loupe'), (r'modèle', 'choix score'),
-        (r'garde-fous', 'arret interdit'), (r'comparaison|performances', 'graphe'), (r'^Utilisation|Script de', 'terminal script'), (r'Zero Trust', 'badge'), (r'[Aa]udit', 'loupe score'), (r'plan de rem', 'plan'),
+        (r'garde-fous', 'arret interdit'), (r'comparaison|performances', 'graphe'), (r'^Utilisation|Script de', 'terminal script'), (r'Zero Trust', 'badge'), (r'^Le contre-audit', 'bilan graphe'), (r'[Aa]udit', 'loupe score'), (r'plan de rem', 'plan'),
         (r'Risques', 'alerte interdit'), (r'attaque|Attaque', 'attaque switch'), (r'saturée', 'inonde'), (r'Wireshark', 'loupe'), (r'Windows|Active Directory|domaine|Contrôleur', 'domaine compte'),
         (r'GPO|[Ss]tratégies', 'gpo'), (r'droits|permissions|Partages', 'droits dossier'), (r'lecteurs', 'lecteurs'), (r'NPS', 'serveur'), (r'Groupes|Organisation|invités', 'compte personne badge'), (r'Extinction', 'arret'),
         (r'[Pp]ostes?', 'casque panneau'), (r'script', 'script'), (r'Évolutions|suite|améliorations', 'suite idee plan'), (r'Arbre', 'boucle'), (r'[Tt]ests?|Validation|Vérif|réussis', 'tests chrono loupe'),
@@ -516,6 +516,9 @@ def compte_rendu(nom):
         schema = svg('stylo', (0, 0, 490, haut), traits_, textes_ if liens_ else f'<g aria-hidden="true">{textes_}</g>',
                      'class="dessin schema"' + (' role="group" aria-label="Les étapes du homelab"' if liens_ else f' role="img" aria-label="{legende}"'))
         cls = ''
+        if isinstance(legende, list):
+            schema = schema.replace(f'aria-label="{legende}"', f'aria-label="{legende[0]}"')
+            legende = ''.join(f'<span class="e e{i}">{x}</span>' for i, x in enumerate(legende))
 
     article = un(r'<article>(.*?)<nav class="pager"')
     parties, pris = '', {vignette(nom)} if nom != 'hsrp' else set()

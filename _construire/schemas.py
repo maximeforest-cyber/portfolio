@@ -3,6 +3,8 @@
 SCHEMAS[page] = (hauteur, traits, textes, légende). Largeur : 490.
 """
 import re
+from math import cos, pi, sin
+
 from dessin import *
 from petits import I, V_, c, coche, croix, bonhomme, cadenas_, enveloppe_, loupe_, cloche_, fl
 
@@ -74,9 +76,42 @@ SCHEMAS['spanning-tree'] = (370,
 SCHEMAS['nas-gpo'] = (*rioca({'coeur', 'rdc', 'e1', 'e2', 'pc1', 'pc2', 'ad', 'nas'},
     rond(446, 612, 42, 34) + P('M412 588 C340 480 300 560 278 590', R, 3) + P('M279 576 l-2 15 l14 -5', R, 3), S(450, 562, 'RAID 1', R, 18, 600, 'start') + S(326, 436, 'GPO : lecteurs,', R, 20, 600, 'start') + S(366, 460, 'fond d’écran', R, 20, 600, 'start'), {'web', 'base', 'r2'}),
     'Les fichiers sont sur le NAS ; les GPO du domaine branchent les lecteurs sur les postes.')
-SCHEMAS['audit-ad'] = (*rioca({'ad', 'e2', 'pc2', 'e1', 'coeur'},
-    loupe_(362, 600, 1.9) + mis('score', 105, 452, .8) + P('M322 640 C250 700 120 670 106 542', R, 2.4) + P('M98 556 l8 -15 l9 13', R, 2.4), S(105, 505, '85 / 100', R, 23, 700) + S(105, 528, 'au départ', R, 18, 400), {'web', 'base', 'r2', 'nas', 'rdc', 'pc1'}, False),
-    'PingCastle note le domaine de 0 (parfait) à 100 : 85 au premier audit, avec 34 règles à analyser.')
+
+
+# L'audit suit la lecture : e = visible seulement pendant ces parties (0 = avant le compte rendu, et au téléphone).
+def cadran():
+    pt = lambda v, r: (245 - r * cos(pi * v / 100), 270 - r * sin(pi * v / 100))
+    e = lambda etats, x: f'<g class="e {" ".join(f"e{n}" for n in etats)}">{x}</g>'
+    arc = lambda v, w, c_: (lambda a, b: P(f'M{a[0]:.0f} {a[1]:.0f} A172 172 0 0 1 {b[0]:.0f} {b[1]:.0f}', c_, 9))(pt(v, 172), pt(w, 172))
+    trait = lambda v, r, q, c_, w=2.6: P('M{:.0f} {:.0f} L{:.0f} {:.0f}'.format(*pt(v, r), *pt(v, q)), c_, w)
+    def aiguille(v, c_, w=5):
+        (a, b), (x, y) = pt(v, 26), pt(v, 146)
+        return fl(round(a), round(b), round(x), round(y), c_, w, 13)
+    nombre = lambda v, c_: (lambda q: S(round(q[0]), round(q[1]) + 9, str(v), c_, 30, 700))(pt(v, 208))
+    fixe = (arc(1, 24, V_) + arc(26, 49, B) + arc(51, 74, B) + arc(76, 99, R) + ''.join(trait(v, 156, 188, B) for v in (0, 25, 50, 75, 100))
+            + trait(59, 140, 192, N, 2.4).replace('<path', '<path class="tirets"') + c(245, 270, 13, B, 3, W))
+    # les règles déclenchées : une barre par audit
+    barre = lambda y, n, c_: P(f'M150 {y} h{n * 7} v22 h{-n * 7} Z', c_, 2.4, W) + P(''.join(f'M{150 + 14 * i + 4} {y + 20} l10 -18 ' for i in range(n // 2)), c_, 1.6)
+    ligne = lambda y, d, n, c_: (barre(y, n, c_), S(138, y + 18, d, B, 19, 400, 'end') + S(160 + n * 7, y + 19, str(n), c_, 23, 700, 'start'))
+    a, b, z = ligne(372, '12 nov.', 34, R), ligne(410, '20 nov.', 28, B), ligne(448, '4 déc.', 19, V_)
+    un, deux, tout = (2, 3), (4, 5), (0, 6)
+    traits = (fixe + e(un, aiguille(85, R)) + e(deux, aiguille(85, PALE, 3) + aiguille(43, B)) + e(tout, aiguille(85, PALE, 3) + aiguille(43, PALE, 3) + aiguille(30, V_, 6))
+              + e(un + deux + tout, a[0]) + e(deux + tout, b[0]) + e(tout, z[0]))
+    q = pt(59, 206)
+    textes = (S(52, 300, '0', B, 20, 400) + S(438, 300, '100', B, 20, 400) + S(round(q[0]) + 4, round(q[1]) - 2, 'objectif : 59', N, 18, 400, 'start')
+              + e(un + deux + tout, nombre(85, R)) + e(deux + tout, nombre(43, B)) + e(tout, nombre(30, V_)) + S(245, 350, 'Règles déclenchées', B, 21)
+              + e(un + deux + tout, a[1]) + e(deux + tout, b[1]) + e(tout, z[1]))
+    return 480, traits, textes, [
+        'La note de risque PingCastle, de 85 à 30 sur 100 en trois audits. Plus c’est bas, mieux c’est.',
+        'Avant de commencer : une autorisation signée et un instantané du serveur.',
+        'Premier audit : 85 sur 100. Ce sont les comptes d’administration qui fixent la note.',
+        '34 règles déclenchées, dont 18 qui coûtent des points.',
+        'Après les premières corrections, l’audit intermédiaire donne 43.',
+        'À 43, une nouvelle règle est apparue, à cause de nos propres corrections.',
+        'Contre-audit : 30 sur 100, sous l’objectif de 59.']
+
+
+SCHEMAS['audit-ad'] = cadran()
 
 # ------------------------------------------------ les projets hors maquette
 

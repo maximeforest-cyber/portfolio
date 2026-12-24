@@ -161,7 +161,7 @@ I = {
     'personne': bonhomme(50, 46, 1.55),
     # les rubriques de l'accueil : l'étiquette du cahier, les outils, un mot laissé sur une feuille
     'etiquette': P('M8 10 h84 v60 h-84 Z', R, 2.8, W) + P('M13 15 h74 v50 h-74 Z', B, 1.8) + t(50, 33, 'Maxime F.', B, 17) + P('M20 40 h60 M20 56 h60', B, 1.6) + t(50, 53, 'BTS SIO', R, 14),
-    'outils': P('M8 14 l8 -7 l24 26 l-7 7 Z', R, 2.6, W) + P('M36 36 L58 60 M33 40 L54 63 L60 65 L58 60', B, 2.6) + P('M94 70 C70 76 88 44 70 40', B, 5) + P('M56 14 h26 v26 h-26 Z M64 14 v-7 h10 v7', f=W) + P('M61 20 v9 M66 20 v9 M71 20 v9 M76 20 v9', R, 2.2),
+    'outils': P('M17 6 h10 v18 h-10 Z', R, 2.6, W) + P('M22 24 V42', B, 3) + P('M75 42 V24 C68 21 67 11 73 6 V15 H81 V6 C87 11 86 21 79 24 V42', f=W) + P('M36 42 V27 H64 V42', B, 4) + P('M8 42 H92 V74 H8 Z M8 54 H92', f=W) + P('M44 49 h12 v11 h-12 Z', R, 2.6, W),
     'mot': P('M22 8 h56 v52 l-12 12 h-44 Z M78 60 h-12 v12', f=W) + P('M30 4 v9 M40 4 v9 M50 4 v9 M60 4 v9 M70 4 v9', B, 2.2) + t(50, 33, 'Écrivez-', R, 14) + t(50, 48, 'moi !', R, 14) + P('M29 58 h24', B, 2),
     'bulle': P('M12 12 H88 V54 H46 L30 72 V54 H12 Z', f=W) + P('M24 26 H76 M24 38 H60', R, 2.4),
     'depart': P('M12 68 H88', B, 2.6) + P('M30 68 V12', B, 3.2) + P('M30 14 C44 6 54 22 74 14 V40 C54 48 44 32 30 40', R, 2.8, W),

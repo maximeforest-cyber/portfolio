@@ -1,12 +1,13 @@
 // L'entrée du site : un bureau vu du dessus, la caméra descend vers le cahier, il s'ouvre et sa page devient la page d'accueil.
 // Le bureau est une image calculée dans Blender (_outils/bureau), posée sur son relief pour que la caméra puisse bouger. Le cahier s'ouvre en direct.
-// Elle joue une seule fois, à la première visite ; « ?bureau » dans l'adresse la rejoue. Sans WebGL 2, sans carte graphique ou si les images tardent, il n'y a pas d'entrée.
+// Elle joue à la première visite et à chaque actualisation, jamais en revenant d'une autre page ; « ?bureau » dans l'adresse la rejoue aussi. Sans WebGL 2, sans carte graphique ou si les images tardent, il n'y a pas d'entrée.
 (function () {
   'use strict';
   var version = document.currentScript.src.split('?')[1] || '';
   var vue = false;
   try { vue = localStorage.getItem('entree') === 'vue'; } catch (e) { vue = true; } // mémoire bloquée : pas d'entrée, plutôt qu'une entrée à chaque page
-  if (location.hash || (vue && !/[?&]bureau\b/.test(location.search))) { return; }
+  var trajet = performance.getEntriesByType('navigation')[0], actualisee = !!trajet && trajet.type === 'reload';
+  if (!actualisee && (location.hash || (vue && !/[?&]bureau\b/.test(location.search)))) { return; }
   var racine = document.documentElement;
   var scene = document.createElement('canvas');
   var gl = scene.getContext('webgl2', { antialias: true, alpha: true, failIfMajorPerformanceCaveat: true });
@@ -16,6 +17,11 @@
   scene.className = 'entree-scene';
   scene.setAttribute('aria-hidden', 'true');
   racine.appendChild(scene);
+  if (actualisee) { // le cahier s'ouvre sur le haut de l'accueil : on ne revient pas à l'endroit où l'on était
+    if (location.hash) { history.replaceState(null, '', location.pathname + location.search); }
+    history.scrollRestoration = 'manual';
+    addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 0); });
+  }
   var fini = false;
   var gestes = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
   function finir() {

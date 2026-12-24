@@ -27,7 +27,7 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 
 Mon portfolio a maintenant une entrée : un bureau vu du dessus, avec mon PC, ma souris, des stylos et un cahier. La vue descend vers le cahier, il s'ouvre, et on arrive sur l'accueil.
 
-Elle dure moins de cinq secondes, se joue une seule fois, à la première visite, et un clic suffit pour la passer.
+Elle dure moins de cinq secondes, se joue à la première visite ou quand on actualise la page, et un clic suffit pour la passer.
 
 Le bureau est modélisé en 3D avec Blender, puis affiché dans la page sans aucune ressource externe. Je l'ai fait avec l'assistance d'une IA.
 

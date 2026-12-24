@@ -42,10 +42,10 @@
 <div class="page-head">
   <div class="wrap">
     <p class="crumb"><a href="../#projet-spanning-tree">← Projets et stages</a></p>
-    <p class="kicker">Travaux pratiques · <b>novembre 2026</b></p>
+    <p class="kicker">Travaux pratiques · <b>novembre 2026</b> · en binôme</p>
     <h1>Spanning Tree : des liens de secours sur le LAN</h1>
     <p class="lead">Ajout de liens de secours entre les switchs du réseau local de RIOCA, puis configuration du Spanning Tree pour éviter les boucles : chaque étage garde l'accès au réseau si un câble est coupé.</p>
-    <dl class="facts"><div><dt>Contexte</dt><dd>Le LAN de RIOCA (entreprise fictive) est en étoile : un seul lien par étage, donc un câble coupé isole tout un étage</dd></div><div><dt>Cadre</dt><dd>TP de 2<sup>e</sup> année de BTS SIO sur la maquette physique de RIOCA, en deux séances (17 et 20 novembre) : entre les deux, il a fallu attendre de nouvelles fibres</dd></div><div><dt>Matériel</dt><dd>Switch cœur Cisco Catalyst 3650, deux Catalyst 2960-X et un Catalyst 2960 Plus, liens cuivre et fibre</dd></div><div><dt>Points clés</dt><dd>Rapid-PVST, pont racine, priorités, coût des ports, PortFast, BPDU Guard, modules fibre SFP</dd></div><div><dt>Résultat</dt><dd>5 tests conformes : quand la fibre d'un étage est coupée, le trafic passe par un lien de secours ; pendant la coupure de la fibre de SwRDC, aucun ping n'est perdu</dd></div></dl>
+    <dl class="facts"><div><dt>Contexte</dt><dd>Le LAN de RIOCA (entreprise fictive) est en étoile : un seul lien par étage, donc un câble coupé isole tout un étage</dd></div><div><dt>Cadre</dt><dd>TP de 2<sup>e</sup> année de BTS SIO, en binôme, sur la maquette physique de RIOCA, en deux séances (17 et 20 novembre) : entre les deux, il a fallu attendre de nouvelles fibres</dd></div><div><dt>Matériel</dt><dd>Switch cœur Cisco Catalyst 3650, deux Catalyst 2960-X et un Catalyst 2960 Plus, liens cuivre et fibre</dd></div><div><dt>Points clés</dt><dd>Rapid-PVST, pont racine, priorités, coût des ports, PortFast, BPDU Guard, modules fibre SFP</dd></div><div><dt>Résultat</dt><dd>5 tests conformes : quand la fibre d'un étage est coupée, le trafic passe par un lien de secours ; pendant la coupure de la fibre de SwRDC, aucun ping n'est perdu</dd></div></dl>
     <ul class="tags"><li>Cisco</li><li>Spanning Tree</li><li>Rapid-PVST</li><li>Redondance</li><li>Fibre</li></ul>
   </div>
 </div>
@@ -60,7 +60,7 @@
 <div class="part" id="partie-1">
 <h2><span class="n">01</span>Contexte</h2>
 <p>Le réseau local de RIOCA, construit lors de la <a href="maquette-rioca.html">maquette</a>, était en étoile : le switch cœur était relié en fibre à un switch par étage (Sw2E au 2<sup>e</sup> étage, avec les serveurs, Sw1E au 1<sup>er</sup> étage et SwRDC au rez-de-chaussée). Chaque étage n'avait qu'un seul lien : si une fibre était coupée, l'étage perdait l'accès au réseau et aux serveurs.</p>
-<p>J'ai ajouté deux types de liens de secours :</p>
+<p>Nous avons ajouté deux types de liens de secours :</p>
 <ul class="b"><li>un deuxième lien, en cuivre, entre chaque étage et le switch cœur ;</li><li>des liens en fibre entre les étages (Sw2E – Sw1E et Sw1E – SwRDC).</li></ul>
 <p>Ces liens forment des boucles. Sans protection, une trame de diffusion y tournerait sans fin et saturerait le réseau en quelques secondes. Le Spanning Tree (STP) l'empêche : il bloque les liens en trop et les réactive si un lien tombe.</p>
 <figure class="shot"><a href="img/spanning-tree-01.webp"><img src="img/spanning-tree-01.webp" alt="Schéma du réseau local de RIOCA : le switch cœur relié en fibre à Sw2E, Sw1E et SwRDC, les liens cuivre de secours vers le cœur en pointillés verts, les fibres de secours entre étages en pointillés orange, et des pastilles sur les ports bloqués par STP. Adresses masquées." width="1188" height="1028" loading="lazy"></a><figcaption><b>Fig. 1</b> Le LAN avec ses liens de secours. Les pastilles orange marquent les ports que STP bloque.</figcaption></figure>

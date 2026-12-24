@@ -116,7 +116,7 @@ interface vlan 1
 ip default-gateway 10.3.10.254
 vtp domain RIOCA
 vtp mode client</code></pre>
-<ul class="b"><li><span class="k">enable secret</span> protège le mode privilégié, avec un mot de passe stocké chiffré.</li><li>L'interface VLAN 1 donne au switch son adresse d'administration ; sa passerelle est l'interface DMZ du pare-feu.</li><li>En mode client VTP, le switch reçoit les VLAN du domaine RIOCA sans pouvoir les modifier.</li></ul>
+<ul class="b"><li><span class="k">enable secret</span> protège le mode privilégié, avec un mot de passe stocké haché.</li><li>L'interface VLAN 1 donne au switch son adresse d'administration ; sa passerelle est l'interface DMZ du pare-feu.</li><li>En mode client VTP, le switch reçoit les VLAN du domaine RIOCA sans pouvoir les modifier.</li></ul>
 <p>SwNET suit la même logique, avec l'adresse 192.168.3.254/29 et le pare-feu (192.168.3.253) comme passerelle.</p>
 </div>
 <div class="part" id="partie-4">

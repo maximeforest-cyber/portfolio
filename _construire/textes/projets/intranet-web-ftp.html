@@ -90,7 +90,7 @@ sudo usermod -aG devs dev3</code></pre>
 </div>
 <div class="part" id="partie-5">
 <h2><span class="n">05</span>Sécurisation du serveur web</h2>
-<p>L'accès au site est protégé par un nom d'utilisateur et un mot de passe. La commande <span class="k">htpasswd</span> crée le fichier <span class="k">/etc/apache2/.htpasswd</span>, qui contient l'utilisateur et son mot de passe chiffré.</p>
+<p>L'accès au site est protégé par un nom d'utilisateur et un mot de passe. La commande <span class="k">htpasswd</span> crée le fichier <span class="k">/etc/apache2/.htpasswd</span>, qui contient l'utilisateur et son mot de passe haché.</p>
 <figure class="shot"><a href="img/intranet-web-ftp-06.webp"><img src="img/intranet-web-ftp-06.webp" alt="Commande sudo htpasswd -c /etc/apache2/.htpasswd admin." width="674" height="20" loading="lazy"></a><figcaption><b>Fig. 6</b> Création du fichier .htpasswd.</figcaption></figure>
 <p>Le fichier <span class="k">000-default.conf</span> reçoit ensuite les directives qui protègent le dossier du site, <span class="k">/var/www/html</span>.</p>
 <figure class="shot"><a href="img/intranet-web-ftp-07.webp"><img src="img/intranet-web-ftp-07.webp" alt="Fichier 000-default.conf : AuthType Basic, AuthUserFile et Require valid-user sur /var/www/html." width="843" height="724" loading="lazy"></a><figcaption><b>Fig. 7</b> Directives d'authentification dans la configuration du site.</figcaption></figure>
@@ -138,8 +138,9 @@ sudo chmod -R 775 /var/www/html</code></pre>
 <div class="part" id="partie-11">
 <h2><span class="n">11</span>Bilan</h2>
 <p>Nous avons répondu aux besoins de GSB en déployant un serveur web et un serveur FTP conformes au cahier des charges. Apache est protégé par une authentification par mot de passe, qui réserve l'accès aux utilisateurs autorisés. Le serveur FTP permet aux développeurs du groupe devs de modifier uniquement les fichiers du site. La résolution de nom simplifie l'accès sur le réseau local. Une série de tests a validé chaque fonction : connexion FTP, authentification web et restrictions.</p>
+<p><b>Avec le recul :</b> l'accès était restreint, mais pas chiffré. En HTTP et en FTP simple, les mots de passe passent en clair sur le réseau. Aujourd'hui, j'utiliserais HTTPS et FTPS, comme dans <a href="archisite.html">ArchiSite</a>.</p>
 </div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="nextcloud.html"><span>Précédent</span>Cloud interne sécurisé avec Nextcloud</a><a class="next" href="utilisateurs-active-directory.html"><span>Suivant</span>Gestion des utilisateurs avec un contrôleur de domaine</a></nav>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="nextcloud.html"><span>Précédent</span>Cloud interne avec Nextcloud</a><a class="next" href="utilisateurs-active-directory.html"><span>Suivant</span>Gestion des utilisateurs avec un contrôleur de domaine</a></nav>
     </article>
   </div>
 </div>

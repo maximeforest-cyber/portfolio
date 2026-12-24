@@ -20,15 +20,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Audit de sécurité de l'Active Directory avec PingCastle, sur le portfolio de Maxime Forest">
-<link rel="icon" type="image/png" href="../favicon.png?v=16">
+<link rel="icon" type="image/png" href="../favicon.png?v=17">
 <link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../feuille/feuille.css?v=16">
+<link rel="stylesheet" href="../feuille/feuille.css?v=17">
 </head>
 <body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
-<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a><span class="qui"><a href="../">Maxime Forest</a>, en recherche d'alternance pour septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a></span></p>
 <main class="page" id="contenu">
 <header class="titre">
 <p class="kicker">Atelier professionnel, novembre et décembre 2026, en binôme</p>
@@ -80,7 +80,7 @@ Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | Set-ADUser -PasswordNeverE
 <section class="part" id="partie-5">
 <svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M6 58 C30 60 60 52 62 34 C63 18 40 16 40 32 C40 50 66 56 94 26" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><text x="74" y="24" fill="#b32121" font-family="Ecriture, cursive" font-size="32" font-weight="700" text-anchor="middle">?</text></g></svg>
 <h2><span>5.</span> Difficultés rencontrées</h2>
-<div class="texte"><p>Retirer un compte d'un groupe ne suffit pas toujours : c'est ce que nous a appris la première correction.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Difficultés rencontrées</span></summary><div class="depli"><ul class="b"><li><b>Un ancien admin toujours admin.</b> Retiré des Admins du domaine, mon compte de tous les jours pouvait encore créer des utilisateurs : le groupe IT, dont il fait partie, était lui-même dans les Admins du domaine. Nous avons aussi retiré ce groupe.</li><li><b>Une règle apparue à cause de nos corrections.</b> L'audit intermédiaire du 20 novembre a donné 43, avec une nouvelle règle : les 5 comptes retirés des administrateurs en gardaient la marque et les droits figés. C'est la correction 18.</li><li><b>Le bureau à distance refusé.</b> Un compte du groupe Utilisateurs protégés ne peut plus ouvrir de bureau à distance sur le contrôleur. C'est voulu : nous l'administrons depuis la console Hyper-V.</li><li><b>Une horloge en avance d'une heure.</b> Le contrôleur suivait sa propre horloge. Une fois réglé en NTP, il a fallu resynchroniser le poste, sinon Kerberos refusait les GPO.</li><li><b>LAPS refusé au premier essai.</b> Il faut être Administrateur du schéma le temps de l'installation, et rouvrir sa session pour que ce droit compte. Le compte est ensuite sorti du groupe.</li></ul></div></details></div>
+<div class="texte"><p>Retirer un compte d'un groupe ne suffit pas toujours : c'est ce que nous a appris la première correction.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Difficultés rencontrées</span></summary><div class="depli"><ul class="b"><li><b>Un ancien admin toujours admin.</b> Retiré des Admins du domaine, mon compte de tous les jours pouvait encore créer des utilisateurs : le groupe IT, dont il fait partie, était lui-même dans les Admins du domaine. Nous avons aussi retiré ce groupe.</li><li><b>Une règle apparue à cause de nos corrections.</b> L'audit intermédiaire du 20 novembre a donné 43, avec une nouvelle règle : les 5 comptes retirés des administrateurs en gardaient la marque et les droits figés. C'est la correction 18.</li><li><b>Le bureau à distance refusé.</b> Une fois nos comptes dans le groupe Utilisateurs protégés, le bureau à distance vers le contrôleur a été refusé. Nous l'administrons depuis la console Hyper-V.</li><li><b>Une horloge en avance d'une heure.</b> Le contrôleur suivait sa propre horloge. Une fois réglé en NTP, il a fallu resynchroniser le poste, sinon Kerberos refusait les GPO.</li><li><b>LAPS refusé au premier essai.</b> Il faut être Administrateur du schéma le temps de l'installation, et rouvrir sa session pour que ce droit compte. Le compte est ensuite sorti du groupe.</li></ul></div></details></div>
 </section>
 <section class="part" id="partie-6">
 <svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M18 8 h38 l12 12 v52 h-50 Z M56 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M27 26 h30 M27 36 h30 M27 46 h30 M27 56 h18 " stroke="#1d3fa8" stroke-width="2" fill="none"/><circle cx="70" cy="56" r="15" stroke="#b32121" stroke-width="2.8" fill="#fff"/><path d="M61.6 56 L66.4 62.4 L77.6 47.2" stroke="#106a3e" stroke-width="3.4" fill="none"/></g></svg>
@@ -94,6 +94,6 @@ Get-ADUser -Filter 'PasswordNeverExpires -eq $true' | Set-ADUser -PasswordNeverE
 <footer>
 <p>© 2026 Maxime Forest</p>
 </footer>
-<script src="../feuille/feuille.js?v=16"></script>
+<script src="../feuille/feuille.js?v=17"></script>
 </body>
 </html>

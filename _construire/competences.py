@@ -17,19 +17,19 @@ INTITULES = {
 
 # (page ou None, intitulé du tableau, période, {compétence: ce que la page montre})
 FORMATION = [
-    ('superviz', "SUPERVIZ : supervision de l'infrastructure avec Zabbix", '24/11/26 au 15/12/26',
+    ('superviz', "SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix", '24/11/26 au 15/12/26',
      {'patrimoine': 'recenser les équipements, sauvegarder et restaurer', 'projet': 'tâches, Gantt et Trello', 'service': 'tests et mise en production'}),
-    ('proxy', 'Proxy transparent : filtrage des accès à Internet', '12/26',
+    ('proxy', 'Un proxy transparent pour filtrer Internet', '12/26',
      {'patrimoine': "faire respecter les règles d'accès à Internet", 'service': 'déploiement par GPO et neuf tests'}),
     ('audit-ad', "Audit de sécurité de l'Active Directory", '12/11/26 au 04/12/26',
      {'patrimoine': "référentiel de l'ANSSI, contrôle des comptes et des droits"}),
-    ('glbp', 'GLBP : répartition entre deux routeurs Internet', '24/11/26',
+    ('glbp', 'GLBP : faire travailler les deux routeurs Internet', '24/11/26',
      {'patrimoine': "continuité de l'accès à Internet"}),
-    ('spanning-tree', 'Spanning Tree : liens de secours sur le réseau local', '17/11/26 au 20/11/26',
+    ('spanning-tree', 'Spanning Tree : des liens de secours sur le LAN', '17/11/26 au 20/11/26',
      {'patrimoine': 'continuité du réseau local'}),
     ('radius-8021x', "802.1X et RADIUS : un VLAN selon l'utilisateur", '10/26 au 11/26',
      {'patrimoine': 'droits selon le groupe', 'service': 'déploiement et rapport de tests'}),
-    ('nas-gpo', 'Serveur de fichiers TrueNAS et stratégies de groupe', '10/26 au 11/26',
+    ('nas-gpo', 'Serveur NAS TrueNAS et GPO', '10/26 au 11/26',
      {'patrimoine': 'droits sur les partages, disques en miroir', 'service': 'déploiement sur les postes et tests'}),
     ('archisite', 'ArchiSite : site web sécurisé dans la DMZ', '10/26 au 11/26',
      {'patrimoine': "recommandations de l'ANSSI", 'projet': 'Gantt et Trello', 'service': 'tests, mise en production et procédure pour les développeurs'}),
@@ -39,7 +39,7 @@ FORMATION = [
      {'patrimoine': "inventaire automatique d'un poste", 'service': 'installation et vérification'}),
     ('infra-site', 'Infra-Site : DMZ, pare-feu et routage', '09/26 au 10/26',
      {'patrimoine': 'sauvegarde automatique des configurations', 'projet': 'Gantt, Trello et écarts expliqués', 'service': 'tests de chaque accès'}),
-    ('maquette-rioca', 'Maquette du réseau RIOCA : réseau local et Windows', '09/26',
+    ('maquette-rioca', 'Maquette du réseau RIOCA : LAN et infrastructure Windows', '09/26',
      {'patrimoine': 'sauvegarde des configurations', 'projet': 'une carte Trello par étape de la mission', 'service': 'réseau et domaine mis en service'}),
     ('nextcloud', 'Cloud interne avec Nextcloud', '03/25',
      {'service': "installation, tests et application mobile"}),
@@ -69,8 +69,8 @@ ANNEE_2 = [
 
 
 def ligne(page):
-    """« Compétences du BTS : … » pour un compte rendu, vide si la page n'est pas dans le tableau."""
-    for p, _, _, comp in FORMATION + ANNEE_1 + ANNEE_2:
-        if p == page:
+    """« Compétences du BTS : … » pour un compte rendu ou un stage (son intitulé), vide si la page n'est pas dans le tableau."""
+    for p, nom, _, comp in FORMATION + ANNEE_1 + ANNEE_2:
+        if page in (p, nom):
             return ' ; '.join(f'{INTITULES[c]} ({quoi})' for c, quoi in comp.items()) + '.'
     return ''

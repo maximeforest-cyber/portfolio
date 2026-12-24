@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud interne sécurisé avec Nextcloud | Maxime Forest</title>
+<title>Cloud interne avec Nextcloud | Maxime Forest</title>
 <meta name="description" content="Compte rendu : déploiement et sécurisation d&#x27;un cloud interne Nextcloud sur Ubuntu Server (politique de mots de passe, chiffrement, double authentification).">
 <meta name="author" content="Maxime Forest">
 <meta name="theme-color" content="#ffffff">
@@ -14,25 +14,25 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/nextcloud.html">
-<meta property="og:title" content="Cloud interne sécurisé avec Nextcloud | Maxime Forest">
+<meta property="og:title" content="Cloud interne avec Nextcloud | Maxime Forest">
 <meta property="og:description" content="Compte rendu : déploiement et sécurisation d&#x27;un cloud interne Nextcloud sur Ubuntu Server (politique de mots de passe, chiffrement, double authentification).">
 <meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-nextcloud.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Cloud interne sécurisé avec Nextcloud, sur le portfolio de Maxime Forest">
-<link rel="icon" type="image/png" href="../favicon.png?v=16">
+<meta property="og:image:alt" content="Cloud interne avec Nextcloud, sur le portfolio de Maxime Forest">
+<link rel="icon" type="image/png" href="../favicon.png?v=17">
 <link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../feuille/feuille.css?v=16">
+<link rel="stylesheet" href="../feuille/feuille.css?v=17">
 </head>
 <body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
-<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a><span class="qui"><a href="../">Maxime Forest</a>, en recherche d'alternance pour septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a></span></p>
 <main class="page" id="contenu">
 <header class="titre">
 <p class="kicker">Atelier professionnel, mars 2025, en équipe</p>
-<h1>Cloud interne sécurisé avec Nextcloud</h1>
+<h1>Cloud interne avec Nextcloud</h1>
 <p>Déploiement d'un service de stockage Nextcloud sur Ubuntu Server pour l'entreprise fictive CentreCall, sécurisé par une politique de mots de passe, le chiffrement côté serveur et l'authentification à deux facteurs.</p>
 </header>
 <div class="cote">
@@ -98,7 +98,7 @@
 <section class="part" id="partie-9">
 <svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M10 8 h34 l12 12 v50 h-46 Z M44 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 28 h5 v5 h-5 Z M18 41 h5 v5 h-5 Z M18 54 h5 v5 h-5 Z" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M29 31 h18 M29 44 h18 M29 57 h12" stroke="#1d3fa8" stroke-width="2" fill="none"/><path d="M61.2 32.4 h33.6 v20.8 h-33.6 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M74.8 53.2 l-4 5.60 M81.2 53.2 l4 5.60 M66.8 59.2 h22.40" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M66 40 L54 36 M57.9 40.6 L54 36 L59.8 34.6" stroke="#b32121" stroke-width="2.4" fill="none"/></g></svg>
 <h2><span>9.</span> Résolution de nom</h2>
-<div class="texte"><p>Sur le contrôleur de domaine Windows Server mis en place lors d'un atelier précédent, nous créons dans l'outil DNS une zone de recherche directe <span class="k">centrecall.local</span>, avec un hôte A nommé « nextcloud » qui pointe vers l'adresse du serveur.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Résolution de nom</span> <small>(3 captures)</small><span class="vues"><img src="img/nextcloud-23.webp" width="748" height="504" alt="" loading="lazy"><img src="img/nextcloud-24.webp" width="582" height="663" alt="" loading="lazy"><img src="img/nextcloud-25.webp" width="1400" height="709" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/nextcloud-23.webp"><img src="img/nextcloud-23.webp" alt="Gestionnaire DNS : zone centrecall.local et hôte nextcloud vers 172.18.70.5." width="748" height="504" loading="lazy"></a><figcaption><b>Fig. 23</b> Enregistrement DNS du service.</figcaption></figure><p>Le poste client utilise ce contrôleur de domaine comme serveur DNS.</p><figure class="shot"><a href="img/nextcloud-24.webp"><img src="img/nextcloud-24.webp" alt="Propriétés IPv4 du poste client : serveur DNS préféré 172.18.70.2." width="582" height="663" loading="lazy"></a><figcaption><b>Fig. 24</b> Serveur DNS configuré sur le poste client.</figcaption></figure><p>Le service est alors accessible par son nom dans le navigateur.</p><figure class="shot"><a href="img/nextcloud-25.webp"><img src="img/nextcloud-25.webp" alt="Page de connexion de Nextcloud affichée à l&#x27;adresse nextcloud.centrecall.local." width="1400" height="709" loading="lazy"></a><figcaption><b>Fig. 25</b> Accès à Nextcloud par son nom.</figcaption></figure></div></details></div>
+<div class="texte"><p>Sur le contrôleur de domaine Windows Server mis en place lors d'un atelier précédent, nous créons dans l'outil DNS une zone de recherche directe <span class="k">centrecall.local</span>, avec un hôte A nommé « nextcloud » qui pointe vers l'adresse du serveur.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Résolution de nom</span> <small>(3 captures)</small><span class="vues"><img src="img/nextcloud-23.webp" width="748" height="504" alt="" loading="lazy"><img src="img/nextcloud-24.webp" width="582" height="663" alt="" loading="lazy"><img src="img/nextcloud-25.webp" width="1400" height="709" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/nextcloud-23.webp"><img src="img/nextcloud-23.webp" alt="Gestionnaire DNS : zone centrecall.local et hôte nextcloud vers 172.18.70.5." width="748" height="504" loading="lazy"></a><figcaption><b>Fig. 23</b> Enregistrement DNS du service.</figcaption></figure><p>Le poste client utilise ce contrôleur de domaine comme serveur DNS.</p><figure class="shot"><a href="img/nextcloud-24.webp"><img src="img/nextcloud-24.webp" alt="Propriétés IPv4 du poste client : serveur DNS préféré 172.18.70.2." width="582" height="663" loading="lazy"></a><figcaption><b>Fig. 24</b> Serveur DNS configuré sur le poste client.</figcaption></figure><p>Le service est alors accessible par son nom dans le navigateur.</p><figure class="shot"><a href="img/nextcloud-25.webp"><img src="img/nextcloud-25.webp" alt="Page de connexion de Nextcloud affichée à l&#x27;adresse nextcloud.centrecall.local." width="1400" height="709" loading="lazy"></a><figcaption><b>Fig. 25</b> Accès à Nextcloud par son nom.</figcaption></figure><p><b>Avec le recul :</b> le site est resté en HTTP, donc les mots de passe passaient en clair sur le réseau, et le pare-feu était désactivé. Aujourd'hui, je mettrais le site en HTTPS et je garderais ufw actif, avec seulement les ports utiles ouverts.</p></div></details></div>
 </section>
 </article>
 <nav class="pager" aria-label="Autres comptes rendus"><a href="superviz.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M12 8 h76 v52 h-76 Z M43.0 60 l-3 9 M57.0 60 l3 9 M28.0 70 h44" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M18 38 H32 L38 24 L46 48 L53 30 L58 38 H82" stroke="#b32121" stroke-width="3" fill="none"/></g></svg><span>Précédent</span> SUPERVIZ : superviser RIOCA avec Zabbix</a><a href="intranet-web-ftp.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M4 30 h13 l5 6 h18 v22 h-36 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M60 30 h13 l5 6 h18 v22 h-36 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M24 22 C36 8 62 8 74 21" stroke="#b32121" stroke-width="2.8" fill="none"/><path d="M68 14 L75 22 M73.7 14.1 L75 22 L67.4 19.6" stroke="#b32121" stroke-width="2.8" fill="none"/></g></svg><span>Suivant</span> Intranet web et FTP à accès restreints</a></nav>
@@ -107,6 +107,6 @@
 <footer>
 <p>© 2026 Maxime Forest</p>
 </footer>
-<script src="../feuille/feuille.js?v=16"></script>
+<script src="../feuille/feuille.js?v=17"></script>
 </body>
 </html>

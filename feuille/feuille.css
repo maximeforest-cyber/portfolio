@@ -210,7 +210,9 @@ code, .k { font-family: var(--code); font-size: .82em; overflow-wrap: anywhere; 
 .page { display: grid; grid-template-columns: minmax(0, 510px) minmax(0, 800px); gap: 0 64px; }
 .page > * { grid-column: 2; min-width: 0; }
 .page > .cote { grid-column: 1; grid-row: 1 / span 6; }
-.retour { padding-top: 18px; font: 600 21px/32px var(--main); }
+.retour { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; padding-top: 18px; font: 600 21px/32px var(--main); }
+.qui { font-weight: 400; color: var(--stylo); }
+.qui a { font-weight: 600; }
 .retour a { display: inline-block; padding: 6px 0; }
 .colle { position: sticky; top: 12px; }
 .colle .schema { max-height: calc(100vh - 200px); overflow: visible; }
@@ -373,6 +375,8 @@ footer a { display: inline-block; }
   .rub { padding: 32px 20px 12px; }
   .retour, .page { padding-left: 20px; padding-right: 20px; }
   .retour { padding-top: 10px; }
+  .qui { font-size: 18px; line-height: 26px; }
+  .qui a { padding: 3px 0; }
   .rub > h2 { font-size: 36px; line-height: 44px; }
   .annee { font-size: 26px; line-height: 36px; }
   .annee span { display: block; margin-left: 0; }

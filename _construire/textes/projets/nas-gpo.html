@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serveur NAS TrueNAS et GPO : les fichiers et les postes de RIOCA | Maxime Forest</title>
+<title>Serveur NAS TrueNAS et GPO | Maxime Forest</title>
 <meta name="description" content="Compte rendu des missions 7 et 8 : serveur NAS TrueNAS sur un Dell PowerEdge en RAID 1 matériel, joint à l&#x27;Active Directory, quatre partages SMB avec ACL, puis GPO pour les lecteurs réseau, le fond d&#x27;écran, le panneau de configuration et le déploiement de Firefox et VLC, avec 11 tests.">
 <meta name="author" content="Maxime Forest">
 <meta name="theme-color" content="#efe9df">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://forestmaxime-pf.fr/projets/nas-gpo.html">
-<meta property="og:title" content="Serveur NAS TrueNAS et GPO : les fichiers et les postes de RIOCA | Maxime Forest">
+<meta property="og:title" content="Serveur NAS TrueNAS et GPO | Maxime Forest">
 <meta property="og:description" content="Compte rendu des missions 7 et 8 : serveur NAS TrueNAS sur un Dell PowerEdge en RAID 1 matériel, joint à l&#x27;Active Directory, quatre partages SMB avec ACL, puis GPO pour les lecteurs réseau, le fond d&#x27;écran, le panneau de configuration et le déploiement de Firefox et VLC, avec 11 tests.">
 <meta property="og:image" content="https://forestmaxime-pf.fr/projets/img/apercu-nas-gpo.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,7 +43,7 @@
   <div class="wrap">
     <p class="crumb"><a href="../#projet-nas-gpo">← Projets et stages</a></p>
     <p class="kicker">Travaux pratiques · <b>octobre – novembre 2026</b> · en binôme</p>
-    <h1>Serveur NAS TrueNAS et GPO : les fichiers et les postes de RIOCA</h1>
+    <h1>Serveur NAS TrueNAS et GPO</h1>
     <p class="lead">Deux missions qui se suivent. D'abord un serveur de fichiers sur une vraie machine, joint au domaine, avec un dossier par utilisateur et par service. Ensuite des stratégies de groupe qui préparent chaque poste tout seul : lecteurs réseau, fond d'écran, restrictions et logiciels.</p>
     <dl class="facts"><div><dt>Contexte</dt><dd>RIOCA avait un contrôleur de domaine et des postes joints au domaine, mais aucun serveur de fichiers, et chaque poste se configurait à la main</dd></div><div><dt>Cadre</dt><dd>Missions 7 et 8 de 2<sup>e</sup> année de BTS SIO sur la maquette physique de RIOCA, en binôme, avec un compte rendu technique commun : j'ai monté le NAS, mon binôme les GPO, avec mon aide</dd></div><div><dt>Matériel</dt><dd>Serveur Dell PowerEdge T140 (contrôleur RAID PERC H330, deux disques de 1 To, SSD système), TrueNAS Community Edition 25.10.7, Windows Server 2025, poste Windows 11</dd></div><div><dt>Points clés</dt><dd>RAID 1, ZFS, SMB, ACL, Active Directory, Kerberos et NTP, GPO, préférences, déploiement de logiciels MSI, gpresult, observateur d'événements</dd></div><div><dt>Résultat</dt><dd>11 tests conformes : chacun ne voit que ses dossiers, les lecteurs se montent seuls, et Firefox et VLC s'installent au démarrage du poste</dd></div></dl>
     <ul class="tags"><li>TrueNAS</li><li>RAID</li><li>SMB</li><li>Active Directory</li><li>GPO</li><li>Windows Server</li></ul>

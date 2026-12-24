@@ -18,7 +18,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 16  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
+V = 17  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
@@ -176,6 +176,8 @@ def projet(m):
     tags = ', '.join(re.findall(r'<li>(.*?)</li>', tags))
     h = f'<a href="{doc[1]}">{titre}</a>' if doc and doc[1].endswith('.html') else titre
     corps = desc + (res[0] if res else '') + fiche.replace('<h4>', '<h5>').replace('</h4>', '</h5>') + f'<p class="outils"><b>Outils et notions :</b> {tags}</p>'
+    if ident == 'stage-pyroalliance':
+        corps += f'<p class="outils"><b>Compétences du BTS :</b> {competences.ligne("Stage au service informatique de Pyroalliance")}</p>'
     s = (f'<article class="projet" id="{ident}">\n{petit(VIGNETTES[ident])}\n<h4>{h}</h4>\n<p class="quand">{re.sub("(,| ·) 2026(?=,| ·|$)", "", meta)}</p>\n'
          f'<details><summary>En bref{vh(titre)}</summary><div class="fiche">{corps}</div></details>\n')
     if doc and not doc[1].endswith('.html'):
@@ -545,7 +547,7 @@ def compte_rendu(nom):
     page = tete(src, '../', f'projets/{nom}.html') + f"""<body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
 {FILTRE}
-<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a><span class="qui"><a href="../">Maxime Forest</a>, en recherche d'alternance pour septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a></span></p>
 <main class="page" id="contenu">
 <header class="titre">
 <p class="kicker">{kicker}</p>

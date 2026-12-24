@@ -20,15 +20,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Un proxy transparent pour filtrer Internet avec Squid, sur le portfolio de Maxime Forest">
-<link rel="icon" type="image/png" href="../favicon.png?v=16">
+<link rel="icon" type="image/png" href="../favicon.png?v=17">
 <link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../feuille/feuille.css?v=16">
+<link rel="stylesheet" href="../feuille/feuille.css?v=17">
 </head>
 <body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <svg class="reserve" aria-hidden="true" focusable="false"><filter id="tremble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
-<p class="retour"><a href="../#maquette">Revenir à la maquette</a></p>
+<p class="retour"><a href="../#maquette">Revenir à la maquette</a><span class="qui"><a href="../">Maxime Forest</a>, en recherche d'alternance pour septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a></span></p>
 <main class="page" id="contenu">
 <header class="titre">
 <p class="kicker">Travaux pratiques, décembre 2026, en binôme</p>
@@ -86,7 +86,7 @@ iptables -t nat -A PREROUTING -p tcp --dport 443 ! -d 172.19.100.4 -j REDIRECT -
 <section class="part" id="partie-6">
 <svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 8 h36 l12 12 v52 h-48 Z M62 8 v12 h12" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M33.6 28 L36.9 32.4 L44.6 21.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 42 L36.9 46.4 L44.6 35.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M33.6 56 L36.9 60.4 L44.6 49.95" stroke="#106a3e" stroke-width="3.4" fill="none"/><path d="M48 28 h18 M48 42 h18 M48 56 h14" stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg>
 <h2><span>6.</span> Les tests</h2>
-<div class="texte"><p>Le plus parlant : sur un poste qui ignore volontairement le proxy, Facebook est bloqué quand même.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Les tests</span> <small>(1 capture, 1 tableau)</small><span class="vues"><img src="img/proxy-04.webp" width="971" height="273" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/proxy-04.webp"><img src="img/proxy-04.webp" alt="PowerShell : curl.exe --noproxy avec facebook.com reçoit une réponse 302 de squid/6.13, avec une redirection vers la page de blocage, catégorie liste_noire." width="971" height="273" loading="lazy"></a><figcaption><b>Fig. 4</b> Sans proxy réglé, c'est tout de même Squid qui répond et renvoie vers la page de blocage.</figcaption></figure><div class="tw"><table class="t"><thead><tr><th scope="col">Test</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Site autorisé</td><td>La page s'affiche en HTTPS</td></tr><tr><td>Facebook, en liste noire</td><td>Page de blocage avec le motif</td></tr><tr><td>Contact du service informatique</td><td>Affiché sur la page, avec un bouton pour écrire</td></tr><tr><td>Site de paris</td><td>Bloqué par la catégorie des jeux d'argent</td></tr><tr><td>Recherche « casino »</td><td>Bloquée par le mot-clé</td></tr><tr><td>Recherche « casino supermarche »</td><td>Autorisée par la liste blanche</td></tr><tr><td>Même page demandée deux fois</td><td>La seconde fois, elle vient du cache</td></tr><tr><td>Outil qui ignore le proxy, en HTTP</td><td>Redirigé vers la page de blocage</td></tr><tr><td>Outil qui ignore le proxy, en HTTPS</td><td>Le certificat reçu vient bien du proxy</td></tr></tbody></table></div><p>Le journal de Squid montre le cache au travail : <span class="k">TCP_MISS</span> au premier accès, <span class="k">TCP_MEM_HIT</span> au second.</p></div></details></div>
+<div class="texte"><p>Le plus parlant : sur un poste qui ignore volontairement le proxy, Facebook est bloqué quand même, ici en HTTP.</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Les tests</span> <small>(1 capture, 1 tableau)</small><span class="vues"><img src="img/proxy-04.webp" width="971" height="273" alt="" loading="lazy"></span></summary><div class="depli"><figure class="shot"><a href="img/proxy-04.webp"><img src="img/proxy-04.webp" alt="PowerShell : curl.exe --noproxy avec facebook.com reçoit une réponse 302 de squid/6.13, avec une redirection vers la page de blocage, catégorie liste_noire." width="971" height="273" loading="lazy"></a><figcaption><b>Fig. 4</b> Sans proxy réglé, c'est tout de même Squid qui répond et renvoie vers la page de blocage.</figcaption></figure><div class="tw"><table class="t"><thead><tr><th scope="col">Test</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Site autorisé</td><td>La page s'affiche en HTTPS</td></tr><tr><td>Facebook, en liste noire</td><td>Page de blocage avec le motif</td></tr><tr><td>Contact du service informatique</td><td>Affiché sur la page, avec un bouton pour écrire</td></tr><tr><td>Site de paris</td><td>Bloqué par la catégorie des jeux d'argent</td></tr><tr><td>Recherche « casino »</td><td>Bloquée par le mot-clé</td></tr><tr><td>Recherche « casino supermarche »</td><td>Autorisée par la liste blanche</td></tr><tr><td>Même page demandée deux fois</td><td>La seconde fois, elle vient du cache</td></tr><tr><td>Outil qui ignore le proxy, en HTTP</td><td>Redirigé vers la page de blocage</td></tr><tr><td>Outil qui ignore le proxy, en HTTPS</td><td>Le certificat reçu vient bien du proxy</td></tr></tbody></table></div><p>Le journal de Squid montre le cache au travail : <span class="k">TCP_MISS</span> au premier accès, <span class="k">TCP_MEM_HIT</span> au second.</p></div></details></div>
 </section>
 <section class="part" id="partie-7">
 <svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M6 58 C30 60 60 52 62 34 C63 18 40 16 40 32 C40 50 66 56 94 26" stroke="#1d3fa8" stroke-width="3.4" fill="none"/><text x="74" y="24" fill="#b32121" font-family="Ecriture, cursive" font-size="32" font-weight="700" text-anchor="middle">?</text></g></svg>
@@ -102,6 +102,6 @@ iptables -t nat -A PREROUTING -p tcp --dport 443 ! -d 172.19.100.4 -j REDIRECT -
 <footer>
 <p>© 2026 Maxime Forest</p>
 </footer>
-<script src="../feuille/feuille.js?v=16"></script>
+<script src="../feuille/feuille.js?v=17"></script>
 </body>
 </html>

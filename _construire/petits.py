@@ -58,6 +58,28 @@ def cloche_(x, y, k=1, col=R):
     return P(f'M{x-16*k} {y+10*k} c{7*k} {-6*k} {2*k} {-28*k} {16*k} {-28*k} c{14*k} 0 {9*k} {22*k} {16*k} {28*k} Z M{x-5*k} {y+12*k} a{5*k} {5*k} 0 0 0 {10*k} 0', col, f=W)
 
 
+def place(x, y, a, h, k=1):
+    """Pose un morceau de dessin à (x, y), tourné de a degrés."""
+    return f'<g transform="translate({x} {y}) rotate({a}) scale({k})">{h}</g>'
+
+
+def caisse():
+    """La caisse à outils ouverte : tournevis, marteau, clé plate, et un câble réseau qui pend au bord."""
+    tournevis = (P('M-1.3 0 V-20 H1.3 V0', B, 1.7, W) + P('M-4.5 -36 C-4.5 -41 4.5 -41 4.5 -36 V-25 C4.5 -22 2.5 -22 2.5 -19 H-2.5 C-2.5 -22 -4.5 -22 -4.5 -25 Z', R, 1.7, W)
+                 + P('M-1.5 -36 V-26 M1.7 -36 V-26', R, 1.2))
+    marteau = (P('M-2.4 0 L-2 -30 H2 L2.4 0', B, 1.7, W)
+               + P('M-12 -38 H-6 V-36.5 H4 C10 -36.5 13 -33 14 -27 C11 -30 8 -30 4 -29.5 H-6 V-28 H-12 Z', R, 1.7, W))
+    plate = P('M-2.6 0 V-21 C-9 -24 -9 -33 -4 -37 V-29.5 L0 -27.5 L4 -29.5 V-37 C9 -33 9 -24 2.6 -21 V0', B, 1.7, W)
+    # la prise RJ45 en volume : manchon, dessus, côté, bout, contacts, languette
+    prise = (P('M-5 1.5 L-3.5 -1 H1 V5.5 H-5 Z', V_, 1.6, W) + P('M0 0 L4 -5 H18 L14 0 Z', B, 1.7, W) + P('M0 0 H14 V8 H0 Z', B, 1.7, W)
+             + P('M14 0 L18 -5 V3 L14 8 Z', B, 1.7, W) + P('M11 -.8 L14.6 -4.4 M8.6 -.8 L12.2 -4.4 M14 2.5 L18 -2.5', R, 1.2) + P('M2 8 L4 11 H10 L11 8', B, 1.4, W))
+    return place(1, -2, 0, (
+        P('M18 34 L24 10 H88 L82 34 Z', B, 1.7, W) + P('M46 10 C46 3 64 3 64 10', B, 2) + P('M4 44 L18 34 H82 L68 44 Z', B, 1.7, W)
+        + place(24, 46, -10, tournevis, .86) + place(41, 46, 3, marteau, .86) + place(58, 46, 12, plate, .86)
+        + P('M4 44 H68 V76 H4 Z', B, 1.7, W) + P('M68 44 L82 34 V66 L68 76 Z', B, 1.7, W) + P('M4 52 H68 L82 42', B, 1.3) + P('M31 48 h10 v9 h-10 Z', R, 1.7, W)
+        + P('M66 42 C68 34 76 33 78 40', V_, 2.8) + place(79, 45, 68, prise, .85)), 1.06)
+
+
 t = lambda x, y, s, col=B, z=18, a='middle', w=700: T(x, y, s, col, z, w, a)
 
 I = {
@@ -161,15 +183,7 @@ I = {
     'personne': bonhomme(50, 46, 1.55),
     # les rubriques de l'accueil : l'étiquette du cahier, les outils, un mot laissé sur une feuille
     'etiquette': P('M8 10 h84 v60 h-84 Z', R, 2.8, W) + P('M13 15 h74 v50 h-74 Z', B, 1.8) + t(50, 33, 'Maxime F.', B, 17) + P('M20 40 h60 M20 56 h60', B, 1.6) + t(50, 53, 'BTS SIO', R, 14),
-    # la caisse ouverte : couvercle, tournevis, marteau, clé plate, puis la façade et un câble réseau qui en sort
-    'outils': (P('M30 6 V0 H48 V6', B, 2.4) + P('M4 36 L11 6 H67 L74 36 L76 42 H2 Z', B, 2.4, W) + P('M4 36 H74', B, 1.6)
-               + P('M15 11 h8 v14 h-8 Z', R, 2.2, W) + P('M19 15 v6', R, 1.6) + P('M19 25 V44', B, 2.8)
-               + P('M34 18 h5 V44 h-5 Z', B, 2, W) + P('M28 10 H42 C46 10 48 13 49 17 C45 16 44 18 42 18 H28 Z', R, 2.2, W)
-               + P('M58 44 V26 C53 23 52 15 56 11 V18 H62 V11 C66 15 65 23 61 26 V44', B, 2, W)
-               + P('M67 46 C66 28 90 24 90 46', V_, 4)
-               + P('M2 42 H76 V77 H2 Z M2 50 H76', B, 2.4, W) + P('M33 46 h12 v10 h-12 Z', R, 2.2, W)
-               + P('M86.5 44 h7 v7 h-7 Z', V_, 2, W) + P('M81 51 h18 v24 h-18 Z', B, 2.2, W) + P('M87 51 v10 h6 v-10', B, 1.8)
-               + P('M84.5 67 v7 M88.2 67 v7 M91.8 67 v7 M95.5 67 v7', R, 1.7)),
+    'outils': caisse(),
     'mot': P('M22 8 h56 v52 l-12 12 h-44 Z M78 60 h-12 v12', f=W) + P('M30 4 v9 M40 4 v9 M50 4 v9 M60 4 v9 M70 4 v9', B, 2.2) + t(50, 33, 'Écrivez-', R, 14) + t(50, 48, 'moi !', R, 14) + P('M29 58 h24', B, 2),
     'bulle': P('M12 12 H88 V54 H46 L30 72 V54 H12 Z', f=W) + P('M24 26 H76 M24 38 H60', R, 2.4),
     'depart': P('M12 68 H88', B, 2.6) + P('M30 68 V12', B, 3.2) + P('M30 14 C44 6 54 22 74 14 V40 C54 48 44 32 30 40', R, 2.8, W),

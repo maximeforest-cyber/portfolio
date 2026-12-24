@@ -16,6 +16,10 @@ ENTETE = {'A3': 'NOM et prénom : FOREST Maxime', 'A4': 'Centre de formation : L
           'G4': '☒ SISR', 'A5': f'Adresse URL du portfolio : {URL}'}
 DOCS = {'Stage': f'Rapport de stage : {URL[8:]}rapport-de-stage-maxime-forest.pdf', 'Veille': f'Fiches et attestations : {URL[8:]}#veille'}
 
+for page, nom, _, comp in FORMATION + ANNEE_1 + ANNEE_2:
+    assert set(comp) <= set(INTITULES), f'compétence inconnue : {nom}'
+    assert not page or (ICI / f'textes/projets/{page}.html').exists(), f'page inconnue : {page}'
+
 src = zipfile.ZipFile(ICI / 'tableau-e5-modele-2026.xlsx')
 x = src.read('xl/worksheets/sheet1.xml').decode()
 avant, corps, apres = re.match(r'(.*<sheetData>)(.*)(</sheetData>.*)', x, re.S).groups()
@@ -56,7 +60,12 @@ for titre, modele, places, liste in ((None, 10, 0, FORMATION), (19, 21, 2, ANNEE
         sortie.append(r); n += 1
 apres = apres.replace('A19:H19', f'A{titres[0]}:H{titres[0]}').replace('A27:H27', f'A{titres[1]}:H{titres[1]}')
 x = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="A1:AQ{n}"', avant) + ''.join(sortie) + apres
+classeur = src.read('xl/workbook.xml').decode()
+assert '$A$1:$H$35<' in classeur
+change = {'xl/worksheets/sheet1.xml': x, 'xl/workbook.xml': classeur.replace('$A$1:$H$35<', f'$A$1:$H${max(n, 35)}<'),
+          # sans les noms des auteurs du modèle
+          'docProps/core.xml': re.sub(r'(<(dc:creator|cp:lastModifiedBy)>)[^<]*', r'\1', src.read('docProps/core.xml').decode())}
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for i in src.infolist():
-        z.writestr(i.filename, x if i.filename == 'xl/worksheets/sheet1.xml' else src.read(i.filename))
-print(sys.argv[1], f'{len(FORMATION) + len(ANNEE_1) + len(ANNEE_2)} réalisations')
+        z.writestr(i.filename, change.get(i.filename) or src.read(i.filename))
+print(sys.argv[1], f'{len(FORMATION) + len(ANNEE_1) + len(ANNEE_2)} réalisations. Modèle de la session 2026 : vérifier celui de ta session avant de le rendre.')

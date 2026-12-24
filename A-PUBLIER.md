@@ -19,6 +19,38 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
 | jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
 
+## 2026-12-24 : Audit Active Directory : de 85 à 30 sur 100
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/projets/audit-ad.html
+- Image proposée : projets/img/apercu-audit-ad.jpg
+
+L'audit de l'Active Directory de notre maquette de BTS est terminé : le score de risque PingCastle est passé de 85 à 30 sur 100 (plus le score est bas, mieux c'est).
+
+Nous l'avons fait en binôme, en trois audits : 85 le 12 novembre, 43 le 20 novembre, 30 le 4 décembre. L'objectif était de passer sous 59.
+
+Le compte rendu explique chaque correction, le test qui montre que rien n'est cassé, et ce qui reste à faire.
+
+## 2026-12-24 : Un proxy transparent pour filtrer Internet
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/projets/proxy.html
+- Image proposée : projets/img/apercu-proxy.jpg
+
+Nouveau compte rendu sur mon portfolio : un proxy transparent, monté en binôme sur la maquette de notre entreprise fictive.
+
+Personne n'a à régler son navigateur : le trafic web est dirigé vers un serveur Debian avec Squid et SquidGuard, qui laisse passer ou bloque le site demandé. Neuf tests vérifient le résultat.
+
+## 2026-12-24 : Site de Poche : héberger et protéger le site d'un client
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/projets/sitedepoche.html
+- Image proposée : projets/img/apercu-sitedepoche.jpg
+
+J'ai ajouté à mon portfolio le côté technique de ma micro-entreprise, Site de Poche.
+
+Le site d'un client est hébergé chez Cloudflare, avec un espace de gestion protégé par un code reçu par e-mail et une copie de sauvegarde chaque lundi. La page dit aussi les limites de ce que j'ai mis en place.
+
 ## 2026-12-24 : Une animation d'entrée : un bureau, puis mon cahier s'ouvre
 
 - Statut : à relire
@@ -35,7 +67,7 @@ Le bureau est modélisé en 3D avec Blender, puis affiché dans la page sans auc
 
 - Statut : à relire
 - Lien : https://forestmaxime-pf.fr/
-- Image proposée : aucune (une capture de l'accueil sera à prendre sur le site en ligne)
+- Image proposée : projets/img/apercu-accueil.jpg
 
 J'ai refait la présentation de mon portfolio : c'est maintenant une feuille de TP.
 
@@ -43,13 +75,13 @@ Papier quadrillé, marge rouge, stylo bleu. L'accueil est le schéma de la maque
 
 Chaque compte rendu commence par un schéma et l'essentiel en quelques lignes. Les configurations, les captures et les tests se déplient ensuite, pour ceux qui veulent vérifier.
 
-Le site reste statique : aucun cookie, aucun traceur, aucune ressource externe. Je l'ai fait avec l'assistance d'une IA, et c'est écrit dans la fiche du projet.
+Je l'ai fait avec l'assistance d'une IA, et c'est écrit sur le site.
 
 ## 2026-12-23 : SUPERVIZ : superviser l'infrastructure avec Zabbix (projet de BTS)
 
 - Statut : à relire
-- Lien : https://forestmaxime-pf.fr/#projet-superviz
-- Image proposée : aucune
+- Lien : https://forestmaxime-pf.fr/projets/superviz.html
+- Image proposée : projets/img/apercu-superviz.jpg
 
 Notre serveur de supervision est en production depuis le 15 décembre.
 
@@ -57,7 +89,7 @@ SUPERVIZ est un projet de BTS SIO mené en binôme, dont je suis chef de projet 
 
 Côté organisation, j'ai découpé le projet en 30 tâches sur quatre séances, avec un diagramme de Gantt et un tableau de suivi. Côté technique : des agents Linux et Windows chiffrés par clé partagée, du SNMPv3 sur les équipements Cisco et le pare-feu Zyxel, et des alertes vérifiées sur des e-mails réellement reçus.
 
-Une sauvegarde ne vaut que si on sait la restaurer : nous avons donc restauré la base dans une base de test avant de conclure. Il reste à finaliser la documentation technique.
+Une sauvegarde ne vaut que si on sait la restaurer : nous avons donc restauré la base dans une base de test avant de conclure.
 
 ## 2026-12-01 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
 
@@ -159,7 +191,7 @@ La fiche complète est sur mon portfolio : https://forestmaxime-pf.fr/#veille-dm
 
 ## 2026-11-20 : Audit de sécurité de l'Active Directory avec PingCastle (projet de BTS, en cours)
 
-- Statut : à relire (mieux vaut peut-être attendre le contre-audit, après la séance du 26/11, pour poster avec la note finale)
+- Statut : à ne pas publier (remplacée par l'entrée du 24/12, avec la note finale)
 - Lien : https://forestmaxime-pf.fr/projets/audit-ad.html
 - Image proposée : projets/img/audit-ad-03.webp (la note de 85 sur 100 dans PingCastle), ou projets/img/apercu-audit-ad.jpg
 

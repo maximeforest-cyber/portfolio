@@ -1,13 +1,12 @@
 // L'entrée du site : un bureau vu du dessus, la caméra descend vers le cahier, il s'ouvre et sa page devient la page d'accueil.
 // Le bureau est une image calculée dans Blender (_outils/bureau), posée sur son relief pour que la caméra puisse bouger. Le cahier s'ouvre en direct.
-// Elle joue à la première visite et à chaque actualisation, jamais en revenant d'une autre page ; « ?bureau » dans l'adresse la rejoue aussi. Sans WebGL 2, sans carte graphique ou si les images tardent, il n'y a pas d'entrée.
+// Elle joue à chaque arrivée depuis l'extérieur (Google, LinkedIn, adresse tapée) et à chaque actualisation, jamais en venant d'une autre page du site ni avec le bouton Retour ; « ?bureau » dans l'adresse la joue toujours. Sans WebGL 2, sans carte graphique ou si les images tardent, il n'y a pas d'entrée.
 (function () {
   'use strict';
   var version = document.currentScript.src.split('?')[1] || '';
-  var vue = false;
-  try { vue = localStorage.getItem('entree') === 'vue'; } catch (e) { vue = true; } // mémoire bloquée : pas d'entrée, plutôt qu'une entrée à chaque page
   var trajet = performance.getEntriesByType('navigation')[0], actualisee = !!trajet && trajet.type === 'reload';
-  if (!actualisee && (location.hash || (vue && !/[?&]bureau\b/.test(location.search)))) { return; }
+  var interne = document.referrer.indexOf(location.origin + '/') === 0 || (!!trajet && trajet.type === 'back_forward');
+  if (!actualisee && (location.hash || (interne && !/[?&]bureau\b/.test(location.search)))) { return; }
   var racine = document.documentElement;
   var scene = document.createElement('canvas');
   var gl = scene.getContext('webgl2', { antialias: true, alpha: true, failIfMajorPerformanceCaveat: true });
@@ -245,7 +244,6 @@
 
   function jouer(photos) {
     if (fini) { return; }
-    try { localStorage.setItem('entree', 'vue'); } catch (e) { /* « ?bureau » seulement */ }
     W = racine.clientWidth; H = innerHeight;
     // la page du cahier est plus haute que l'écran (ou plus large, sur un téléphone) : l'écran en montre le haut
     P = { l: Math.max(W, H * PAGE.l / PAGE.h) }; P.h = P.l * PAGE.h / PAGE.l; P.x = Math.round((P.l - W) / 2);

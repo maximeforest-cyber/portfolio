@@ -19,6 +19,18 @@ Une entrée par nouveauté du site, la plus récente en haut. Les posts sont pub
 | mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
 | jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
 
+## 2026-12-24 : Une animation d'entrée : un bureau, puis mon cahier s'ouvre
+
+- Statut : à relire
+- Lien : https://forestmaxime-pf.fr/?bureau (rejoue l'animation à chaque fois)
+- Image proposée : feuille/entree/large-loin.webp
+
+Mon portfolio a maintenant une entrée : un bureau vu du dessus, avec mon PC, ma souris, des stylos et un cahier. La vue descend vers le cahier, il s'ouvre, et on arrive sur l'accueil.
+
+Elle dure moins de cinq secondes, se joue une seule fois, à la première visite, et un clic suffit pour la passer.
+
+Le bureau est modélisé en 3D avec Blender, puis affiché dans la page sans aucune ressource externe. Je l'ai fait avec l'assistance d'une IA.
+
 ## 2026-12-23 : Mon portfolio devient une feuille de TP
 
 - Statut : à relire

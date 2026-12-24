@@ -17,7 +17,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 8  # à augmenter à chaque changement de feuille/feuille.css ou feuille/feuille.js (cache de Cloudflare)
+V = 14  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
@@ -64,7 +64,7 @@ def tete(src, base, source):
 <meta name="author" content="Maxime Forest">
 <meta name="theme-color" content="#ffffff">
 {partage}
-<link rel="icon" type="image/png" href="{base}favicon.png">
+<link rel="icon" type="image/png" href="{base}favicon.png?v={V}">
 <link rel="preload" href="{base}feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}feuille/feuille.css?v={V}">
@@ -277,7 +277,9 @@ def rub(ident, titre, corps, cls=''):
     return f'<section class="rub{cls}" id="{ident}">\n<h2>{titre}{petit(RUB[ident])}</h2>\n<div class="corps">\n{corps}\n</div>\n</section>\n'
 
 
-page = tete(ACCUEIL, '', 'index.html') + f'''<body class="accueil">
+# L'entrée : du papier en 3D, avant l'accueil
+ENTREE = f'<script src="feuille/entree.js?v={V}"></script>\n'
+page = tete(ACCUEIL, '', 'index.html').replace('<link rel="stylesheet"', ENTREE + '<link rel="stylesheet"') + f'''<body class="accueil">
 {FILTRE}
 <a class="saut" href="#contenu">Aller au contenu</a>
 <main id="contenu">

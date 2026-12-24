@@ -457,9 +457,13 @@ footer a { display: inline-block; }
   .gb svg, .gs { width: 560px; }
 }
 
+/* --- l'entrée : le bureau et le cahier qui s'ouvre (feuille/entree.js) --- */
+.entree-scene { position: fixed; inset: 0; z-index: 9; width: 100%; height: 100%; background: #dcc3a0; }
+.entree-scene.partie { opacity: 0; transition: opacity .24s; pointer-events: none; }
+
 @media print {
   body, .accueil main { background: none; }
-  .saut, .retour, .vues, .tout, .pager, .pause { display: none; }
+  .saut, .retour, .vues, .tout, .pager, .pause, .entree-scene { display: none; }
   .page, .une, .rub { display: block; }
   .colle { position: static; }
   .petit { max-height: 24cm; width: auto; margin: 0 auto; }

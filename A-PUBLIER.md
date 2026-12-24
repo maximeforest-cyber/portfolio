@@ -85,7 +85,7 @@ Je l'ai fait avec l'assistance d'une IA, et c'est écrit sur le site.
 
 Notre serveur de supervision est en production depuis le 15 décembre.
 
-SUPERVIZ est un projet de BTS SIO mené en binôme, dont je suis chef de projet : un serveur Zabbix surveille les serveurs, les switchs, les routeurs et le pare-feu de RIOCA, une entreprise fictive, et prévient le technicien responsable par e-mail quand un seuil est dépassé.
+SUPERVIZ est un projet de BTS SIO mené en binôme, dont j'étais chef de projet : un serveur Zabbix surveille les serveurs, les switchs, les routeurs et le pare-feu de RIOCA, une entreprise fictive, et prévient le technicien responsable par e-mail quand un seuil est dépassé.
 
 Côté organisation, j'ai découpé le projet en 30 tâches sur quatre séances, avec un diagramme de Gantt et un tableau de suivi. Côté technique : des agents Linux et Windows chiffrés par clé partagée, du SNMPv3 sur les équipements Cisco et le pare-feu Zyxel, et des alertes vérifiées sur des e-mails réellement reçus.
 

@@ -8,6 +8,7 @@ import html
 import re
 from html.parser import HTMLParser
 from pathlib import Path
+import competences
 from croquis import au_stylo, fichiers
 from dessin import *
 from figures import FIGURES
@@ -127,7 +128,7 @@ nn = [note(845,168,'HSRP',K['hsrp'],'un 2e accès à Internet'),note(845,236,'GL
  note(1240,500,'802.1X',K['x'],['le VLAN de','son service']),note(1018,585,'Spanning Tree',K['stp'],'des liens de secours'),
  note(1130,112,'Homelab',K['lab'],['un ancien PC','devenu serveur']),note(1290,185,'Stage',K['stage'],'Pyroalliance'),
  note(440,822,'MAC flooding',K['mac'],'sur un réseau de test'),note(650,822,'GLPI',K['glpi'],'un serveur dans Azure'),
- note(845,822,'Homelab n°2',K['lab2'],'un petit SI défendu'),note(1045,822,'Site de Poche',K['poche'],'mes clients'),note(1245,822,'1re année',K['un'],'8 projets')]
+ note(845,822,'Homelab n°2',K['lab2'],'un petit SI défendu'),note(1045,822,'Site de Poche',K['poche'],'un site client'),note(1245,822,'1re année',K['un'],'8 projets')]
 t = (T(680,100,'Internet',B,24,600,'middle')+T(1050,62,'Chez moi',B,21)+T(1275,62,'En entreprise',B,21)+T(1010,293,'2e étage',B,19)
  +T(1010,474,'1er étage',B,19)+T(1010,654,'Rez-de-chaussée',B,19)+T(440,742,'Schéma simplifié',B,18,400)+''.join(b for a,b in nn))
 PC = svg('stylo', (426,26,984,844), g+''.join(a for a,b in nn), t, 'class="dessin grand"')
@@ -529,6 +530,8 @@ def compte_rendu(nom):
             schema = schema.replace(f'aria-label="{legende}"', f'aria-label="{legende[0]}"')
             legende = ''.join(f'<span class="e e{i}">{x}</span>' for i, x in enumerate(legende))
 
+    comp_bts = competences.ligne(nom)
+    comp_bts = comp_bts and f'<p class="outils"><b>Compétences du BTS :</b> {comp_bts}</p>\n'
     article = un(r'<article>(.*?)<nav class="pager"')
     parties, pris = '', {vignette(nom)} if nom != 'hsrp' else set()
     for n, tit, corps in re.findall(r'<div class="part" id="partie-(\d+)">\s*<h2><span class="n">\d+</span>(.*?)</h2>(.*?)</div>\s*(?=<div class="part"|$)', article, re.S):
@@ -558,7 +561,7 @@ def compte_rendu(nom):
 <div class="faits">
 {faits}
 <p class="outils"><b>Outils et notions :</b> {mots}</p>
-</div>
+{comp_bts}</div>
 <article class="suite-cr">
 {parties}</article>
 <nav class="pager" aria-label="Autres comptes rendus">{pager}</nav>

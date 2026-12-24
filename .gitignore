@@ -2,3 +2,5 @@
 # Dossier de travail de la refonte (essais, vidéos lourdes) : jamais dans le dépôt
 refonte/
 __pycache__/
+# Adresse et téléphone du CV à envoyer
+contact-prive*

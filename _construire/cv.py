@@ -6,7 +6,7 @@
 Le texte n'est écrit qu'une fois : c'est le bloc <div class="cv"> de textes/index.html.
 Le fichier privé reste hors du dépôt (Téléchargements de Windows, dossier CV-a-envoyer) : deux lignes de contact, puis la rubrique qui remplace « Langues » (titre, texte).
 """
-import re, subprocess, sys, tempfile
+import re, shutil, subprocess, sys, tempfile
 from html import escape
 from pathlib import Path
 
@@ -25,7 +25,10 @@ if len(sys.argv) > 2:
     fin = cv.rindex('</p>', 0, cv.index('</div>', debut)) + 4
     cv = cv[:debut] + ''.join(f'<p class="cv-contact">{escape(c)}</p>' for c in (c1, c2)) + cv[fin:]
     cv = cv[:cv.index('<h2>Langues')] + f'<h2>{escape(titre)}</h2><p>' + re.sub(r'(\w+ :)', r'<b>\1</b>', escape(texte)) + '</p></div>'
-for mot, lien in (('forestmaxime-pf.fr', 'https://forestmaxime-pf.fr/'), ('sitedepoche.fr', 'https://sitedepoche.fr/')):
+for mot, lien in (('forestmaxime-pf.fr', 'https://forestmaxime-pf.fr/'), ('sitedepoche.fr', 'https://sitedepoche.fr/'),
+                  ('linkedin.com/in/maxime-forest-cyber', 'https://www.linkedin.com/in/maxime-forest-cyber/')):
+    if f'{mot}</a>' in cv:      # déjà un lien dans la version publique
+        continue
     cv = cv.replace(mot, f'<a href="{lien}">{mot}</a>', 1)
 cv = re.sub(r'(?<![:\w.])([\w.]+@[\w.]+\w)', r'<a href="mailto:\1">\1</a>', cv, count=1)
 
@@ -62,16 +65,18 @@ li i {{ font-style: normal; color: #1d3fa8; font-weight: 800 }}
 sup {{ font-size: 70%; line-height: 0 }}
 </style></head><body>{feuille}{cv}</body></html>'''
 with tempfile.TemporaryDirectory() as d:
+    pdf = Path(d) / 'cv.pdf'
     f = Path(d) / 'cv.html'
     f.write_text(page)
     subprocess.run([NAVIGATEUR, '--no-sandbox', '--no-pdf-header-footer', '--virtual-time-budget=3000', '--allow-file-access-from-files',
-                    f'--print-to-pdf={Path(sys.argv[1]).resolve()}', f.as_uri()], check=True, stderr=subprocess.DEVNULL, timeout=60)
+                    f'--print-to-pdf={pdf}', f.as_uri()], check=True, stderr=subprocess.DEVNULL, timeout=60)
 
-# Les deux défauts déjà vus : une 2e page, et un texte mal lu par les logiciels de tri (mots collés, nom à la fin).
-texte = lambda *o: subprocess.run(['pdftotext', *o, sys.argv[1], '-'], check=True, capture_output=True, text=True).stdout
-brut, mots = texte('-raw'), len(texte().split())
-if brut.count('\f') != 1:
-    sys.exit(f"{sys.argv[1]} : {brut.count(chr(12))} pages au lieu d'une, raccourcir le CV")
-if not brut.startswith('Maxime Forest') or abs(len(brut.split()) - mots) > 3:
-    sys.exit(f'{sys.argv[1]} : texte mal lu ({len(brut.split())} mots au lieu de {mots}), commence par {brut[:30]!r}')
-print(sys.argv[1], ': une page,', mots, 'mots')
+    # Les deux défauts déjà vus : une 2e page, et un texte mal lu par les logiciels de tri (mots collés, nom à la fin).
+    texte = lambda *o: subprocess.run(['pdftotext', *o, pdf, '-'], check=True, capture_output=True, text=True).stdout
+    brut, mots = texte('-raw'), len(texte().split())
+    if brut.count('\f') != 1:
+        sys.exit(f"{sys.argv[1]} : {brut.count(chr(12))} pages au lieu d'une, raccourcir le CV")
+    if not brut.startswith('Maxime Forest') or abs(len(brut.split()) - mots) > 3:
+        sys.exit(f'{sys.argv[1]} : texte mal lu ({len(brut.split())} mots au lieu de {mots}), commence par {brut[:30]!r}')
+    shutil.copyfile(pdf, sys.argv[1])      # seulement si le contrôle est bon
+    print(sys.argv[1], ': une page,', mots, 'mots')

@@ -161,7 +161,15 @@ I = {
     'personne': bonhomme(50, 46, 1.55),
     # les rubriques de l'accueil : l'étiquette du cahier, les outils, un mot laissé sur une feuille
     'etiquette': P('M8 10 h84 v60 h-84 Z', R, 2.8, W) + P('M13 15 h74 v50 h-74 Z', B, 1.8) + t(50, 33, 'Maxime F.', B, 17) + P('M20 40 h60 M20 56 h60', B, 1.6) + t(50, 53, 'BTS SIO', R, 14),
-    'outils': P('M17 6 h10 v18 h-10 Z', R, 2.6, W) + P('M22 24 V42', B, 3) + P('M75 42 V24 C68 21 67 11 73 6 V15 H81 V6 C87 11 86 21 79 24 V42', f=W) + P('M36 42 V27 H64 V42', B, 4) + P('M8 42 H92 V74 H8 Z M8 54 H92', f=W) + P('M44 49 h12 v11 h-12 Z', R, 2.6, W),
+    # la caisse ouverte : couvercle, tournevis, marteau, clé plate, puis la façade et un câble réseau qui en sort
+    'outils': (P('M30 6 V0 H48 V6', B, 2.4) + P('M4 36 L11 6 H67 L74 36 L76 42 H2 Z', B, 2.4, W) + P('M4 36 H74', B, 1.6)
+               + P('M15 11 h8 v14 h-8 Z', R, 2.2, W) + P('M19 15 v6', R, 1.6) + P('M19 25 V44', B, 2.8)
+               + P('M34 18 h5 V44 h-5 Z', B, 2, W) + P('M28 10 H42 C46 10 48 13 49 17 C45 16 44 18 42 18 H28 Z', R, 2.2, W)
+               + P('M58 44 V26 C53 23 52 15 56 11 V18 H62 V11 C66 15 65 23 61 26 V44', B, 2, W)
+               + P('M67 46 C66 28 90 24 90 46', V_, 4)
+               + P('M2 42 H76 V77 H2 Z M2 50 H76', B, 2.4, W) + P('M33 46 h12 v10 h-12 Z', R, 2.2, W)
+               + P('M86.5 44 h7 v7 h-7 Z', V_, 2, W) + P('M81 51 h18 v24 h-18 Z', B, 2.2, W) + P('M87 51 v10 h6 v-10', B, 1.8)
+               + P('M84.5 67 v7 M88.2 67 v7 M91.8 67 v7 M95.5 67 v7', R, 1.7)),
     'mot': P('M22 8 h56 v52 l-12 12 h-44 Z M78 60 h-12 v12', f=W) + P('M30 4 v9 M40 4 v9 M50 4 v9 M60 4 v9 M70 4 v9', B, 2.2) + t(50, 33, 'Écrivez-', R, 14) + t(50, 48, 'moi !', R, 14) + P('M29 58 h24', B, 2),
     'bulle': P('M12 12 H88 V54 H46 L30 72 V54 H12 Z', f=W) + P('M24 26 H76 M24 38 H60', R, 2.4),
     'depart': P('M12 68 H88', B, 2.6) + P('M30 68 V12', B, 3.2) + P('M30 14 C44 6 54 22 74 14 V40 C54 48 44 32 30 40', R, 2.8, W),

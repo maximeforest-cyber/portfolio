@@ -2,26 +2,29 @@
 
 Une entrée par nouveauté du site, la plus récente en haut. Les posts sont publiés avec Claude Desktop, après relecture. Format : voir `AGENTS.md`, partie 4.
 
-**Calendrier proposé** (2 posts par semaine, le soir vers 18 h 30 : le lancement du homelab, posté vers 22-23 h, a fait 80 à 90 impressions, le post Cato de 9 h seulement 4) :
+**Tri du 24/12/2026** : 13 posts gardés, un par semaine, le mardi à 18 h 30. Leurs textes ont été réécrits et relus ; ils remplacent les textes ci-dessous et ne sont pas dans ce dépôt (dossier `~/linkedin-posts/`, avec la consigne pour Claude Desktop). Images : `projets/img/linkedin-*.jpg` et `apercu-*.jpg`.
 
 | Date | Post |
 |---|---|
-| mer. 28/10, 18 h 30 | Homelab, étape 2 : le socle logiciel |
-| ven. 30/10, 18 h 30 | Le Zero Trust, que j'appliquais déjà pour un client |
-| mar. 03/11 | Homelab, étape 3 : l'accès à distance |
-| jeu. 05/11 | Homelab, étape 4 : l'audit DNS et courrier |
-| mar. 10/11 | Homelab, étape 5 : l'audit web |
-| jeu. 12/11 | Nouvelle veille : la sécurité de la messagerie |
-| mar. 17/11 | Homelab, étape 6 : l'historique des audits et la sauvegarde |
-| jeu. 19/11 | Homelab, étape 7 : la surveillance des sites de mes clients |
-| mar. 24/11 | Homelab, étape 8 : les rapports aux couleurs de Site de Poche |
-| jeu. 26/11 | Homelab, étape 9 : une IA locale sur la carte graphique du labo |
-| mar. 01/12 | Homelab, étape 10 : des services dans Docker, avec un vrai certificat |
-| jeu. 03/12 | Homelab : tout le labo en un schéma cliquable |
+| 05/01/2027 | Présentation et portfolio en feuille de TP |
+| 12/01/2027 | ArchiSite |
+| 19/01/2027 | HSRP |
+| 26/01/2027 | SUPERVIZ |
+| 02/02/2027 | Audit Active Directory |
+| 09/02/2027 | 802.1X et RADIUS |
+| 16/02/2027 | Serveur NAS et GPO |
+| 23/02/2027 | Homelab n°2, étape 2 |
+| 02/03/2027 | Veille : la nouvelle norme DMARC |
+| 09/03/2027 | Proxy transparent |
+| 16/03/2027 | Homelab, étape 10 |
+| 23/03/2027 | MAC flooding |
+| 30/03/2027 | Spanning Tree |
+
+Une nouveauté qui passe devant décale un post, ou sort le jeudi de la même semaine. Le soir vers 18 h 30 : le lancement du homelab, posté vers 22-23 h, a fait 80 à 90 impressions, le post Cato de 9 h seulement 4.
 
 ## 2026-12-24 : Audit Active Directory : de 85 à 30 sur 100
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 02/02/2027
 - Lien : https://forestmaxime-pf.fr/projets/audit-ad.html
 - Image proposée : projets/img/apercu-audit-ad.jpg
 
@@ -33,7 +36,7 @@ Le compte rendu donne chaque correction avec son test, et ce qui reste à faire.
 
 ## 2026-12-24 : Un proxy transparent pour filtrer Internet
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 09/03/2027
 - Lien : https://forestmaxime-pf.fr/projets/proxy.html
 - Image proposée : projets/img/apercu-proxy.jpg
 
@@ -43,7 +46,7 @@ Personne n'a à régler son navigateur : le trafic web est dirigé vers un serve
 
 ## 2026-12-24 : Site de Poche : héberger et protéger le site d'un client
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Lien : https://forestmaxime-pf.fr/projets/sitedepoche.html
 - Image proposée : projets/img/apercu-sitedepoche.jpg
 
@@ -53,7 +56,7 @@ Le site d'un client est hébergé chez Cloudflare, avec un espace de gestion pro
 
 ## 2026-12-24 : Une animation d'entrée : un bureau, puis mon cahier s'ouvre
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Lien : https://forestmaxime-pf.fr/?bureau (rejoue l'animation à chaque fois)
 - Image proposée : feuille/entree/large-loin.webp
 
@@ -65,7 +68,7 @@ Le bureau est modélisé en 3D avec Blender, puis affiché dans la page sans auc
 
 ## 2026-12-23 : Mon portfolio devient une feuille de TP
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 05/01/2027, dans le post de présentation
 - Lien : https://forestmaxime-pf.fr/
 - Image proposée : projets/img/apercu-accueil.jpg
 
@@ -79,7 +82,7 @@ Je l'ai fait avec l'assistance d'une IA, et c'est écrit sur le site.
 
 ## 2026-12-23 : SUPERVIZ : superviser l'infrastructure avec Zabbix (projet de BTS)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 26/01/2027
 - Lien : https://forestmaxime-pf.fr/projets/superviz.html
 - Image proposée : projets/img/apercu-superviz.jpg
 
@@ -93,7 +96,7 @@ Une sauvegarde ne vaut que si on sait la restaurer : nous avons donc restauré l
 
 ## 2026-12-01 : Veille, sujet 3 : DMARC devient une norme (RFC 9989)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 02/03/2027
 - Lien : https://forestmaxime-pf.fr/#veille-rfc-9989
 - Image proposée : aucune
 
@@ -107,7 +110,7 @@ J'ai aussi relevé le DMARC de 84 domaines connus : 29 gardent au moins une bali
 
 ## 2026-11-28 : GLBP : faire travailler les deux routeurs Internet
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Lien : https://forestmaxime-pf.fr/projets/glbp.html
 - Image proposée : projets/img/glbp-03.webp
 
@@ -119,7 +122,7 @@ Ce que j'en retiens surtout : sur notre maquette, le pare-feu est le seul client
 
 ## 2026-11-27 : MAC flooding : saturer un switch, puis le protéger
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 23/03/2027
 - Lien : https://forestmaxime-pf.fr/projets/mac-flooding.html
 - Image proposée : projets/img/mac-flooding-04.webp
 
@@ -133,7 +136,7 @@ Pour finir, nous avons protégé le port avec port-security : 2 adresses MAC au 
 
 ## 2026-11-27 : Infra-Site : le planning prévu et réel
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Lien : https://forestmaxime-pf.fr/projets/infra-site.html#partie-1
 - Image proposée : aucune (le diagramme est en HTML dans la page ; une capture d'écran de la page est possible)
 
@@ -145,7 +148,7 @@ Comparer le prévu et le réel, c'est ce qui permet de mieux estimer le projet s
 
 ## 2026-11-27 : HSRP : un deuxième accès à Internet
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 19/01/2027
 - Lien : https://forestmaxime-pf.fr/projets/hsrp.html
 - Image proposée : projets/img/hsrp-13.webp
 
@@ -161,7 +164,7 @@ Maquette sur Packet Tracer, puis mise en place sur les routeurs Cisco et le pare
 
 ## 2026-11-26 : Veille : des schémas pour comprendre SPF, DKIM et DMARC
 
-- Statut : à relire
+- Statut : fusionné dans le sujet 3 (02/03), ne pas publier seul
 - Lien : https://forestmaxime-pf.fr/#veille-exigences-messagerie
 - Image proposée : aucune (une capture du schéma « trajet d'un e-mail » de la fiche ferait une bonne image : à faire depuis le site en ligne)
 
@@ -175,7 +178,7 @@ C'est ce que je règle pour mes clients, et ce que vérifie l'outil d'audit de m
 
 ## 2026-11-20 : Veille, sujet 2 : où en est DMARC en France ?
 
-- Statut : à relire
+- Statut : fusionné dans le sujet 3 (02/03), ne pas publier seul
 - Lien : https://forestmaxime-pf.fr/#veille-dmarc-france
 - Image proposée : aucune
 
@@ -203,7 +206,7 @@ Résultat : 85 sur 100, sachant que plus c'est bas, mieux c'est. La note globale
 
 ## 2026-11-20 : Serveur NAS TrueNAS et GPO (TP de BTS)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 16/02/2027
 - Lien : https://forestmaxime-pf.fr/projets/nas-gpo.html
 - Image proposée : projets/img/nas-gpo-13.webp (le NAS qui se croit en 2025), ou projets/img/apercu-nas-gpo.jpg
 
@@ -215,7 +218,7 @@ Deux pannes m'ont appris le plus. Le NAS refusait de rejoindre le domaine : il s
 
 ## 2026-11-20 : Spanning Tree : des liens de secours sur le LAN (TP de BTS)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 30/03/2027
 - Lien : https://forestmaxime-pf.fr/projets/spanning-tree.html
 - Image proposée : projets/img/spanning-tree-02.webp (la photo de la baie avec les fibres), ou projets/img/apercu-spanning-tree.jpg
 
@@ -227,7 +230,7 @@ Deux surprises. Sans réglage, c'était un switch d'étage qui commandait tout l
 
 ## 2026-11-20 : 802.1X et RADIUS : un VLAN selon l'utilisateur (TP de BTS)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 09/02/2027
 - Lien : https://forestmaxime-pf.fr/projets/radius-8021x.html
 - Image proposée : projets/img/radius-8021x-01.webp (le schéma de l'échange 802.1X), ou projets/img/apercu-radius-8021x.jpg
 
@@ -239,7 +242,7 @@ Nous avons noté 14 problèmes pendant la mise en place. Le plus long à trouver
 
 ## 2026-11-20 : ArchiSite : un site HTTPS dans la DMZ (projet de BTS)
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 12/01/2027
 - Lien : https://forestmaxime-pf.fr/projets/archisite.html
 - Image proposée : projets/img/archisite-09.webp (la case « Enable Policy Control » décochée trouvée pendant l'audit), ou projets/img/apercu-archisite.jpg
 
@@ -251,7 +254,7 @@ Le moment le plus utile a été un test qui aurait dû échouer : la base de don
 
 ## 2026-11-20 : Homelab n°2, étape 2 : le pare-feu et la segmentation
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 23/02/2027
 - Lien : https://forestmaxime-pf.fr/projets/homelab-si-etape-2.html
 - Image proposée : projets/img/homelab-si-etape-2-09.webp (la Freebox bloquée depuis les 3 zones, adresse publique masquée)
 
@@ -263,7 +266,7 @@ Ces essais ont confirmé un vrai trou : la règle « internet = tout sauf les r�
 
 ## 2026-11-20 : Homelab n°2 : un petit SI segmenté, défendu et supervisé (lancement et étape 1)
 
-- Statut : à relire
+- Statut : fusionné dans l'étape 2 (23/02), ne pas publier seul
 - Lien : https://forestmaxime-pf.fr/projets/homelab-si.html
 - Image proposée : projets/img/apercu-homelab-si.jpg (ou projets/img/homelab-si-etape-1-02.webp : la VM de test, 25,5 Mo occupés pour 20 Go annoncés)
 
@@ -275,7 +278,7 @@ Un AD et un pare-feu, j'en ai déjà monté en cours. Ici, je veux mesurer : un 
 
 ## 2026-11-08 : Suivre un paquet pas à pas sur le plan du portfolio
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/#simulation
 - Image proposée : aucune (une capture du paquet arrêté sur le trunk, avec son étiquette VID, serait à prendre sur le site en ligne)
@@ -288,7 +291,7 @@ S'il passe, le paquet vous emmène jusqu'à la rubrique du site. C'est une maque
 
 ## 2026-11-08 : L'étiquette 802.1Q du plan se déplie
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/
 - Image proposée : aucune (une capture de l'étiquette dépliée serait à prendre sur le site en ligne)
@@ -301,7 +304,7 @@ Et une exception à connaître : le VLAN natif passe sans étiquette. On le met 
 
 ## 2026-11-07 : Envoyer un paquet à travers le pare-feu de mon portfolio
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/#simulation
 - Image proposée : aucune (une capture du simulateur serait à prendre sur le site en ligne)
@@ -316,7 +319,7 @@ Et pour les plus curieux, il y a un câble qui traîne sur le schéma.
 
 ## 2026-11-07 : Des preuves plutôt que des décors sur mon portfolio
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Attention (23/12/2026) : la matrice des flux de la rubrique Contact n'est plus sur le site ; retirer cette phrase avant de publier.
 - Lien : https://forestmaxime-pf.fr/projets/infra-site.html
 - Image proposée : projets/img/infra-site-04.webp (le show ip route de RNET, déjà publié)
@@ -331,7 +334,7 @@ Et j'ai corrigé mes propres approximations : le tableau de contact est devenu u
 
 ## 2026-11-06 : Quelques clins d'œil réseau sur mon portfolio
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Attention (23/12/2026) : cette démonstration n'est plus sur le site depuis la présentation « feuille de TP ». Ne pas publier tel quel.
 - Lien : https://forestmaxime-pf.fr/
 - Image proposée : aucune (une capture du plan de l'accueil avec le tampon pourrait être faite, elle n'est pas encore publiée)
@@ -346,7 +349,7 @@ Les animations peuvent être mises en pause, et elles s'arrêtent d'elles-mêmes
 
 ## 2026-11-06 : Homelab : tout le labo en un schéma cliquable
 
-- Statut : à relire
+- Statut : enlevé le 24/12/2026, ne pas publier
 - Lien : https://forestmaxime-pf.fr/projets/homelab.html#partie-3
 - Image proposée : aucune (une capture du schéma pourrait être faite, elle n'est pas encore publiée)
 
@@ -356,7 +359,7 @@ Chaque case numérotée mène à la fiche de l'étape qui la met en place : 10 �
 
 ## 2026-10-30 : Homelab, étape 10 : des services dans Docker, avec un vrai certificat
 
-- Statut : à relire
+- Statut : gardé, réécrit et prévu le 16/03/2027
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-10.html
 - Image proposée : projets/img/homelab-etape-10-12.webp
 
@@ -376,7 +379,7 @@ Le compte rendu complet : https://forestmaxime-pf.fr/projets/homelab-etape-10.ht
 
 ## 2026-10-30 : Homelab, étape 9 : une IA locale sur la carte graphique du labo
 
-- Statut : programmé le 2026-11-26 à 18 h 30
+- Statut : publié le 2026-11-26
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-9.html
 - Image proposée : projets/img/homelab-etape-9-03.webp
 
@@ -394,7 +397,7 @@ Le compte rendu complet : https://forestmaxime-pf.fr/projets/homelab-etape-9.htm
 
 ## 2026-10-30 : Homelab, étape 8 : les rapports aux couleurs de Site de Poche
 
-- Statut : programmé le 2026-11-24 à 18 h 30
+- Statut : publié le 2026-11-24
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-8.html
 - Image proposée : projets/img/homelab-etape-8-01.webp
 
@@ -414,7 +417,7 @@ Le compte rendu complet, avec un exemple de diagnostic : https://forestmaxime-pf
 
 ## 2026-10-30 : Homelab, étape 7 : la surveillance des sites de mes clients
 
-- Statut : programmé le 2026-11-19 à 18 h 30
+- Statut : publié le 2026-11-19
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-7.html
 - Image proposée : aucune (l'aperçu du lien suffit ; « expired[.]badssl.com » est écrit ainsi pour que LinkedIn ne prenne pas ce site pour l'aperçu)
 
@@ -438,7 +441,7 @@ La fiche complète : https://forestmaxime-pf.fr/projets/homelab-etape-7.html
 
 ## 2026-10-30 : Homelab, étape 6 : l'historique des audits, la sauvegarde et la restauration
 
-- Statut : programmé le 2026-11-17 à 18 h 30
+- Statut : publié le 2026-11-17
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-6.html
 - Image proposée : projets/img/homelab-etape-6-06.webp
 
@@ -465,7 +468,7 @@ La fiche complète : https://forestmaxime-pf.fr/projets/homelab-etape-6.html
 
 ## 2026-10-29 : Nouvelle veille : la sécurité de la messagerie
 
-- Statut : programmé le 2026-11-12 à 18 h 30
+- Statut : publié le 2026-11-12
 - Lien : https://forestmaxime-pf.fr/#veille-exigences-messagerie
 - Image proposée : aucune
 
@@ -486,7 +489,7 @@ La fiche complète : https://forestmaxime-pf.fr/#veille-exigences-messagerie
 
 ## 2026-10-27 : Homelab, étape 5 : l'audit web d'un site
 
-- Statut : programmé le 2026-11-10 à 18 h 30
+- Statut : publié le 2026-11-10
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-5.html
 - Image proposée : projets/img/homelab-etape-5-03.webp
 
@@ -512,7 +515,7 @@ La fiche complète : https://forestmaxime-pf.fr/projets/homelab-etape-5.html
 
 ## 2026-10-27 : Homelab, étape 4 : l'audit DNS et courrier d'un nom de domaine
 
-- Statut : programmé le 2026-11-05 à 18 h 30
+- Statut : publié le 2026-11-05
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-4.html
 - Image proposée : projets/img/homelab-etape-4-01.webp
 
@@ -535,7 +538,7 @@ La fiche complète : https://forestmaxime-pf.fr/projets/homelab-etape-4.html
 
 ## 2026-10-27 : Homelab, étape 3 : l'accès à distance au serveur
 
-- Statut : programmé le 2026-11-03 à 18 h 30
+- Statut : publié le 2026-11-03
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-3.html
 - Image proposée : projets/img/homelab-etape-3-21.webp
 
@@ -561,7 +564,7 @@ La fiche complète : https://forestmaxime-pf.fr/projets/homelab-etape-3.html
 
 ## 2026-10-26 : Le Zero Trust, que j'appliquais déjà pour un client de Site de Poche
 
-- Statut : programmé le 2026-10-30 à 18 h 30
+- Statut : publié le 2026-10-30
 - Lien : https://forestmaxime-pf.fr/#parcours
 - Image proposée : aucune
 
@@ -594,7 +597,7 @@ Elle rejoint mes certifications Cisco et ma formation RGPD de la CNIL, dans la r
 
 ## 2026-10-25 : Homelab, étape 2 : le socle logiciel du serveur
 
-- Statut : programmé le 2026-10-28 à 18 h 30
+- Statut : publié le 2026-10-28
 - Lien : https://forestmaxime-pf.fr/projets/homelab-etape-2.html
 - Image proposée : projets/img/homelab-etape-2-01.webp
 

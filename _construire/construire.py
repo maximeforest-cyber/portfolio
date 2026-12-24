@@ -217,7 +217,7 @@ ap += f'<details class="mon-cv" id="cv"><summary>Consulter le CV</summary>{cv}</
 # Compétences : une ligne par domaine
 cp = section('competences')
 lignes = ''
-COMP = {'Systèmes': 'baie', 'Réseaux et sécurité': 'mur', 'Virtualisation et cloud': 'vm', 'Gestion de parc et support': 'casque', 'Développement': 'code', 'Savoir-être': 'bulle'}
+COMP = {'Systèmes': 'baie', 'Réseaux et sécurité': 'mur', 'Virtualisation et cloud': 'vm', 'Gestion de parc et support': 'casque', 'Développement': 'code'}
 for c in re.findall(r'<div class="card skill">(.*?)</div>', cp, re.S):
     h = re.sub(r'<span.*?</span>', '', re.search(r'<h3>(.*?)</h3>', c)[1]).strip()
     n = re.search(r'<p>(.*?)</p>', c)
@@ -522,7 +522,8 @@ def compte_rendu(nom):
 <div class="deux">{bloc('La limite')}{bloc('Le cadre')}</div>"""
         schema, legende, cls = SCHEMA, ''.join(f'<span class="e e{i}">{x}</span>' for i, x in enumerate(LEGENDES)), ' suivi'
     else:
-        faits = f'<div class="deux">{"".join(bloc(k) for k in ess)}</div>'
+        # le résultat d'abord : c'est ce qu'on cherche en premier, surtout sur téléphone
+        faits = f'<div class="deux">{"".join(bloc(k) for k in sorted(ess, key=lambda k: k != "Résultat"))}</div>'
         haut, traits_, textes_, legende = SCHEMAS[nom]
         liens_ = '<a ' in textes_
         schema = svg('stylo', (0, 0, 490, haut), traits_, textes_ if liens_ else f'<g aria-hidden="true">{textes_}</g>',
@@ -532,6 +533,8 @@ def compte_rendu(nom):
             schema = schema.replace(f'aria-label="{legende}"', f'aria-label="{legende[0]}"')
             legende = ''.join(f'<span class="e e{i}">{x}</span>' for i, x in enumerate(legende))
 
+    # « Points clés » cite déjà les outils : pas deux listes
+    outils = '' if 'Points clés' in ess else f'<p class="outils"><b>Outils et notions :</b> {mots}</p>\n'
     comp_bts = competences.ligne(nom)
     comp_bts = comp_bts and f'<p class="outils"><b>Compétences du BTS :</b> {comp_bts}</p>\n'
     article = un(r'<article>(.*?)<nav class="pager"')
@@ -562,8 +565,7 @@ def compte_rendu(nom):
 </div>
 <div class="faits">
 {faits}
-<p class="outils"><b>Outils et notions :</b> {mots}</p>
-{comp_bts}</div>
+{outils}{comp_bts}</div>
 <article class="suite-cr">
 {parties}</article>
 <nav class="pager" aria-label="Autres comptes rendus">{pager}</nav>

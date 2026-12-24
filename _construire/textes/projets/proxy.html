@@ -88,7 +88,7 @@ iptables -t nat -A PREROUTING -p tcp --dport 443 ! -d 172.19.100.4 -j REDIRECT -
 <h2><span class="n">07</span>Difficultés rencontrées</h2>
 <p>La page de blocage a demandé deux essais avant de s'afficher comme prévu.</p><ul class="b"><li><b>Un message d'erreur à la place de la page.</b> Sur les sites HTTPS, le navigateur disait seulement « impossible d'accéder à la page ». C'est ce qui nous a menés au déchiffrement.</li><li><b>Une page sans le motif.</b> SquidGuard remplaçait la page sans changer l'adresse. Avec une vraie redirection (302), la page lit le motif dans son adresse.</li><li><b>Discord ne se connectait plus.</b> Le journal montrait une erreur sur sa passerelle : nous l'avons sorti du déchiffrement.</li></ul><p>Pour aller plus loin : des rapports à partir des journaux, et une mise à jour automatique des listes.</p>
 </div>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="audit-ad.html"><span>Précédent</span>Audit de sécurité de l'Active Directory</a><a class="next" href="superviz.html"><span>Suivant</span>SUPERVIZ : superviser RIOCA avec Zabbix</a></nav>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="audit-ad.html"><span>Précédent</span>Audit de sécurité de l'Active Directory avec PingCastle</a><a class="next" href="superviz.html"><span>Suivant</span>SUPERVIZ : superviser l'infrastructure de RIOCA avec Zabbix</a></nav>
     </article>
   </div>
 </div>

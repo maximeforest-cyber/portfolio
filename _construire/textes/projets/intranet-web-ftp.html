@@ -138,7 +138,7 @@ sudo chmod -R 775 /var/www/html</code></pre>
 <div class="part" id="partie-11">
 <h2><span class="n">11</span>Bilan</h2>
 <p>Nous avons répondu aux besoins de GSB en déployant un serveur web et un serveur FTP conformes au cahier des charges. Apache est protégé par une authentification par mot de passe, qui réserve l'accès aux utilisateurs autorisés. Le serveur FTP permet aux développeurs du groupe devs de modifier uniquement les fichiers du site. La résolution de nom simplifie l'accès sur le réseau local. Une série de tests a validé chaque fonction : connexion FTP, authentification web et restrictions.</p>
-<p><b>Avec le recul :</b> l'accès était restreint, mais pas chiffré. En HTTP et en FTP simple, les mots de passe passent en clair sur le réseau. Aujourd'hui, j'utiliserais HTTPS et FTPS, comme dans <a href="archisite.html">ArchiSite</a>.</p>
+<p><b>Avec le recul :</b> l'accès était restreint, mais nous n'avions pas mis en place de chiffrement. En HTTP comme en FTP simple, les mots de passe passent en clair sur le réseau. Aujourd'hui, j'utiliserais HTTPS et FTPS, comme dans <a href="archisite.html">ArchiSite</a>.</p>
 </div>
 <nav class="pager" aria-label="Autres comptes rendus"><a href="nextcloud.html"><span>Précédent</span>Cloud interne avec Nextcloud</a><a class="next" href="utilisateurs-active-directory.html"><span>Suivant</span>Gestion des utilisateurs avec un contrôleur de domaine</a></nav>
     </article>

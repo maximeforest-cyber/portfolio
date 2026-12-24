@@ -21,7 +21,7 @@ FORMATION = [
      {'patrimoine': 'recenser les équipements, sauvegarder et restaurer', 'projet': 'tâches, Gantt et Trello', 'service': 'tests et mise en production'}),
     ('proxy', 'Un proxy transparent pour filtrer Internet', '12/26',
      {'patrimoine': "faire respecter les règles d'accès à Internet", 'service': 'déploiement par GPO et neuf tests'}),
-    ('audit-ad', "Audit de sécurité de l'Active Directory", '12/11/26 au 04/12/26',
+    ('audit-ad', "Audit de sécurité de l'Active Directory avec PingCastle", '12/11/26 au 04/12/26',
      {'patrimoine': "référentiel de l'ANSSI, contrôle des comptes et des droits"}),
     ('glbp', 'GLBP : faire travailler les deux routeurs Internet', '24/11/26',
      {'patrimoine': "continuité de l'accès à Internet"}),
@@ -53,7 +53,7 @@ FORMATION = [
      {'patrimoine': 'inventaire des composants', 'incidents': "évolutions proposées pour un serveur ancien"}),
     ('homelab', 'Homelab : un ancien PC devenu serveur (projet personnel)', '22/10/26 au 30/10/26',
      {'patrimoine': 'sauvegarde automatique et restauration testée', 'dev': "mon environnement d'apprentissage"}),
-    ('homelab-si', "Homelab n°2 : un petit système d'information (projet personnel)", 'depuis le 02/11/26',
+    ('homelab-si', 'Homelab n°2 : un petit SI segmenté, défendu et supervisé (projet personnel)', 'depuis le 02/11/26',
      {'dev': "mon environnement d'apprentissage"}),
     (None, 'Veille technologique, certifications et portfolio', 'depuis 10/24',
      {'dev': 'veille, certifications et identité professionnelle'}),
@@ -63,7 +63,7 @@ ANNEE_1 = [
      {'patrimoine': 'étiquetage et inventaire des téléphones', 'incidents': 'assistance aux utilisateurs', 'service': "préparation des postes et guides d'utilisation"}),
 ]
 ANNEE_2 = [
-    ('sitedepoche', 'Site de Poche, ma micro-entreprise : héberger et protéger un site client', 'depuis 10/26',
+    ('sitedepoche', "Site de Poche : héberger et protéger le site d'un client (ma micro-entreprise)", 'depuis 10/26',
      {'patrimoine': 'accès réservés, sauvegarde et restauration', 'presence': 'site, nom de domaine et HTTPS', 'service': 'espace de gestion en service chez un client'}),
 ]
 

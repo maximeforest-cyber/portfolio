@@ -18,7 +18,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 19  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
+V = 20  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'

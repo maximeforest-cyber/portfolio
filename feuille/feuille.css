@@ -47,7 +47,7 @@ a:hover { color: var(--rouge); }
 a:focus-visible, summary:focus-visible, button:focus-visible, .tw:focus-visible, .cmd:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
 .saut { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 8px 16px; }
 /* les cadres tirés au stylo */
-.saut, .pause, .tout, .dmarc-rec, .verif, .cv { background: #fff; border: 2px solid transparent; border-image: url(cadre.svg) 12 / 12px / 4px stretch; }
+.saut, .tout, .dmarc-rec, .verif, .cv { background: #fff; border: 2px solid transparent; border-image: url(cadre.svg) 12 / 12px / 4px stretch; }
 .saut:focus { top: 12px; }
 
 /* --- le dessin --- */
@@ -180,10 +180,8 @@ summary:hover { color: var(--rouge); }
 .stylo { stroke-linecap: round; stroke-linejoin: round; }
 .hl .tirets { stroke-dasharray: 7 7; }
 .hl-flux { stroke-dasharray: 6 5; animation: flux 1.2s linear infinite; }
-.en-pause .hl-flux { animation-play-state: paused; }
 @keyframes flux { to { stroke-dashoffset: -11; } }
-.pause, .tout { display: block; margin-top: 10px; padding: 6px 16px; color: var(--stylo); font: 600 18px/28px var(--main); cursor: pointer; }
-.pause[hidden] { display: none; }
+.tout { display: block; margin-top: 10px; padding: 6px 16px; color: var(--stylo); font: 600 18px/28px var(--main); cursor: pointer; }
 figcaption { font-size: 18px; line-height: 27px; }
 .legende, .legende-g { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 18px; }
 .legende li, .legende-g li { position: relative; padding-left: 38px; }
@@ -474,7 +472,7 @@ footer a { display: inline-block; }
 
 @media print {
   body, .accueil main { background: none; }
-  .saut, .retour, .vues, .tout, .pager, .pause, .entree-scene { display: none; }
+  .saut, .retour, .vues, .tout, .pager, .entree-scene { display: none; }
   .page, .une, .rub { display: block; }
   .colle { position: static; }
   .petit { max-height: 24cm; width: auto; margin: 0 auto; }

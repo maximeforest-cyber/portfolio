@@ -92,17 +92,6 @@
     dessins.forEach(function (d) { d.style.opacity = 0; veilleur.observe(d); });
   }
 
-  // Pause des schémas animés de la veille.
-  document.querySelectorAll('[data-anim]').forEach(function (zone) {
-    var bouton = zone.querySelector('.pause');
-    if (!bouton) { return; }
-    bouton.hidden = false;
-    bouton.addEventListener('click', function () {
-      var arret = zone.classList.toggle('en-pause');
-      bouton.textContent = arret ? 'Relancer le trafic' : 'Mettre en pause le trafic';
-    });
-  });
-
   // Un tableau plus large que l'écran le dit, dans mon écriture, tant qu'on ne l'a pas fait glisser.
   document.querySelectorAll('.tw').forEach(function (zone) {
     var mot = document.createElement('p');

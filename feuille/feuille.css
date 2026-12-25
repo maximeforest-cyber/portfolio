@@ -275,6 +275,7 @@ ol.b li::marker { font-family: var(--main); color: var(--stylo); font-weight: 70
 .t tr > :last-child { background-size: 100% 6px, 0 0; }
 .t > :last-child > tr:last-child > * { background-size: 0 0, 6px 100%; }
 .t > :last-child > tr:last-child > :last-child { background: none; }
+.t.releve td:first-child code { white-space: nowrap; } /* un nom de domaine ne se coupe pas */
 .t th { font: 600 19px/26px var(--main); color: var(--stylo); }
 .cmd { padding: 14px 16px; overflow-x: auto; background: url(trait-rouge-v.svg) 0 0 / 6px 100% no-repeat, #fff; font: 15px/24px var(--code); }
 /* les schémas du homelab : un dessin large, et un autre en hauteur pour le téléphone */

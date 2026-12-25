@@ -198,10 +198,10 @@ figcaption { font-size: 18px; line-height: 27px; }
 .dmarc-rec dl div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 0 14px; padding: 4px 0; font-size: 18px; line-height: 27px; }
 code, .k { font-family: var(--code); font-size: .82em; overflow-wrap: anywhere; }
 .k { padding: 1px 5px; background: #eaeffd; }
-.pastille { white-space: nowrap; font-weight: 800; }
-.pastille::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0 6px 0 4px; border-radius: 58% 42% 52% 48% / 47% 56% 44% 53%; background: var(--vert); }
-.pastille.orange::before { background: #e08a1e; }
-.pastille.rouge::before { background: var(--rouge); }
+.pastille { --encre: var(--vert); white-space: nowrap; font: 700 1.2em/1 var(--main); color: var(--encre); }
+.pastille::before { content: ""; display: inline-block; width: .85em; height: .85em; margin: 0 5px 0 4px; vertical-align: -.1em; background: var(--encre); -webkit-mask: url(gribouillis.svg) center / contain no-repeat; mask: url(gribouillis.svg) center / contain no-repeat; }
+.pastille.orange { --encre: #b85a00; }
+.pastille.rouge { --encre: var(--rouge); }
 .icone { display: inline-block; vertical-align: -3px; }
 
 /* --- compte rendu --- */

@@ -172,7 +172,7 @@ def police(nom,w,fic):
             base.append(n)
     fb=FontBuilder(1000,isTTF=True);fb.setupGlyphOrder(ordre);fb.setupCharacterMap(cm);fb.setupGlyf(gl)
     fb.setupHorizontalMetrics({n:(mt[n][0],getattr(gl[n],'xMin',0) or 0) for n in ordre});fb.setupHorizontalHeader(ascent=1060,descent=-740)
-    fb.setupNameTable({'familyName':'Ecriture','styleName':nom});fb.setupOS2(sTypoAscender=940,sTypoDescender=-620,usWinAscent=1000,usWinDescent=640,usWeightClass=700 if nom=='Bold' else 400);fb.setupPost()
+    fb.setupNameTable({'familyName':'Ecriture','styleName':nom});fb.setupOS2(sTypoAscender=1060,sTypoDescender=-740,usWinAscent=1060,usWinDescent=740,usWeightClass=700 if nom=='Bold' else 400);fb.setupPost()
     A='['+' '.join(base)+']';B='['+' '.join(n+'.b' for n in base)+']';C='['+' '.join(n+'.c' for n in base)+']'
     P='['+' '.join('u%04X'%ord(c) for c in ".,:/-'’")+']'  # l'alternance continue après un point (adresses IP)
     addOpenTypeFeaturesFromString(fb.font,f"feature calt {{ sub {A} {A}' by {B}; sub {B} {A}' by {C}; sub {A} {P} {A}' by {B}; sub {B} {P} {A}' by {C}; }} calt;")

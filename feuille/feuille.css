@@ -55,7 +55,7 @@ a:hover { color: var(--rouge); }
     li:nth-child(3n) a, a + a, .projet:nth-child(3n) a { --dec: -188px; }
     :is(h1, h2, h3, h4, h5, summary, .moi, .quand, .meta, .when, .retour, .pager, .signe, .kicker, .colle figcaption, footer, .etat, .t th) :is(a, .lien) { --bas: .74em; }
     :is(.moi li, .retour, .perdu li, .signe) a { --bas: calc(.5lh - .16em); }
-    a:not(.saut):hover, .projet h4 a, .pager a .lien { background-image: url(lien-rouge.svg); }
+    a:not(.saut, :has(img, svg)):hover, .projet h4 a, .pager a .lien { background-image: url(lien-rouge.svg); }
     .projet h4 a:hover { background-image: url(lien.svg); }
   }
 }
@@ -152,8 +152,9 @@ summary:hover { color: var(--rouge); }
 /* le petit triangle, colorié au stylo : trois dessins qui changent d'une partie à l'autre */
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 7px; vertical-align: -2px; background: currentColor; -webkit-mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; }
+summary::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 7px; vertical-align: -2px; background: currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; }
 [open] > summary::before { transform: rotate(90deg); }
+@media (forced-colors: active) { summary::before { background: CanvasText; forced-color-adjust: none; } }
 :nth-child(3n + 2) > details > summary, .part:nth-child(3n + 2) summary { --fleche: url(fleche-2.svg); }
 :nth-child(3n) > details > summary, .part:nth-child(3n) summary { --fleche: url(fleche-3.svg); }
 .cv { max-width: 860px; margin: 14px 6px 20px; padding: 28px 34px 30px; }
@@ -189,6 +190,7 @@ summary::before { content: ""; display: inline-block; width: 17px; height: 17px;
 .joindre li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 20px; padding: 6px 0; }
 .joindre span { font: 600 21px/32px var(--main); color: var(--stylo); }
 .joindre a { overflow-wrap: anywhere; }
+.joindre li a { justify-self: start; --bas: calc(.5lh - .3em); }
 
 /* fiches de veille */
 .bref { margin: 4px 0 20px; }
@@ -437,7 +439,6 @@ footer a { display: inline-block; }
   .corps a, .titre a, .faits a, .suite-cr a, footer a { padding-block: 8px; }
   .comp .suite:has(a) li { line-height: 32px; }
   .joindre li a, footer a { display: inline-block; }
-  .joindre li a { --bas: calc(.5lh - .3em); }
   .t td .k { font-size: 13px; padding: 1px 3px; overflow-wrap: break-word; }
   .t td.liens a { display: inline-block; min-width: 32px; --bas: calc(.5lh - .3em); }
   .dmarc-rec dl div { grid-template-columns: 1fr; }

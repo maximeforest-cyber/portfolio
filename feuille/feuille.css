@@ -318,8 +318,8 @@ ol.b li::marker { font-family: var(--main); color: var(--stylo); font-weight: 70
 .signe { margin: 40px 0 8px; font: 400 21px/32px var(--main); color: var(--stylo); }
 .signe a { display: inline-block; padding: 6px 0; margin-right: 16px; font-weight: 600; }
 
-footer { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 40px 40px 28px; font-size: 17px; line-height: 28px; }
-.signature { font: 600 21px/28px var(--main); color: var(--stylo); }
+footer { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 40px 40px 28px; font: 600 21px/28px var(--main); color: var(--stylo); }
+.copie { display: inline-block; width: 19px; height: 19px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 footer a { display: inline-block; }
 
 /* très grand écran : le compte rendu garde sa largeur, l'accueil grandit */

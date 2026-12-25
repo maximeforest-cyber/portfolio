@@ -18,7 +18,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 21  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
+V = 22  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
@@ -75,8 +75,8 @@ def tete(src, base, source):
 
 
 pied = lambda base: f'''<footer>
-<p>© 2026 Maxime Forest</p>
-<p class="signature">Mes idées, mes choix, mes projets. Claude Code a tenu le stylo.</p>
+<p><svg class="copie" viewBox="0 0 24 24" role="img" aria-label="Copyright"><path d="M15 2.6C8 .8 2 6 2.2 12.4c.2 6 5 9.6 10.4 9.2 5.600-.4 9.600-4.800 9.200-10.400C21.400 6 17.400 2.400 11.600 2.300M15.800 8.600c-2-2.400-7.200-1.600-7.400 3.200-.2 5 5.200 6 7.800 3.200"/></svg> 2026 Maxime Forest</p>
+<p>Mes idées, mes choix, mes projets. Claude Code a tenu le stylo.</p>
 </footer>
 <script src="{base}feuille/feuille.js?v={V}"></script>
 </body>

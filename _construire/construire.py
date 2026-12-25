@@ -226,7 +226,7 @@ for c in re.findall(r'<div class="card skill">(.*?)</div>', cp, re.S):
 cp = f'<p>Les compétences soulignées mènent à la partie du compte rendu ou du stage qui les montre en pratique.</p><dl class="comp">{lignes}</dl>'
 
 pa = section('parcours')
-PARC = iter(['depart', 'boutique', 'tournevis', 'courrier', 'ecole', 'equerre', 'diplome'])
+PARC = iter(['depart', 'boutique', 'postes', 'courrier', 'ecole', 'equerre', 'diplome'])
 
 
 def etape(m):

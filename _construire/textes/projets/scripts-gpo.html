@@ -54,7 +54,7 @@
   <div class="wrap">
     <nav class="toc" aria-label="Sommaire">
       <p>Sommaire</p>
-      <ol><li><a href="#partie-1"><span>01</span>Contexte et objectifs</a></li><li><a href="#partie-2"><span>02</span>Le service Développement dans Active Directory</a></li><li><a href="#partie-3"><span>03</span>Mappage automatique des lecteurs réseau</a></li><li><a href="#partie-4"><span>04</span>Sauvegarde planifiée du serveur de fichiers</a></li><li><a href="#partie-5"><span>05</span>Script de maintenance</a></li><li><a href="#partie-6"><span>06</span>Extinction programmée des postes</a></li></ol>
+      <ol><li><a href="#partie-1"><span>01</span>Contexte et objectifs</a></li><li><a href="#partie-2"><span>02</span>Le service Développement dans Active Directory</a></li><li><a href="#partie-3"><span>03</span>Mappage automatique des lecteurs réseau</a></li><li><a href="#partie-4"><span>04</span>Sauvegarde planifiée du serveur de fichiers</a></li><li><a href="#partie-5"><span>05</span>Script de maintenance</a></li><li><a href="#partie-6"><span>06</span>Extinction programmée des postes</a></li><li><a href="#partie-7"><span>07</span>Bilan</a></li></ol>
     </nav>
     <article>
 <div class="part" id="partie-1">
@@ -98,6 +98,11 @@
 <figure class="shot"><a href="img/scripts-gpo-11.webp"><img src="img/scripts-gpo-11.webp" alt="Script batch : message d&#x27;avertissement puis commande shutdown avec un délai de 60 secondes." width="930" height="639" loading="lazy"></a><figcaption><b>Fig. 11</b> Le script d'extinction.</figcaption></figure>
 <p>Une tâche planifiée, déployée par GPO, l'exécute tous les jours à minuit.</p>
 <div class="shots"><figure class="shot"><a href="img/scripts-gpo-12.webp"><img src="img/scripts-gpo-12.webp" alt="Propriétés de la tâche Extinction_Globale : exécution du script depuis SYSVOL." width="490" height="563" loading="lazy"></a><figcaption><b>Fig. 12</b> La tâche planifiée exécute le script.</figcaption></figure><figure class="shot"><a href="img/scripts-gpo-13.webp"><img src="img/scripts-gpo-13.webp" alt="Onglet Planifier de la tâche : tous les jours à 00:00." width="491" height="562" loading="lazy"></a><figcaption><b>Fig. 13</b> Planification : tous les jours à 00:00.</figcaption></figure></div>
+</div>
+<div class="part" id="partie-7">
+<h2><span class="n">07</span>Bilan</h2>
+<p>J'ai compris l'intérêt d'automatiser : une fois les GPO en place, le lecteur commun se connecte et les postes s'éteignent à l'heure prévue, sans réglage sur chaque poste.</p>
+<p>Avec le recul, je testerais la restauration de la sauvegarde, pas seulement son lancement.</p>
 </div>
 <nav class="pager" aria-label="Autres comptes rendus"><a href="utilisateurs-active-directory.html"><span>Précédent</span>Gestion des utilisateurs avec un contrôleur de domaine</a><a class="next" href="serveur.html"><span>Suivant</span>Démontage et remontage d'un serveur</a></nav>
     </article>

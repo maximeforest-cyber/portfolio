@@ -985,7 +985,7 @@
           <p class="cert-desc">Parcours complet de formation au RGPD, jusqu'au module Travail et données personnelles.</p>
           <dl class="x509">
             <div><dt>Délivré par</dt><dd>CNIL (Commission nationale de l'informatique et des libertés)</dd></div>
-            <div><dt>Délivré le</dt><dd>19 octobre 2026 (attestation du module 6)</dd></div>
+            <div><dt>Délivré le</dt><dd>19 octobre 2026 (attestation du module 6, le dernier)</dd></div>
           </dl>
         </div>
       </div>
@@ -1125,7 +1125,7 @@
               </table>
             </div>
             <p>Google exige un DMARC des gros expéditeurs et protège google.com au maximum, mais garde la politique la plus souple sur gmail.com. Google n'explique pas officiellement ce choix.</p>
-            <p>L'exemple du sujet 1, un faux e-mail venant de <code>contact@impots.gouv.fr</code>, serait donc refusé par les grandes messageries : ce domaine est en <code>reject</code>.</p>
+            <p>L'exemple du sujet 1, un faux e-mail venant de <code>contact@impots.gouv.fr</code>, serait donc très probablement refusé, ou mis en spam, par les grandes messageries : ce domaine est en <code>reject</code>.</p>
             <h4>Ce que j'en retiens</h4>
             <p>Avoir un DMARC ne suffit pas : en <code>p=none</code>, un e-mail usurpé peut quand même être livré. On passe en général par étapes de <code>none</code> à <code>quarantine</code> puis <code>reject</code>, en lisant les rapports DMARC pour ne pas bloquer ses propres e-mails. C'est ce que vérifie mon <a href="projets/homelab-etape-4.html">outil d'audit</a> : un DMARC en <code>p=none</code> y apparaît en orange.</p>
             <h4>Ce que doit faire une entreprise</h4>
@@ -1215,7 +1215,7 @@
               <li>un domaine dont les utilisateurs écrivent sur des listes de diffusion <strong>ne devrait pas</strong> être en <code>reject</code>. S'il veut y passer quand même, il reste d'abord au moins un mois en <code>none</code>, puis aussi longtemps en <code>quarantine</code>, en comparant les rapports, et il prévient ses utilisateurs ;</li>
               <li>une messagerie qui reçoit l'e-mail <strong>ne doit pas</strong> le refuser à cause du seul <code>p=reject</code> : elle croise avec d'autres indices (habitudes d'envoi du domaine, filtrage du contenu). Sans autre indice, elle le traite comme un <code>quarantine</code> : en spam. La RFC 7489 disait l'inverse : la messagerie « devrait refuser » l'e-mail.</li>
             </ul>
-            <p>Le schéma du sujet 1 et l'exemple d'impots.gouv.fr du sujet 2 montrent donc le cas le plus simple : avec la RFC 9989, un e-mail qui échoue face à un <code>reject</code> peut aussi finir en spam au lieu d'être refusé. La RFC reconnaît elle-même qu'en pratique, des e-mails sont encore souvent refusés à cause d'un <code>p=reject</code>.</p>
+            <p>Le schéma du sujet 1 et les étapes du sujet 2 montrent donc le cas le plus simple : avec la RFC 9989, un e-mail qui échoue face à un <code>reject</code> peut aussi finir en spam au lieu d'être refusé. La RFC reconnaît elle-même qu'en pratique, des e-mails passés par une liste de diffusion sont encore souvent refusés à cause d'un <code>p=reject</code>.</p>
             <h4>Mon relevé du 30/11/2026</h4>
             <p>J'ai relevé avec <code>dig</code> l'enregistrement <code>_dmarc</code> de 84 domaines connus (banques, administrations, opérateurs, commerce en ligne) : 83 ont un DMARC, et 29 gardent au moins une balise abandonnée (<code>pct=</code>, <code>rf=</code> ou <code>ri=</code>). Partout, c'est <code>pct=100</code> : la valeur par défaut, donc sans effet. Seuls trois domaines utilisent déjà les nouvelles balises. Quelques exemples :</p>
             <div class="tw">

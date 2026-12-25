@@ -91,7 +91,7 @@ def radius(dire):
 
 
 # ------------------------------------------------------------ Spanning Tree, fig. 1
-ETAGES = [('2e étage : serveurs', 'Sw2E', ('Catalyst 2960-X',), ('Hyper-V : SRV-AD-RIOCA', 'AD, DNS, RADIUS (NPS),', 'AD CS, TFTP', 'VLAN 100 SRV'), 'Gi1/1/1', 'Gi1/0/25', 'Gi1/0/22', 'Gi1/0/24'),
+ETAGES = [('2e étage : serveurs', 'Sw2E', ('Catalyst 2960-X',), ('Hyper-V : SRV-AD-RIOCA', 'AD, DNS, RADIUS (NPS),', 'AD CS ; autre VM : TFTP', 'VLAN 100 SRV'), 'Gi1/1/1', 'Gi1/0/25', 'Gi1/0/22', 'Gi1/0/24'),
           ('1er étage', 'Sw1E', ('Catalyst 2960-X', 'client RADIUS', '802.1X'), ('Postes 1er étage', 'VLAN 10 Compta, 50 RD', 'VLAN 60 IT, 80 DIRRH'), 'Gi1/1/2', 'Gi1/0/25', 'Gi1/0/23', 'Gi1/0/24'),
           ('Rez-de-chaussée', 'SwRDC', ('Catalyst 2960 Plus', 'client RADIUS', '802.1X'), ('Postes RDC', 'VLAN 20 Fabric, 30 Garage', 'VLAN 40 Livraison'), 'Te1/1/3', 'Gi0/1', 'Gi1/0/24', 'Fa0/24')]
 COEUR = ('SW_COEUR_GRP3', 'Catalyst 3650, niveau 3', 'passerelles VLAN .254', 'routage inter-VLAN, RIP v2')

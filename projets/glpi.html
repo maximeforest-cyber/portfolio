@@ -20,10 +20,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Serveur GLPI dans Microsoft Azure, sur le portfolio de Maxime Forest">
-<link rel="icon" type="image/png" href="../favicon.png?v=23">
+<link rel="icon" type="image/png" href="../favicon.png?v=24">
 <link rel="preload" href="../feuille/polices/ecriture-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../feuille/polices/ecriture.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../feuille/feuille.css?v=23">
+<link rel="stylesheet" href="../feuille/feuille.css?v=24">
 </head>
 <body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -111,13 +111,13 @@ Restart-Service -DisplayName "GLPI Agent"</code></pre><p>La page locale de l'age
 <div class="texte"><p>Les principales difficultés venaient des limites de l'abonnement Azure for Students :</p><details class="suite-partie"><summary>Lire la suite<span class="vh"> : Difficultés et bilan</span></summary><div class="depli"><ul class="b"><li>plusieurs tailles de VM indisponibles en France Central, et la région Austria East refusée par une stratégie de l'abonnement : nous sommes passés en Poland Central ;</li><li>une taille sans aucun quota : la commande <span class="k">az vm list-usage --location polandcentral -o table</span> a montré que la série B en avait ;</li><li>une connexion SSH refusée, faute du bon nom d'utilisateur (<span class="k">azureuser</span>) ;</li><li>un poste qui n'apparaissait pas dans GLPI : les logs d'Apache montraient une erreur 401, car l'agent n'avait pas les identifiants de l'authentification basique. Les ajouter dans le registre a réglé le problème.</li></ul><p>Avant une mise en production, il faudrait :</p><ul class="b"><li>passer GLPI en HTTPS avec un certificat, car les mots de passe et les inventaires circulent aujourd'hui en clair ;</li><li>réserver SSH et RDP aux adresses des administrateurs, et l'accès à GLPI aux adresses des lycées ;</li><li>utiliser des comptes nominatifs, ou une connexion à l'Active Directory ;</li><li>sauvegarder la base et les fichiers de GLPI, et appliquer les mises à jour régulièrement.</li></ul></div></details></div>
 </section>
 </article>
-<nav class="pager" aria-label="Autres comptes rendus"><a href="maquette-rioca.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 6 h48 v68 h-48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30 14 h40 v9 h-40 Z M30 27 h40 v9 h-40 Z M30 40 h40 v9 h-40 Z" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M36 18 v1 M42 18 v1 M36 31 v1 M42 31 v1" stroke="#b32121" stroke-width="3" fill="none"/><path d="M64 18 C82 24 84 40 64 45" stroke="#106a3e" stroke-width="2.4" fill="none"/></g></svg><span>Précédent</span> Maquette du réseau RIOCA</a><a href="infra-site.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M8.0 14.28 h84.0 v55.44 h-84.0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M8.0 28.14 h84.0 M8.0 42.0 h84.0 M8.0 55.86 h84.0 M32.0 14.28 v13.86 M56.0 14.28 v13.86 M80.0 14.28 v13.86 M20.0 28.14 v13.86 M44.0 28.14 v13.86 M68.0 28.14 v13.86 M32.0 42.0 v13.86 M56.0 42.0 v13.86 M80.0 42.0 v13.86 M20.0 55.86 v13.86 M44.0 55.86 v13.86 M68.0 55.86 v13.86 " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg><span>Suivant</span> Infra-Site : DMZ, pare-feu et routage</a></nav>
+<nav class="pager" aria-label="Autres comptes rendus"><a href="maquette-rioca.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M26 6 h48 v68 h-48 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M30 14 h40 v9 h-40 Z M30 27 h40 v9 h-40 Z M30 40 h40 v9 h-40 Z" stroke="#1d3fa8" stroke-width="2.6" fill="none"/><path d="M36 18 v1 M42 18 v1 M36 31 v1 M42 31 v1" stroke="#b32121" stroke-width="3" fill="none"/><path d="M64 18 C82 24 84 40 64 45" stroke="#106a3e" stroke-width="2.4" fill="none"/></g></svg><span>Précédent</span> <span class="lien">Maquette du réseau RIOCA</span></a><a href="infra-site.html"><svg class="petit-dessin" viewBox="-2 -2 104 84" aria-hidden="true" focusable="false"><g filter="url(#tremble)"><path d="M8.0 14.28 h84.0 v55.44 h-84.0 Z" stroke="#1d3fa8" stroke-width="2.6" fill="#fff"/><path d="M8.0 28.14 h84.0 M8.0 42.0 h84.0 M8.0 55.86 h84.0 M32.0 14.28 v13.86 M56.0 14.28 v13.86 M80.0 14.28 v13.86 M20.0 28.14 v13.86 M44.0 28.14 v13.86 M68.0 28.14 v13.86 M32.0 42.0 v13.86 M56.0 42.0 v13.86 M80.0 42.0 v13.86 M20.0 55.86 v13.86 M44.0 55.86 v13.86 M68.0 55.86 v13.86 " stroke="#1d3fa8" stroke-width="2" fill="none"/></g></svg><span>Suivant</span> <span class="lien">Infra-Site : DMZ, pare-feu et routage</span></a></nav>
 <p class="signe">Maxime Forest. Je cherche une alternance d'administrateur systèmes, réseaux et sécurité, à partir de septembre 2027. <a href="../cv-maxime-forest.pdf">Mon CV</a> <a href="mailto:maxime.foresttt@gmail.com">M'écrire</a></p>
 </main>
 <footer>
 <p><svg class="copie" viewBox="0 0 24 24" role="img" aria-label="Copyright"><path d="M16.5 1.2C9 1 1.5 6.5 1.4 13.5 1.5 20 8 22.6 14 20.4 20.5 18 24 11.5 21.5 7 19 3 13.5 2.6 8.5 5.4M15.6 9.2C13.4 7 8.6 9.6 8.4 13.4 8.5 17 13 16.8 16 13.8"/></svg> 2026 Maxime Forest</p>
 <p>Mes idées, mes choix, mes projets. Claude Code a tenu le stylo.</p>
 </footer>
-<script src="../feuille/feuille.js?v=23"></script>
+<script src="../feuille/feuille.js?v=24"></script>
 </body>
 </html>

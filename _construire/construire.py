@@ -18,7 +18,7 @@ from schemas import SCHEMAS
 ICI = Path(__file__).resolve().parent
 TEXTES, SITE = ICI / 'textes', ICI.parent
 ACCUEIL = (TEXTES / 'index.html').read_text()
-V = 23  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
+V = 24  # à augmenter à chaque changement de feuille.css, feuille.js, entree.js, entree/ ou favicon.png (cache de Cloudflare)
 VERT = '#106a3e'
 MAIL = 'maxime.foresttt@gmail.com'
 LI = 'https://www.linkedin.com/in/maxime-forest-cyber'
@@ -547,7 +547,7 @@ def compte_rendu(nom):
 
     pager = ''
     for a, sens, t_ in re.findall(r'<a (?:class="next" )?href="(.*?)"><span>(.*?)</span>(.*?)</a>', un(r'<nav class="pager"[^>]*>(.*?)</nav>')):
-        pager += f'<a href="{a}">{petit(vignette(a[:-5]))}<span>{sens}</span> {main_(t_)}</a>'
+        pager += f'<a href="{a}">{petit(vignette(a[:-5]))}<span>{sens}</span> <span class="lien">{main_(t_)}</span></a>'
     page = tete(src, '../', f'projets/{nom}.html') + f"""<body class="compte-rendu">
 <a class="saut" href="#contenu">Aller au contenu</a>
 {FILTRE}

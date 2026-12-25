@@ -44,6 +44,21 @@ h4 { font-size: 23px; line-height: 32px; }
 h5 { font-size: 21px; line-height: 32px; }
 a { color: var(--stylo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 a:hover { color: var(--rouge); }
+/* le trait sous les liens, tiré au stylo. --bas : du bas de la zone du texte à la ligne d'écriture
+   (Lecture .3em, Ecriture .74em ; dans un inline-block, l'interligne compte). Ailleurs (impression,
+   contraste forcé, vieux navigateur), le soulignement ordinaire reste. */
+@media screen and (forced-colors: none) {
+  @supports (background-position: 0 1lh) and selector(:has(a)) {
+    a:not(.saut, :has(img, svg)), .pager .lien { padding-bottom: 5px; text-decoration: none; background: url(lien.svg) var(--dec, 0px) calc(100% - var(--bas, .3em) + 10px) / 300px 7px repeat-x content-box border-box; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .pager a { text-decoration: none; }
+    li:nth-child(3n + 2) a, p:nth-child(2n) a, .projet:nth-child(2n) a { --dec: -97px; }
+    li:nth-child(3n) a, a + a, .projet:nth-child(3n) a { --dec: -188px; }
+    :is(h1, h2, h3, h4, h5, summary, .moi, .quand, .meta, .when, .retour, .pager, .signe, .kicker, .colle figcaption, footer, .etat, .t th) :is(a, .lien) { --bas: .74em; }
+    :is(.moi li, .retour, .perdu li, .signe) a { --bas: calc(.5lh - .16em); }
+    a:not(.saut):hover, .projet h4 a, .pager a .lien { background-image: url(lien-rouge.svg); }
+    .projet h4 a:hover { background-image: url(lien.svg); }
+  }
+}
 a:focus-visible, summary:focus-visible, button:focus-visible, .tw:focus-visible, .cmd:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
 .saut { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 8px 16px; }
 /* les cadres tirés au stylo */
@@ -108,8 +123,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tw:focus-visible,
 .apercu .petit-dessin { width: 56px; }
 .pli[open] .apercu { display: none; }
 .pli > .veilles, .pli > .projets { margin-top: 20px; }
-.pli > summary::before { content: ""; width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.pli[open] > summary::before { transform: rotate(90deg); }
+.pli > summary::before { margin: 0; }
 .annee span { margin-left: 14px; font-size: 21px; font-weight: 400; white-space: nowrap; }
 /* une page de croquis : un dessin, un titre, et le reste se déplie sur toute la largeur */
 .projets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 28px; margin-top: 16px; }
@@ -135,6 +149,13 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tw:focus-visible,
 details { margin-top: 4px; }
 summary { width: fit-content; max-width: 100%; padding: 6px 0; font-size: 21px; font-weight: 600; cursor: pointer; }
 summary:hover { color: var(--rouge); }
+/* le petit triangle, colorié au stylo : trois dessins qui changent d'une partie à l'autre */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 7px; vertical-align: -2px; background: currentColor; -webkit-mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; mask: var(--fleche, url(fleche-1.svg)) center / contain no-repeat; }
+[open] > summary::before { transform: rotate(90deg); }
+:nth-child(3n + 2) > details > summary, .part:nth-child(3n + 2) summary { --fleche: url(fleche-2.svg); }
+:nth-child(3n) > details > summary, .part:nth-child(3n) summary { --fleche: url(fleche-3.svg); }
 .cv { max-width: 860px; margin: 14px 6px 20px; padding: 28px 34px 30px; }
 .cv-tete { display: flex; justify-content: space-between; gap: 20px; }
 .cv-photo { width: 92px; height: 92px; border: 3px solid transparent; border-image: url(cadre.svg) 12 / 12px / 3px stretch; }
@@ -311,7 +332,7 @@ ol.b li::marker { font-family: var(--main); color: var(--stylo); font-weight: 70
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; font: 600 21px/30px var(--main); }
 .pager .petit-dessin { width: 84px; margin-bottom: 4px; }
 .pager a { color: var(--rouge); padding: 6px 0; }
-.pager span { display: block; color: var(--stylo); font-weight: 400; }
+.pager span:not(.lien) { display: block; color: var(--stylo); font-weight: 400; }
 /* page introuvable */
 .titre + .cote + .perdu { margin-top: 28px; }
 .perdu ul { margin: 8px 0 20px; }
@@ -395,9 +416,7 @@ footer a { display: inline-block; }
   .veilles .card h3, .veilles .meta { padding-right: 30px; }
   .line h4, .line .when { padding-right: 40px; }
   .line > li > details > summary, .veilles .card > details > summary, .projet > details > summary { position: absolute; right: -8px; top: 4px; width: 48px; height: 48px; padding: 0; overflow: hidden; white-space: nowrap; list-style: none; text-indent: 60px; }
-  .line > li > details > summary::-webkit-details-marker, .projet > details > summary::-webkit-details-marker { display: none; }
-  .line > li > details > summary::before, .veilles .card > details > summary::before, .projet > details > summary::before { content: ""; position: absolute; left: 18px; top: 17px; width: 12px; height: 14px; background: var(--stylo); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .line > li > details[open] > summary::before, .veilles .card > details[open] > summary::before, .projet > details[open] > summary::before { transform: rotate(90deg); }
+  .line > li > details > summary::before, .veilles .card > details > summary::before, .projet > details > summary::before { position: absolute; left: 16px; top: 15px; margin: 0; }
   .apercu { gap: 4px 12px; }
   .apercu .petit-dessin { width: 46px; }
   .veilles .card { position: relative; padding-left: 80px; }
@@ -415,11 +434,12 @@ footer a { display: inline-block; }
   .cv-l { flex-wrap: wrap; }
   .cv { overflow-wrap: anywhere; }
   /* zones assez hautes pour le doigt, sans changer la mise en page */
-  .corps a, .titre a, .faits a, .suite-cr a, footer a { padding-block: 8px; background-clip: content-box; }
+  .corps a, .titre a, .faits a, .suite-cr a, footer a { padding-block: 8px; }
   .comp .suite:has(a) li { line-height: 32px; }
   .joindre li a, footer a { display: inline-block; }
+  .joindre li a { --bas: calc(.5lh - .3em); }
   .t td .k { font-size: 13px; padding: 1px 3px; overflow-wrap: break-word; }
-  .t td.liens a { display: inline-block; min-width: 32px; }
+  .t td.liens a { display: inline-block; min-width: 32px; --bas: calc(.5lh - .3em); }
   .dmarc-rec dl div { grid-template-columns: 1fr; }
   .titre h1 { font-size: 32px; line-height: 40px; }
   .titre, .faits { font-size: 19px; }
